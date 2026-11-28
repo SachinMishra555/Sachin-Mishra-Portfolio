@@ -1,101 +1,140 @@
-import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 
+/* Anchor links must match section ids in the page: <section id="work">, <section id="about"> */
 const NAV_LINKS = [
-  { label: 'Work',    href: '#work' },
-  { label: 'About',   href: '#about' },
-  { label: 'Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Work',  href: '#work'  },
+  { label: 'About', href: '#about' },
 ]
+const RESUME_HREF = '/resume.pdf'   // put the file at public/resume.pdf
+const HEADER_OFFSET = 88            // px kept clear under the sticky header when jumping to a section
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen]         = useState(false)
+  const [active, setActive]     = useState('')
+  const headerRef = useRef(null)
 
+  /* header background once the page scrolls */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleLink = () => setOpen(false)
+  /* highlight the link of the section currently in view */
+  useEffect(() => {
+    const targets = NAV_LINKS.map((l) => document.querySelector(l.href)).filter(Boolean)
+    if (!targets.length) return
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(`#${e.target.id}`) }),
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+    targets.forEach((t) => io.observe(t))
+    const clearAtTop = () => { if (window.scrollY < 200) setActive('') }
+    window.addEventListener('scroll', clearAtTop, { passive: true })
+    return () => { io.disconnect(); window.removeEventListener('scroll', clearAtTop) }
+  }, [])
+
+  /* close the mobile menu on Escape or outside click */
+  useEffect(() => {
+    if (!open) return
+    const onKey  = (e) => e.key === 'Escape' && setOpen(false)
+    const onDown = (e) => { if (headerRef.current && !headerRef.current.contains(e.target)) setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown) }
+  }, [open])
+
+  /* smooth-scroll with header offset; falls back to the browser default if the target is missing */
+  const go = useCallback((e, href) => {
+    setOpen(false)
+    if (!href.startsWith('#')) return
+    const el = href === '#top' ? document.body : document.querySelector(href)
+    if (!el) return
+    e.preventDefault()
+    const top = href === '#top' ? 0 : el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
+    window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    history.replaceState(null, '', href)
+  }, [])
+
+  const linkCls = (href) =>
+    `relative py-2 text-[15px] transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-300 hover:text-white hover:after:scale-x-100 ${
+      active === href ? 'text-white after:scale-x-100' : 'text-white/60 after:scale-x-0'
+    }`
+
+  const resumeCls =
+    'group inline-flex items-center gap-1.5 rounded-pill border border-white/20 px-4 py-2 text-[15px] text-white transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.97]'
 
   return (
-    /* sticky wrapper — always sticks to top after hero-bg wrapper scrolls off */
     <header
-      className={`sticky top-0 z-50 px-3 pt-3 pb-1 transition-all duration-300 ${
-        scrolled ? 'bg-[#111111]/80 backdrop-blur-md' : 'bg-transparent'
+      ref={headerRef}
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        scrolled ? 'border-white/8 bg-[#111111]/80 backdrop-blur-md' : 'border-white/8 bg-transparent'
       }`}
     >
-      <div className="max-w-[1240px] mx-auto">
-        {/* ── Pill bar ── */}
-        <nav
-          className={`flex items-center justify-between p-3 pl-7 rounded-xl bg-elevated3 transition-all duration-300 ${
-            scrolled ? 'shadow-[0_8px_32px_rgba(0,0,0,0.6)]' : ''
-          }`}
-        >
-          {/* Logo */}
+      <div className="mx-auto max-w-[1280px] px-5 md:px-10 xl:px-20">
+        <nav className="flex h-[68px] items-center justify-between md:h-[92px]" aria-label="Primary">
           <a
             href="#top"
-            className="font-heading font-bold text-[20px] md:text-[32px] text-white tracking-tight hover:opacity-80 transition-opacity"
+            onClick={(e) => go(e, '#top')}
+            className="font-heading text-[20px] font-bold tracking-tight text-white transition-opacity hover:opacity-80 md:text-[22px]"
           >
             Sachin Mishra
           </a>
 
-          {/* Desktop links + CTA */}
-          <div className="hidden md:flex items-center gap-5">
-            <ul className="flex items-center gap-5">
-              {NAV_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-[16px] p-2.5 text-white/50 hover:text-[#1a1305] rounded-lg relative hover:bg-accent transition-all duration-200"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-[11px] bg-accent text-[#1a1305] text-[16px] font-semibold hover:bg-accent-hover hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(245,197,24,0.3)] transition-all duration-200"
-            >
-              Hire Me
+          {/* Desktop */}
+          <div className="hidden items-center gap-9 md:flex">
+            {NAV_LINKS.map((l) => (
+              <a key={l.label} href={l.href} onClick={(e) => go(e, l.href)} className={linkCls(l.href)} aria-current={active === l.href ? 'true' : undefined}>
+                {l.label}
+              </a>
+            ))}
+            <a href={RESUME_HREF} target="_blank" rel="noopener noreferrer" className={resumeCls}>
+              Resume
+              <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </div>
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20 md:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </nav>
 
-        {/* ── Mobile dropdown ── */}
+        {/* Mobile dropdown */}
         {open && (
-          <div className="md:hidden mt-2 rounded-xl bg-elevated3 border border-white/10 overflow-hidden animate-fadeIn">
+          <div id="mobile-menu" className="mb-3 animate-fadeIn overflow-hidden rounded-xl border border-white/10 bg-elevated3 md:hidden">
             <ul className="flex flex-col">
-              {NAV_LINKS.map((link) => (
-                <li key={link.label}>
+              {NAV_LINKS.map((l) => (
+                <li key={l.label}>
                   <a
-                    href={link.href}
-                    onClick={handleLink}
-                    className="block px-6 py-4 text-[15px] text-white/60 hover:text-white hover:bg-white/5 border-b border-white/5 last:border-0 transition-colors"
+                    href={l.href}
+                    onClick={(e) => go(e, l.href)}
+                    className={`block border-b border-white/5 px-6 py-4 text-[15px] transition-colors hover:bg-white/5 hover:text-white ${active === l.href ? 'text-white' : 'text-white/60'}`}
                   >
-                    {link.label}
+                    {l.label}
                   </a>
                 </li>
               ))}
               <li className="p-4">
                 <a
-                  href="#contact"
-                  onClick={handleLink}
-                  className="flex items-center justify-center w-full py-3 rounded-[11px] bg-accent text-[#1a1305] text-[15px] font-semibold hover:bg-accent-hover transition-colors"
+                  href={RESUME_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-[11px] bg-accent py-3 text-[15px] font-semibold text-[#1a1305] transition-colors hover:bg-accent-hover"
                 >
-                  Hire Me
+                  Resume <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </li>
             </ul>
