@@ -60,18 +60,18 @@ export default function Skills() {
             <h3 className="font-heading font-bold text-[20px] md:text-[32px] text-white mb-4 md:mb-8 tracking-tight">
               Tools I Use
             </h3>
-            <div className="grid grid-cols-3 gap-3 md:gap-8">
+            <div className="grid grid-cols-3 gap-3 md:gap-6">
               {TOOLS.map((tool) => (
                 <div
                   key={tool.name}
                   title={tool.name}
-                  className="aspect-square bg-[#121212] rounded-[16px] flex items-center justify-center p-7 border border-transparent hover:-translate-y-1 hover:border-white/10 hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-200 cursor-default"
+                  className="aspect-square bg-[#121212] rounded-[16px] flex items-center justify-center p-3 sm:p-4 lg:p-6 border border-transparent hover:-translate-y-1 hover:border-white/10 hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-200 cursor-default"
                 >
-                  <div className="bg-[#2A332E] rounded-xl p-3">
+                  <div className="bg-[#2A332E] rounded-xl p-2.5 lg:p-3 flex items-center justify-center">
                     <img
                       src={tool.icon}
                       alt={tool.name}
-                      className="w-10 h-10 object-contain"
+                      className="w-8 h-8 lg:w-10 lg:h-10 shrink-0 object-contain"
                       loading="lazy"
                       decoding="async"
                     />
