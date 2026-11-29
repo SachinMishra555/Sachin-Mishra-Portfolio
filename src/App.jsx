@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -8,12 +9,50 @@ import Footer from './components/Footer'
 import Loader from './components/Loader'
 import BackToTop from './components/BackToTop'
 import CustomCursor from './components/CustomCursor'
+import SalesCoachCaseStudy from './components/case-studies/SalesCoachCaseStudy'
+import TamimiCheckoutCaseStudy from './components/case-studies/TamimiCheckoutCaseStudy'
 import useScrollReveal from './hooks/useScrollReveal'
 import useSmoothScroll from './hooks/useSmoothScroll'
 
 export default function App() {
-  useScrollReveal()
+  const [route, setRoute] = useState(() => window.location.pathname)
+
+  useScrollReveal(route)
   useSmoothScroll()
+
+  useEffect(() => {
+    const onPopState = () => setRoute(window.location.pathname)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const navigate = (path) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path)
+      setRoute(path)
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }
+
+  if (route === '/work/salescoach') {
+    return (
+      <>
+        <CustomCursor />
+        <SalesCoachCaseStudy onBack={() => navigate('/')} />
+        <BackToTop />
+      </>
+    )
+  }
+
+  if (route === '/work/tamimi-checkout') {
+    return (
+      <>
+        <CustomCursor />
+        <TamimiCheckoutCaseStudy onBack={() => navigate('/')} />
+        <BackToTop />
+      </>
+    )
+  }
 
   return (
     <>
@@ -31,7 +70,7 @@ export default function App() {
 
       <main>
         <About />
-        <Work />
+        <Work onOpenCaseStudy={navigate} />
         <Process />
         <Skills />
       </main>
