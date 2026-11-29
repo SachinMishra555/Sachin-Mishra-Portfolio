@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export default function useScrollReveal() {
+export default function useScrollReveal(key) {
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal')
 
@@ -19,5 +19,5 @@ export default function useScrollReveal() {
     elements.forEach((el) => observer.observe(el))
 
     return () => observer.disconnect()
-  }, [])
+  }, [key])
 }
