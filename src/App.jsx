@@ -69,7 +69,7 @@ export default function App() {
         }}
       >
         <Navbar />
-        <Hero onOpenCaseStudy={navigate} />
+        <Hero />
       </div>
 
       <main>
