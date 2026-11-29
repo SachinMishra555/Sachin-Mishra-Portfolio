@@ -87,7 +87,7 @@ export default function About() {
             {/* Left: About Text */}
             <div>
               <h2 className="font-heading font-bold text-[22px] md:text-[44px] leading-tight tracking-tight text-white mb-4 md:mb-5">
-                Designing is how I think. Building is how i prove it.
+                Designing is how I think. Building is how I prove it.
               </h2>
 
               <p className="text-white/60 text-[13px] md:text-[20px] leading-[1.8] mb-3 md:mb-4">
@@ -102,7 +102,7 @@ export default function About() {
               </p>
 
               <p className="text-white/60 text-[13px] md:text-[20px] leading-[1.8] mb-3 md:mb-4">
-                Over the past 3+ years, I’ve worked on 20+ digital
+                Over the past 3+ years, I’ve worked on 12+ live digital
                 products across AI, SaaS, e-commerce, D2C, enterprise,
                 retail, healthcare, and logistics, collaborating with teams
                 and clients across India and the Middle East. From designing
@@ -114,7 +114,7 @@ export default function About() {
 
               <p className="text-white/60 text-[13px] md:text-[20px] leading-[1.8]">
                 Beyond design, I'm someone who loves exploring creativity in
-                everyday life, whether that's discovering new cafe's, observing
+                everyday life, whether that's discovering new cafes, observing
                 people and interactions, experimenting with visuals, or constantly
                 learning how great experiences are built.
               </p>
