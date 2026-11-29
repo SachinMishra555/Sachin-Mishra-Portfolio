@@ -108,7 +108,7 @@ function ProjectCard({ project, onOpenCaseStudy }) {
           <img
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
             loading="lazy"
             decoding="async"
             onError={(e) => {
