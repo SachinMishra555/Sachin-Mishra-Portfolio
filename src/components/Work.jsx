@@ -11,14 +11,15 @@ const FILTERS = [
 const PROJECTS = [
   {
     id: 'salescoach',
+    slug: '/work/salescoach',
     title: 'SalesCoach',
     subtitle: 'AI-Powered Sales Performance',
-    aiBadge: 'AI Product · Human-in-the-Loop',
+    aiBadge: 'ET AI Awards 2026 Shortlisted · AI Product',
     categories: ['ai', 'product', 'strategy'],
     description:
       'How might we help sales representatives improve conversations and team productivity through real-time AI assistance?',
     role: 'Sole Product Designer',
-    tags: ['AI SaaS', 'Data Visualization', 'Enterprise Platform', 'Complex Workflows', 'UX Research'],
+    tags: ['AI SaaS', 'Human-in-the-Loop', 'Enterprise Platform', '4 Role Panels', 'Interactive Demo'],
     reverse: true,
     image: '/salescoach-cover.png',
     imageBg: 'linear-gradient(160deg,#0d1117 0%,#161b22 100%)',
@@ -26,13 +27,14 @@ const PROJECTS = [
   },
   {
     id: 'quick-commerce',
+    slug: '/work/tamimi-checkout',
     title: 'Tamimi Markets — Checkout',
     subtitle: 'Predictable Grocery Checkout for iOS',
     categories: ['product'],
     description:
       'How might we make mobile grocery checkout faster, more predictable, and free of late-stage fulfilment surprises?',
     role: 'Product Designer | UX/UI',
-    tags: ['Quick Commerce', 'iOS UX', 'Interaction Design', 'Checkout Flow', 'UI Design'],
+    tags: ['Quick Commerce', 'iOS UX', 'Trade-offs', 'Checkout Flow', 'UI Design'],
     reverse: false,
     video: '/quick-commerce-cover.mp4',
     imageBg: 'linear-gradient(160deg,#171717 0%,#0b0b0b 100%)',
@@ -72,7 +74,7 @@ const PROJECTS = [
   },
 ]
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, onOpenCaseStudy }) {
   return (
     <article className="grid grid-cols-1 md:grid-cols-2 bg-elevated rounded-[16px] overflow-hidden md:min-h-[480px] hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(0,0,0,0.45)] transition-all duration-300 p-3 md:p-[30px] gap-3 md:gap-6">
       {/* Media */}
@@ -136,21 +138,37 @@ function ProjectCard({ project }) {
           ))}
         </div>
 
-        <a
-          href={project.figmaLink}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-[11px] bg-accent text-[#1A1C1E] text-[18px] font-medium no-underline hover:bg-accent-hover hover:-translate-y-0.5 transition-all duration-200"
-        >
-          {project.id === 'salescoach' ? 'View Case Study' : 'Explore in Figma'}
-          <ArrowRight size={15} strokeWidth={2.2} />
-        </a>
+        {project.slug ? (
+          <a
+            href={project.slug}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && onOpenCaseStudy) {
+                e.preventDefault()
+                onOpenCaseStudy(project.slug)
+              }
+            }}
+            className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-[11px] bg-accent text-[#1A1C1E] text-[18px] font-medium no-underline hover:bg-accent-hover hover:-translate-y-0.5 transition-all duration-200"
+          >
+            Read Case Study
+            <ArrowRight size={15} strokeWidth={2.2} />
+          </a>
+        ) : (
+          <a
+            href={project.figmaLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-[11px] bg-accent text-[#1A1C1E] text-[18px] font-medium no-underline hover:bg-accent-hover hover:-translate-y-0.5 transition-all duration-200"
+          >
+            Explore in Figma
+            <ArrowRight size={15} strokeWidth={2.2} />
+          </a>
+        )}
       </div>
     </article>
   )
 }
 
-export default function Work() {
+export default function Work({ onOpenCaseStudy }) {
   const [activeFilter, setActiveFilter] = useState('all')
 
   const filteredProjects =
@@ -192,7 +210,7 @@ export default function Work() {
 
         <div className="flex flex-col gap-4 md:gap-8">
           {filteredProjects.map((p) => (
-            <ProjectCard key={p.id} project={p} />
+            <ProjectCard key={p.id} project={p} onOpenCaseStudy={onOpenCaseStudy} />
           ))}
         </div>
       </div>
