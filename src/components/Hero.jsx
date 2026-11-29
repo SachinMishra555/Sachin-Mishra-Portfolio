@@ -53,11 +53,11 @@ export default function Hero() {
               </div>
 
               {/* Portrait */}
-              <div className="aspect-[728/952] rounded-[24px] md:rounded-[24px] overflow-hidden bg-elevated2 hover:scale-[1.015] transition-transform duration-500">
+              <div className="relative aspect-[728/952] rounded-[24px] overflow-hidden transform-gpu bg-elevated2 hover:scale-[1.015] transition-transform duration-500">
                 <img
                   src="/sachin-portrait.png"
                   alt="Sachin Mishra"
-                  className="absolute inset-0 w-full h-full object-cover scale-[1.07]"
+                  className="w-full h-full object-cover"
                   fetchpriority="high"
                   decoding="async"
                 />
