@@ -40,12 +40,12 @@ export default function Hero() {
 </div>
 
           {/* ── Right portrait ── */}
-          <div className="reveal reveal-d1 order-1 md:order-2 flex justify-center md:justify-end md:pr-[60px]">
+          <div className="reveal reveal-d1 order-1 md:order-2 flex justify-center md:justify-end md:pr-[44px]">
             <div className="relative w-full max-w-[220px] md:max-w-[340px]">
 
               {/* Stat chip — top right */}
               <div
-                className="absolute -top-3 -right-[20%] md:-right-[30%] z-10 flex items-center gap-2 px-3 py-3 md:px-4 md:py-4 rounded-[12px] md:rounded-[16px] border border-white/10 backdrop-blur-md animate-floatY"
+                className="absolute -top-3 -right-[10%] md:-right-[12%] z-10 flex items-center gap-2 px-3 py-3 md:px-4 md:py-4 rounded-[12px] md:rounded-[16px] border border-white/10 backdrop-blur-md animate-floatY"
                 style={{ backgroundImage: 'url(/hero-stat.png)', backgroundSize: 'cover', backgroundColor: 'rgba(26,26,26,0.92)' }}
               >
                 <span className="font-medium text-[18px] md:text-[28px] text-white leading-none">12+</span>
