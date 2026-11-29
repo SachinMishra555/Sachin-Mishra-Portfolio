@@ -79,7 +79,7 @@ function ProjectCard({ project, onOpenCaseStudy }) {
     <article className="grid grid-cols-1 md:grid-cols-2 bg-elevated rounded-[16px] overflow-hidden md:min-h-[480px] hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(0,0,0,0.45)] transition-all duration-300 p-3 md:p-[30px] gap-3 md:gap-6">
       {/* Media */}
       <div
-        className={`relative md:rounded-xl overflow-hidden min-h-[200px] md:min-h-[420px] ${
+        className={`relative rounded-xl overflow-hidden transform-gpu min-h-[200px] md:min-h-[420px] ${
           project.reverse ? 'md:order-2' : 'md:order-1'
         }`}
         style={{ background: project.imageBg }}
