@@ -59,13 +59,17 @@ export default function App() {
       <Loader />
       <CustomCursor />
 
-      {/* Navbar + Hero share the hero-bg image */}
+      {/* Navbar + Hero share the architectural 32px grid + vignette */}
       <div
-        className="relative overflow-hidden rounded-xl mt-5 max-w-[98%] mx-auto"
-        style={{ backgroundImage: "url('/hero-bg.png')", backgroundSize: 'cover', backgroundPosition: 'center top' }}
+        className="relative overflow-hidden bg-[#0E1015] border-b border-white/10"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 65% 45%, rgba(248, 207, 37, 0.06), transparent 55%), linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 32px 32px, 32px 32px',
+        }}
       >
         <Navbar />
-        <Hero />
+        <Hero onOpenCaseStudy={navigate} />
       </div>
 
       <main>
