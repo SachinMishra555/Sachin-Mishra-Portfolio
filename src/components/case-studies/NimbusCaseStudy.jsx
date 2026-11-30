@@ -396,23 +396,6 @@ export default function NimbusCaseStudy({ onBack }) {
             </div>
           ))}
         </div>
-
-        <div className="p-5 rounded-2xl bg-elevated border border-amber-500/25 space-y-2.5">
-          <p className="text-[12px] uppercase tracking-wider text-amber-300 font-semibold">
-            What I Rejected &amp; Still Documented as Outstanding (Honesty Check)
-          </p>
-          <ul className="space-y-1.5 text-[13px] text-white/75 list-disc pl-5">
-            <li>
-              <strong>Componentization pending:</strong> 1,753 frames still rely on copy-pasted UI rather than instances—next step is extracting <code>Button</code>, <code>OptionCard</code>, <code>FormField</code>, <code>StatusChip</code>, and <code>BottomTabBar</code>.
-            </li>
-            <li>
-              <strong>Font cleanup pending:</strong> 61 text nodes still use <code>Inter</code> instead of <code>Exo 2</code>.
-            </li>
-            <li>
-              <strong>Instance hygiene &amp; Code Connect:</strong> 126 default-named instance layers remain inside existing instances, and Figma Code Connect awaits componentization + Enterprise seat setup.
-            </li>
-          </ul>
-        </div>
       </section>
 
       {/* 4. Decisions & Trade-offs */}
