@@ -11,6 +11,8 @@ import BackToTop from './components/BackToTop'
 import CustomCursor from './components/CustomCursor'
 import SalesCoachCaseStudy from './components/case-studies/SalesCoachCaseStudy'
 import TamimiCheckoutCaseStudy from './components/case-studies/TamimiCheckoutCaseStudy'
+import NimbusCaseStudy from './components/case-studies/NimbusCaseStudy'
+import OmariedenCaseStudy from './components/case-studies/OmariedenCaseStudy'
 import useScrollReveal from './hooks/useScrollReveal'
 import useSmoothScroll from './hooks/useSmoothScroll'
 
@@ -49,6 +51,26 @@ export default function App() {
       <>
         <CustomCursor />
         <TamimiCheckoutCaseStudy onBack={() => navigate('/')} />
+        <BackToTop />
+      </>
+    )
+  }
+
+  if (route === '/work/nimbus') {
+    return (
+      <>
+        <CustomCursor />
+        <NimbusCaseStudy onBack={() => navigate('/')} />
+        <BackToTop />
+      </>
+    )
+  }
+
+  if (route === '/work/omarieden') {
+    return (
+      <>
+        <CustomCursor />
+        <OmariedenCaseStudy onBack={() => navigate('/')} />
         <BackToTop />
       </>
     )
