@@ -301,17 +301,6 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </div>
           <SalesCoachShowreel />
         </div>
-
-        {/* Cover frame inside concentric bezel (20px outer - 4px padding = 16px inner) */}
-        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
-          <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0E1015]">
-            <img
-              src="/salescoach-cover.png"
-              alt="SalesCoach four-panel interface overview"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-        </div>
       </section>
 
       {/* 2. The Problem */}
