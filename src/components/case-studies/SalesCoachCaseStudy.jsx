@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Award, Check, CheckCircle2, Flag, Pause, Play, ShieldAlert, Sparkles } from 'lucide-react'
+import { Award, Check, CheckCircle2, Flag, ShieldAlert, Sparkles } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
+import SalesCoachShowreel from './SalesCoachShowreel'
 
 const TOC = [
   { id: 'overview', label: 'Overview & 30-sec tour' },
@@ -290,6 +291,15 @@ export default function SalesCoachCaseStudy({ onBack }) {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Interactive Coded Product Showreel */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-white/55">Product walkthrough reel</p>
+            <span className="text-xs text-white/40">Interactive · 5 scenes</span>
+          </div>
+          <SalesCoachShowreel />
         </div>
 
         {/* Cover frame inside concentric bezel (20px outer - 4px padding = 16px inner) */}
