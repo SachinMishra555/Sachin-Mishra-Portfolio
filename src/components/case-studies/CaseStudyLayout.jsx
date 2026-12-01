@@ -194,14 +194,14 @@ export default function CaseStudyLayout({
 
             {/* Mobile/Tablet inline TL;DR (hidden on xl where right rail shows) */}
             {tldr.length > 0 && (
-              <section className="xl:hidden rounded-2xl border border-white/10 bg-[#14161D] p-1.5">
-                <div className="rounded-[10px] border border-white/[0.06] bg-[#0E1015] p-5 space-y-3">
+              <section className="xl:hidden rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+                <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-5 space-y-3">
                   <p className="text-sm font-semibold text-white">TL;DR</p>
                   <div className="divide-y divide-white/10">
                     {tldr.map((row) => (
-                      <div key={row.label} className="py-2.5 first:pt-0 last:pb-0">
+                      <div key={row.label} className="py-3 first:pt-0 last:pb-0">
                         <p className="text-xs font-medium text-white/45">{row.label}</p>
-                        <p className="text-sm text-white/85 mt-0.5 leading-relaxed">{row.value}</p>
+                        <p className="text-sm text-white/85 mt-1 leading-relaxed">{row.value}</p>
                       </div>
                     ))}
                   </div>
@@ -216,8 +216,8 @@ export default function CaseStudyLayout({
           {/* Right Sticky Rail: TL;DR Summary */}
           {tldr.length > 0 && (
             <aside className="hidden xl:block sticky top-24">
-              <div className="rounded-2xl border border-white/10 bg-[#14161D] p-1.5">
-                <div className="rounded-[10px] border border-white/[0.06] bg-[#0E1015] p-4 space-y-3">
+              <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+                <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-semibold text-white">TL;DR</p>
                     <span className="text-[11px] text-white/40">15-sec read</span>

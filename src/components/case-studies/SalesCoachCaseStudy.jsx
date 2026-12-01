@@ -204,16 +204,16 @@ export default function SalesCoachCaseStudy({ onBack }) {
     >
       {/* 1. Overview & 30-second tour */}
       <section id="overview" className="scroll-mt-24 space-y-6">
-        {/* Recognition callout (Untitled UI subtle border) */}
-        <div className="rounded-2xl border border-white/10 bg-[#14161D] p-1.5">
-          <div className="rounded-[10px] border border-white/[0.06] bg-[#0E1015] p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Recognition callout (20px outer - 4px padding = 16px inner) */}
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <Award className="text-accent shrink-0 mt-0.5" size={20} />
+              <Award className="text-accent shrink-0 mt-1" size={20} />
               <div>
                 <p className="text-sm font-semibold text-white">
                   Shortlisted — ET Most Innovative AI Product Awards 2026
                 </p>
-                <p className="text-xs md:text-sm text-white/65 mt-0.5">
+                <p className="text-xs md:text-sm text-white/65 mt-1">
                   SME Track · Marketing, Customer Experience &amp; Revenue Growth (Masters&apos; Union / Shanti Informatics).
                 </p>
               </div>
@@ -222,14 +222,14 @@ export default function SalesCoachCaseStudy({ onBack }) {
               href="https://economictimes.indiatimes.com/et-spotlight/et-ai-awards-2026/shortlisted"
               target="_blank"
               rel="noreferrer"
-              className="shrink-0 inline-flex items-center justify-center h-9 px-3.5 rounded-lg bg-accent text-[#141518] text-xs font-semibold hover:bg-accent-hover active:translate-y-[1px] transition-all"
+              className="shrink-0 inline-flex items-center justify-center h-9 px-4 rounded-[8px] bg-accent text-[#141518] text-xs font-semibold hover:bg-accent-hover active:translate-y-[1px] transition-all"
             >
               Verify shortlist
             </a>
           </div>
         </div>
 
-        {/* Project in 30 seconds (Om Hindlekar pattern + Dqnamo double-bezel) */}
+        {/* Project in 30 seconds (20px outer - 4px padding = 16px inner) */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div>
@@ -245,8 +245,8 @@ export default function SalesCoachCaseStudy({ onBack }) {
             </span>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#14161D] p-1.5">
-            <div className="rounded-[10px] border border-white/[0.06] bg-[#0E1015] overflow-hidden">
+          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+            <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] overflow-hidden">
               {/* Segmented stage tabs */}
               <div className="grid grid-cols-3 border-b border-white/10 bg-white/[0.02]">
                 {STAGES_30S.map((stage, idx) => {
@@ -256,7 +256,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                       key={stage.id}
                       type="button"
                       onClick={() => setStageIdx(idx)}
-                      className={`px-3 py-2.5 text-left border-r last:border-r-0 border-white/10 transition-colors duration-200 cursor-pointer ${
+                      className={`px-3 py-3 text-left border-r last:border-r-0 border-white/10 transition-colors duration-200 cursor-pointer ${
                         active ? 'bg-white/[0.07] text-white' : 'text-white/50 hover:text-white/80'
                       }`}
                     >
@@ -273,7 +273,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
 
               {/* Active stage content */}
               <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1.5 max-w-[500px]">
+                <div className="space-y-2 max-w-[500px]">
                   <p className="text-lg font-heading font-bold text-accent">
                     {activeStage.metric}
                   </p>
@@ -283,7 +283,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                 </div>
                 <a
                   href={activeStage.anchor}
-                  className="shrink-0 inline-flex items-center justify-center h-9 px-3.5 rounded-lg border border-white/15 text-xs font-medium text-white hover:border-accent hover:text-accent active:translate-y-[1px] transition-all"
+                  className="shrink-0 inline-flex items-center justify-center h-9 px-4 rounded-[8px] border border-white/15 text-xs font-medium text-white hover:border-accent hover:text-accent active:translate-y-[1px] transition-all"
                 >
                   {activeStage.cta}
                 </a>
@@ -292,9 +292,9 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </div>
         </div>
 
-        {/* Cover frame inside concentric bezel */}
-        <div className="rounded-2xl border border-white/10 bg-[#14161D] p-1.5">
-          <div className="rounded-[10px] overflow-hidden border border-white/[0.06] bg-[#0E1015]">
+        {/* Cover frame inside concentric bezel (20px outer - 4px padding = 16px inner) */}
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0E1015]">
             <img
               src="/salescoach-cover.png"
               alt="SalesCoach four-panel interface overview"
@@ -322,7 +322,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
           Four role-based panels designed end-to-end
         </h2>
 
-        <div className="rounded-2xl border border-white/10 bg-[#14161D] overflow-hidden">
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -402,8 +402,8 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#14161D] p-1.5">
-          <div className="rounded-[10px] border border-white/[0.06] bg-[#0E1015] overflow-hidden">
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] overflow-hidden">
             {/* Tactile tab bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-white/10 bg-white/[0.02]">
               <div className="flex gap-1.5">
@@ -569,7 +569,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
           Who owned what: AI vs. Design vs. PM &amp; Engineering
         </h2>
 
-        <div className="rounded-2xl border border-white/10 bg-[#14161D] overflow-hidden">
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
@@ -616,7 +616,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </h2>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#14161D] overflow-hidden">
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
