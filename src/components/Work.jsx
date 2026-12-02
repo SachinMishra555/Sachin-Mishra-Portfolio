@@ -33,8 +33,8 @@ const PROJECTS = [
     categories: ['product'],
     description:
       'How might we make mobile grocery checkout faster, more predictable, and free of late-stage fulfilment surprises?',
-    role: 'Product Designer | UX/UI',
-    tags: ['Quick Commerce', 'iOS UX', 'Trade-offs', 'Checkout Flow', 'UI Design'],
+    role: 'Solo Product Designer',
+    tags: ['Live on Play & App Store', 'Quick Commerce', 'iOS & Android', 'Trade-offs', 'Interactive Demo'],
     reverse: false,
     video: '/quick-commerce-cover.mp4',
     imageBg: 'linear-gradient(160deg,#171717 0%,#0b0b0b 100%)',
