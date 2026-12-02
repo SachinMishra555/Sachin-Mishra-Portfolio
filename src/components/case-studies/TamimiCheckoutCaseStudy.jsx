@@ -1,191 +1,604 @@
-import { AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { useState } from 'react'
+import { AlertTriangle, CheckCircle2, Pause, PhoneCall, Play, ShoppingBag, Smartphone, Sparkles, Wallet } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
 
 const TOC = [
-  { id: 'overview', label: 'At a Glance & Constraints' },
-  { id: 'principles', label: 'Design Principles' },
-  { id: 'decisions', label: 'Decisions & Trade-offs' },
-  { id: 'validation', label: 'Honest Validation Status' },
+  { id: 'overview', label: 'Overview & 30-sec tour' },
+  { id: 'problem', label: 'The problem & constraints' },
+  { id: 'principles', label: 'Design principles' },
+  { id: 'decisions', label: 'Decisions & trade-offs' },
+  { id: 'try-it', label: 'Try it yourself' },
+  { id: 'role-clarity', label: 'Role clarity' },
+  { id: 'results', label: 'Live launch & honesty' },
+]
+
+const TLDR = [
+  {
+    label: 'Problem',
+    value: 'Grocery shoppers drop off when delivery slots, stock rules, and wallet totals appear late in checkout.',
+  },
+  {
+    label: 'My role',
+    value: 'Solo designer across the full Tamimi app from scratch; 1 Manager, 8 Developers, daily client standups.',
+  },
+  {
+    label: 'The decision',
+    value: 'Built a single-screen checkout with fulfilment-switch warnings and phone-call substitution.',
+  },
+  {
+    label: 'Shipped',
+    value: 'Live on Google Play Store & Apple App Store (com.zopsmart.scarlet).',
+  },
+  {
+    label: 'Outcome',
+    value: 'Shipped end-to-end grocery checkout; post-launch conversion analytics remain internal to client.',
+  },
+]
+
+const STAGES_30S = [
+  {
+    id: '01',
+    title: 'Client PRD & sprint',
+    metric: '1-week checkout window',
+    summary:
+      'Client handed over upfront research and a full PRD. Built from scratch in daily standups with Tamimi stakeholders and 8 developers.',
+    anchor: '#problem',
+    cta: 'See constraints',
+  },
+  {
+    id: '02',
+    title: 'Safeguard trade-offs',
+    metric: '3 core protections',
+    summary:
+      'Single-screen summary, explicit Delivery ↔ Pickup reset warnings, and local phone-call substitution for fresh groceries.',
+    anchor: '#decisions',
+    cta: 'Read decisions',
+  },
+  {
+    id: '03',
+    title: 'Live in Saudi Arabia',
+    metric: 'iOS & Play Store',
+    summary:
+      'Adopted Tamimi’s brand design system and Themari loyalty wallet; shipped live to shoppers across Saudi Arabia.',
+    anchor: '#try-it',
+    cta: 'Try the checkout',
+  },
 ]
 
 const PRINCIPLES = [
   {
-    title: 'Prevent Surprises',
-    desc: 'Surface fees, delivery slots, and stock limits before the user commits to tapping Place Order.',
+    principle: 'Prevent surprises',
+    ui: 'Surface delivery fees, time slots, and stock limits before the user taps Place Order.',
   },
   {
-    title: 'Show Consequences',
-    desc: 'Warn clearly when switching fulfilment (Delivery ↔ Pickup) will affect item availability or time slots.',
+    principle: 'Show consequences',
+    ui: 'Warn clearly before switching Delivery ↔ Pickup whenever cart items or time slots will reset.',
   },
   {
-    title: 'Reveal Detail Progressively',
-    desc: 'Keep the primary checkout scannable while tucking secondary edits (address, wallet, notes) into focused bottom sheets.',
+    principle: 'Reveal detail progressively',
+    ui: 'Keep the main checkout scannable while tucking address, Themari wallet, and notes into bottom sheets.',
   },
   {
-    title: 'Always Give a Way Forward',
-    desc: 'Provide practical fallbacks—including local phone-call substitution—when an item goes out of stock.',
+    principle: 'Always give a way forward',
+    ui: 'Offer phone-call substitution, auto-replace, or refund options when fresh items go out of stock.',
   },
 ]
 
 const DECISIONS = [
   {
     num: '01',
-    title: 'Single-Screen Checkout Over Multi-Step Wizard',
+    title: 'Single-screen checkout over a multi-step wizard',
     choice:
-      'Consolidated address, fulfilment slot, substitution preference, payment (including Themari wallet), and order summary onto one scrollable screen.',
+      'Consolidated address, fulfilment slot, substitution rule, Themari wallet/payment, and order total onto one scrollable screen.',
     reason:
-      'Grocery shoppers already spend time building large carts; forcing them through 4 separate steps increases drop-off and hides the final total until the end.',
+      'Grocery shoppers build large baskets; forcing 4 separate steps increases drop-off and hides the final total until the end.',
     tradeOff:
-      'Creates a denser vertical screen that requires disciplined visual hierarchy and progressive bottom sheets.',
+      'Creates a denser vertical screen that relies on strict hierarchy and bottom sheets for secondary edits.',
   },
   {
     num: '02',
-    title: 'Explicit Warning Before Fulfilment Switching',
+    title: 'Explicit warning before fulfilment switching',
     choice:
-      'Added a confirmation prompt before switching between Delivery and Pickup whenever cart items or time slots are affected.',
+      'Added a confirmation prompt before switching between Delivery and Store Pickup whenever cart stock or slots change.',
     reason:
-      'Silent resets frustrate users who just spent 10 minutes selecting groceries.',
+      'Silent cart or slot resets frustrate shoppers who spent 10 minutes building a weekly grocery basket.',
     tradeOff:
-      'Adds one extra confirmation modal when switching modes, trading speed for zero accidental cart loss.',
+      'Adds one extra confirmation modal when switching modes, trading speed for zero accidental data loss.',
   },
   {
     num: '03',
-    title: 'Phone-Call Substitution Option',
+    title: 'Phone-call substitution option for fresh items',
     choice:
-      'Included "Call me for substitutions" alongside automatic replacement or refund options.',
+      'Included "Call me for substitutions" alongside automatic replacement or refund.',
     reason:
       'In Saudi Arabian grocery retail, shoppers expect direct human confirmation for fresh produce and household staples.',
     tradeOff:
-      'Creates operational call overhead for store pickers compared to fully automated substitution rules.',
+      'Creates operational phone-call overhead for store pickers compared to fully automated substitution.',
   },
 ]
 
 export default function TamimiCheckoutCaseStudy({ onBack }) {
+  const [stageIdx, setStageIdx] = useState(2)
+  const [videoPlaying, setVideoPlaying] = useState(true)
+  const [fulfilment, setFulfilment] = useState('delivery')
+  const [pendingSwitch, setPendingSwitch] = useState(null)
+  const [subRule, setSubRule] = useState('call')
+  const [useThemari, setUseThemari] = useState(true)
+  const [placed, setPlaced] = useState(false)
+
+  const activeStage = STAGES_30S[stageIdx]
+  const baseSubtotal = 248
+  const deliveryFee = fulfilment === 'delivery' ? 15 : 0
+  const walletDiscount = useThemari ? 25 : 0
+  const total = baseSubtotal + deliveryFee - walletDiscount
+
+  const handleFulfilmentClick = (nextMode) => {
+    if (nextMode === fulfilment) return
+    setPendingSwitch(nextMode)
+  }
+
   return (
     <CaseStudyLayout
       title="Tamimi Markets — Checkout"
-      subtitle="Making Mobile Grocery Checkout Predictable (iOS)"
-      badge="In Development · Explicit Trade-offs & Honest Validation"
+      subtitle="Designing a predictable mobile grocery checkout from scratch for Saudi Arabia’s Tamimi Markets."
+      badge="Live on Play Store & App Store · Solo Designer (Full App)"
       onBack={onBack}
       toc={TOC}
+      tldr={TLDR}
+      railMeta={[
+        { label: 'Client', value: 'Tamimi Markets (KSA)' },
+        { label: 'Agency', value: 'Skyview Smart Solutions' },
+        { label: 'Scope', value: 'Full App · Checkout Focus' },
+        { label: 'Status', value: 'Live (Play & App Store)' },
+      ]}
       meta={[
-        { label: 'Role', value: 'Product Designer (UX/UI)' },
-        { label: 'Client', value: 'Tamimi Markets (Saudi Arabia)' },
-        { label: 'Window', value: '1-Week Flow Sprint' },
-        { label: 'Platform', value: 'iOS Mobile App' },
-        { label: 'Status', value: 'In Development' },
+        { label: 'Role', value: 'Solo Product Designer' },
+        { label: 'Team', value: '1 Manager · 8 Developers' },
+        { label: 'Sprint', value: '1-week checkout flow' },
+        { label: 'System', value: 'Tamimi Brand & Themari' },
+        { label: 'Status', value: 'Live (com.zopsmart.scarlet)' },
       ]}
       secondaryLinks={[
         {
-          label: 'Inspect Figma File',
+          label: 'Google Play Store',
+          href: 'https://play.google.com/store/apps/details?id=com.zopsmart.scarlet&hl=en_IN',
+        },
+        {
+          label: 'Figma file',
           href: 'https://www.figma.com/design/dmrmqZ6XM4CdeY8qZEub9j/Mobile-App--Developer-Handoff--?node-id=169-2788&t=g0fQZOERUoMO3vEd-1',
         },
       ]}
     >
-      {/* 1. Overview & Constraints */}
+      {/* 1. Overview & 30-second tour */}
       <section id="overview" className="scroll-mt-24 space-y-6">
-        <div>
-          <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white mb-3">
-            Context &amp; Real-World Constraints
-          </h2>
-          <p className="text-white/75 text-[15px] md:text-[17px] leading-relaxed">
-            Designed from scratch for Tamimi Markets&apos; iOS grocery app within a tight{' '}
-            <strong className="text-white">1-week design window</strong>. Because there was no legacy Tamimi checkout to audit, every safeguard had to balance clarity against delivery-sprint speed.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-elevated border border-white/10">
-            <p className="text-[11px] uppercase tracking-wider text-accent mb-1">Scope</p>
-            <p className="text-[14px] text-white/80">
-              English, mobile-first checkout flow; Arabic / RTL localization deferred to a subsequent phase.
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-elevated border border-white/10">
-            <p className="text-[11px] uppercase tracking-wider text-accent mb-1">Baseline</p>
-            <p className="text-[14px] text-white/80">
-              Built from scratch with no prior analytics baseline—focused on eliminating late-stage fulfilment surprises.
-            </p>
-          </div>
-        </div>
-
-        <div className="rounded-2xl overflow-hidden border border-white/10 bg-elevated max-h-[460px]">
-          <video
-            src="/quick-commerce-cover.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </section>
-
-      {/* 2. Design Principles */}
-      <section id="principles" className="scroll-mt-24 space-y-5">
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          4 Principles Guiding the Flow
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {PRINCIPLES.map((p) => (
-            <div key={p.title} className="p-5 rounded-2xl bg-elevated border border-white/10">
-              <h3 className="font-heading font-bold text-[17px] text-white mb-1.5">{p.title}</h3>
-              <p className="text-[13px] md:text-[14px] text-white/70 leading-relaxed">{p.desc}</p>
+        {/* Live App Store / Play Store Callout */}
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <Smartphone className="text-accent shrink-0 mt-1" size={20} />
+              <div>
+                <p className="text-sm font-semibold text-white">
+                  Shipped &amp; live on Google Play Store and Apple App Store
+                </p>
+                <p className="text-xs md:text-sm text-white/65 mt-1">
+                  Built the entire Tamimi Markets D2C grocery app from scratch; this case study focuses on the checkout architecture.
+                </p>
+              </div>
             </div>
-          ))}
+            <a
+              href="https://play.google.com/store/apps/details?id=com.zopsmart.scarlet&hl=en_IN"
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 inline-flex items-center justify-center h-9 px-4 rounded-[8px] bg-accent text-[#141518] text-xs font-semibold hover:bg-accent-hover active:translate-y-[1px] transition-all"
+            >
+              View on Play Store
+            </a>
+          </div>
+        </div>
+
+        {/* Project in 30 seconds */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-heading font-semibold text-xl md:text-2xl text-white">
+                The project in 30 seconds
+              </h2>
+              <p className="text-sm text-white/55">
+                From client PRD to a live Saudi grocery checkout flow.
+              </p>
+            </div>
+            <span className="text-xs font-mono text-white/45">
+              0{stageIdx + 1} / 0{STAGES_30S.length}
+            </span>
+          </div>
+
+          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+            <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] overflow-hidden">
+              <div className="grid grid-cols-3 border-b border-white/10 bg-white/[0.02]">
+                {STAGES_30S.map((stage, idx) => {
+                  const active = idx === stageIdx
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      onClick={() => setStageIdx(idx)}
+                      className={`px-3 py-3 text-left border-r last:border-r-0 border-white/10 transition-colors duration-200 cursor-pointer ${
+                        active ? 'bg-white/[0.07] text-white' : 'text-white/50 hover:text-white/80'
+                      }`}
+                    >
+                      <span className={`text-[11px] font-mono block ${active ? 'text-accent' : 'text-white/35'}`}>
+                        {stage.id}
+                      </span>
+                      <span className="text-xs md:text-sm font-medium block truncate">
+                        {stage.title}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-2 max-w-[500px]">
+                  <p className="text-lg font-heading font-bold text-accent">
+                    {activeStage.metric}
+                  </p>
+                  <p className="text-sm text-white/80 leading-relaxed">
+                    {activeStage.summary}
+                  </p>
+                </div>
+                <a
+                  href={activeStage.anchor}
+                  className="shrink-0 inline-flex items-center justify-center h-9 px-4 rounded-[8px] border border-white/15 text-xs font-medium text-white hover:border-accent hover:text-accent active:translate-y-[1px] transition-all"
+                >
+                  {activeStage.cta}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Embedded Product Walkthrough Video (20px outer - 4px padding = 16px inner) */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-white/55">Checkout interaction preview</p>
+            <button
+              type="button"
+              onClick={() => {
+                const vid = document.getElementById('tamimi-video')
+                if (!vid) return
+                if (vid.paused) {
+                  vid.play()
+                  setVideoPlaying(true)
+                } else {
+                  vid.pause()
+                  setVideoPlaying(false)
+                }
+              }}
+              className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white cursor-pointer"
+            >
+              {videoPlaying ? <Pause size={12} /> : <Play size={12} />}
+              {videoPlaying ? 'Pause clip' : 'Play clip'}
+            </button>
+          </div>
+          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+            <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0E1015] max-h-[440px]">
+              <video
+                id="tamimi-video"
+                src="/quick-commerce-cover.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. Decisions & Trade-offs */}
-      <section id="decisions" className="scroll-mt-24 space-y-5">
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          Every Safeguard Costs Something: Decisions &amp; Trade-offs
+      {/* 2. The Problem & Constraints */}
+      <section id="problem" className="scroll-mt-24 space-y-4">
+        <p className="text-xs font-medium text-white/45">Context &amp; constraints</p>
+        <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
+          Built from scratch inside a 1-week checkout window.
         </h2>
-        <div className="space-y-4">
+        <p className="text-base text-white/75 leading-relaxed">
+          Tamimi Markets provided upfront research and a full product requirements document (PRD), reviewed daily in standups with client stakeholders. Because there was no legacy checkout analytics baseline to audit, the flow had to adopt Tamimi&apos;s existing brand design system and Themari loyalty wallet while preventing late-stage surprises around delivery slots, store pickup switching, and out-of-stock substitutions.
+        </p>
+      </section>
+
+      {/* 3. Design Principles (Untitled UI 1px-divided table) */}
+      <section id="principles" className="scroll-mt-24 space-y-4">
+        <p className="text-xs font-medium text-white/45">Design principles</p>
+        <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white">
+          Four rules guiding the checkout flow
+        </h2>
+
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                <th className="px-4 py-2.5">Principle</th>
+                <th className="px-4 py-2.5">How it shows up in UI</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10 text-sm">
+              {PRINCIPLES.map((p) => (
+                <tr key={p.principle} className="hover:bg-white/[0.02] transition-colors">
+                  <td className="px-4 py-4 font-medium text-white whitespace-nowrap align-top">
+                    {p.principle}
+                  </td>
+                  <td className="px-4 py-4 text-white/75 leading-relaxed">{p.ui}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 4. Decisions & Trade-offs */}
+      <section id="decisions" className="scroll-mt-24 space-y-5">
+        <div>
+          <p className="text-xs font-medium text-white/45">Design decisions</p>
+          <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white mt-1">
+            Every safeguard costs something
+          </h2>
+        </div>
+
+        <div className="divide-y divide-white/10 border-y border-white/10">
           {DECISIONS.map((d) => (
-            <div
-              key={d.num}
-              className="p-5 md:p-6 rounded-2xl bg-elevated border border-white/10 space-y-3"
-            >
-              <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-md bg-accent/15 text-accent font-mono text-[12px] font-semibold">
-                  {d.num}
-                </span>
-                <h3 className="font-heading font-bold text-[17px] md:text-[20px] text-white">
+            <article key={d.num} className="py-6 space-y-2.5">
+              <div className="flex items-baseline gap-3">
+                <span className="text-xs font-mono text-accent">{d.num}</span>
+                <h3 className="font-heading font-semibold text-lg text-white">
                   {d.title}
                 </h3>
               </div>
-              <p className="text-[14px] text-white/85">
-                <strong className="text-white">I chose:</strong> {d.choice}
+              <p className="text-sm md:text-[15px] text-white/85 leading-relaxed">
+                <span className="text-white/50 font-medium">Choice: </span>
+                {d.choice}
               </p>
-              <p className="text-[14px] text-white/70">
-                <strong className="text-white">Because:</strong> {d.reason}
+              <p className="text-sm md:text-[15px] text-white/70 leading-relaxed">
+                <span className="text-white/50 font-medium">Why: </span>
+                {d.reason}
               </p>
-              <p className="text-[14px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
-                <strong>The trade-off was:</strong> {d.tradeOff}
+              <p className="text-sm text-amber-200/90 bg-amber-500/[0.07] border border-amber-500/20 rounded-[8px] px-4 py-3 leading-relaxed">
+                <span className="font-medium">Trade-off: </span>
+                {d.tradeOff}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* 4. Honest Validation */}
-      <section id="validation" className="scroll-mt-24 space-y-4">
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          Where This Stands, Honestly
+      {/* 5. Try It Yourself Interactive Checkout Simulator */}
+      <section id="try-it" className="scroll-mt-24 space-y-4">
+        <div>
+          <p className="text-xs font-medium text-white/45 flex items-center gap-1.5">
+            <Sparkles size={13} className="text-accent" />
+            Interactive sandbox
+          </p>
+          <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white mt-1">
+            Test the checkout safeguards yourself
+          </h2>
+          <p className="text-sm text-white/60 mt-1">
+            Switch between Delivery and Pickup to trigger the slot-reset warning, choose a substitution rule, and apply the Themari wallet.
+          </p>
+        </div>
+
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-5 space-y-5 relative">
+            {/* Fulfilment Switch */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <ShoppingBag size={16} className="text-accent" />
+                <span className="text-sm font-medium text-white">Fulfilment mode</span>
+              </div>
+              <div className="flex gap-1 p-1 rounded-[12px] bg-white/[0.04] border border-white/10">
+                {[
+                  { id: 'delivery', label: 'Delivery (SAR 15)' },
+                  { id: 'pickup', label: 'Store pickup (Free)' },
+                ].map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => handleFulfilmentClick(m.id)}
+                    className={`h-8 px-3 rounded-[8px] text-xs font-medium transition-all cursor-pointer ${
+                      fulfilment === m.id
+                        ? 'bg-accent text-[#141518]'
+                        : 'text-white/65 hover:text-white'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Warning Modal on Fulfilment Switch */}
+            {pendingSwitch && (
+              <div className="p-4 rounded-[12px] bg-amber-500/10 border border-amber-400/40 space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="text-amber-300 shrink-0 mt-0.5" size={16} />
+                  <div>
+                    <p className="text-sm font-medium text-white">
+                      Switch to {pendingSwitch === 'pickup' ? 'Store pickup' : 'Delivery'}?
+                    </p>
+                    <p className="text-xs text-white/70 mt-1">
+                      Changing fulfilment mode will clear your current time slot (4:00–6:00 PM) and re-check fresh produce stock.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-2 justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setPendingSwitch(null)}
+                    className="h-8 px-3 rounded-[8px] border border-white/15 text-xs text-white/75 hover:text-white cursor-pointer"
+                  >
+                    Keep {fulfilment}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFulfilment(pendingSwitch)
+                      setPendingSwitch(null)
+                      setPlaced(false)
+                    }}
+                    className="h-8 px-3 rounded-[8px] bg-accent text-[#141518] text-xs font-semibold cursor-pointer"
+                  >
+                    Confirm switch
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Substitution Preference */}
+            <div className="space-y-2">
+              <p className="text-xs font-medium text-white/55 flex items-center gap-1.5">
+                <PhoneCall size={13} className="text-accent" />
+                If an item is out of stock
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {[
+                  { id: 'call', label: 'Call me for substitutions' },
+                  { id: 'auto', label: 'Auto-replace similar' },
+                  { id: 'refund', label: 'Refund unavailable item' },
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setSubRule(opt.id)
+                      setPlaced(false)
+                    }}
+                    className={`p-3 rounded-[12px] border text-left text-xs font-medium transition-all cursor-pointer ${
+                      subRule === opt.id
+                        ? 'bg-accent/15 border-accent text-white'
+                        : 'bg-white/[0.02] border-white/10 text-white/65 hover:border-white/25'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Themari Wallet & Order Summary */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => {
+                  setUseThemari((v) => !v)
+                  setPlaced(false)
+                }}
+                className={`inline-flex items-center gap-2 h-9 px-3 rounded-[8px] border text-xs font-medium cursor-pointer transition-all ${
+                  useThemari
+                    ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                    : 'border-white/15 text-white/70'
+                }`}
+              >
+                <Wallet size={13} />
+                {useThemari ? 'Themari Wallet applied (-SAR 25)' : 'Apply Themari Wallet (-SAR 25)'}
+              </button>
+
+              <div className="flex items-center gap-4">
+                <div className="text-right">
+                  <p className="text-[11px] text-white/45">Total ({fulfilment})</p>
+                  <p className="text-base font-heading font-bold text-white">SAR {total}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPlaced(true)}
+                  className="h-9 px-4 rounded-[8px] bg-accent text-[#141518] text-xs font-semibold hover:bg-accent-hover active:translate-y-[1px] transition-all cursor-pointer"
+                >
+                  {placed ? 'Order simulated ✓' : 'Place order'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Role Clarity & AI Honesty */}
+      <section id="role-clarity" className="scroll-mt-24 space-y-4">
+        <p className="text-xs font-medium text-white/45">Role clarity</p>
+        <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white">
+          Solo design ownership across a 9-person delivery team
         </h2>
-        <div className="p-5 md:p-6 rounded-2xl bg-elevated border border-white/10 space-y-3">
+
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                <th className="px-4 py-2.5">Owner</th>
+                <th className="px-4 py-2.5">Responsibility</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10 text-sm">
+              <tr>
+                <td className="px-4 py-4 font-medium text-accent whitespace-nowrap align-top">
+                  Solo designer (Me)
+                </td>
+                <td className="px-4 py-4 text-white/85 leading-relaxed">
+                  Designed the entire Tamimi Markets mobile application from scratch—translating the client PRD into IA, user flows, checkout architecture, edge states, and developer handoff while adopting Tamimi&apos;s brand system.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-4 font-medium text-white whitespace-nowrap align-top">
+                  Client &amp; 1 Manager
+                </td>
+                <td className="px-4 py-4 text-white/75 leading-relaxed">
+                  Tamimi Markets stakeholders supplied upfront research and the full requirements document; reviewed progress in daily standups with 1 delivery manager.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-4 font-medium text-white whitespace-nowrap align-top">
+                  8 Developers
+                </td>
+                <td className="px-4 py-4 text-white/75 leading-relaxed">
+                  Built the production iOS and Android apps (powered by ZopSmart retail infrastructure) and integrated Themari wallet and store-slot APIs.
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-4 font-medium text-white/60 whitespace-nowrap align-top">
+                  AI usage
+                </td>
+                <td className="px-4 py-4 text-white/65 leading-relaxed">
+                  Minimal AI used in UI design—this was a human-led sprint grounded directly in Tamimi&apos;s established brand system and client PRD.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 7. Live Launch & Honesty */}
+      <section id="results" className="scroll-mt-24 space-y-4">
+        <p className="text-xs font-medium text-white/45">Outcome &amp; transparency</p>
+        <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white">
+          Live on iOS &amp; Android, with honest metric boundaries
+        </h2>
+
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] p-5 space-y-3 text-sm">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="text-amber-400 shrink-0 mt-0.5" size={18} />
-            <p className="text-[14px] text-white/80">
-              <strong>Validation Status:</strong> In development — not yet launched or validated with live usability testing. Goals (faster completion, fewer accidental slot resets, clearer substitution handling) are{' '}
-              <strong>design hypotheses, not measured outcomes</strong>.
+            <CheckCircle2 className="text-emerald-400 shrink-0 mt-0.5" size={17} />
+            <p className="text-white/85">
+              <strong>Verified Live App:</strong> Published on{' '}
+              <a
+                href="https://play.google.com/store/apps/details?id=com.zopsmart.scarlet&hl=en_IN"
+                target="_blank"
+                rel="noreferrer"
+                className="text-accent underline"
+              >
+                Google Play Store (com.zopsmart.scarlet)
+              </a>{' '}
+              and Apple App Store for shoppers across Saudi Arabia.
             </p>
           </div>
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="text-emerald-400 shrink-0 mt-0.5" size={18} />
-            <p className="text-[14px] text-white/75">
-              <strong>Next Verification Step:</strong> Run moderated usability tests on fulfilment switching and Themari wallet selection once the staging build is ready.
+            <AlertTriangle className="text-amber-400 shrink-0 mt-0.5" size={17} />
+            <p className="text-white/65">
+              <strong>What Remains Private:</strong> Post-launch checkout conversion and order-volume analytics are internal to Tamimi Markets and not publicly disclosed—so no fabricated metrics are claimed here.
             </p>
           </div>
         </div>
