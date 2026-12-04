@@ -287,7 +287,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
         <div className="space-y-3">
           <p className="text-xs font-medium text-white/45">The problem</p>
           <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
-            Managers couldn&apos;t hear 240–250 calls a day. The AI that fixed that at first lost the reps&apos; trust.
+            Managers couldn&apos;t review 240–250 calls a day. Early AI scoring created a trust problem.
           </h2>
           <p className="text-base text-white/75 leading-relaxed">
             Masters&apos; Union&apos;s 12–15 sales teams handle 240–250 prospect calls a day. Managers can manually review only a fraction, so skill gaps and risky claims go unseen. Automated AI scoring promised full coverage, but in testing it backfired. Very short hangups skewed rep averages, poor audio triggered false flags, and a single blended score hid reps who converted well while making promises they weren&apos;t authorised to make. If reps don&apos;t trust the score, they won&apos;t use the coaching.
