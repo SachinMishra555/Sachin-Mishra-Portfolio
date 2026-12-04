@@ -18,7 +18,7 @@ const PROJECTS = [
     categories: ['ai', 'product', 'strategy'],
     description:
       'How might we help sales representatives improve conversations and team productivity through real-time AI assistance?',
-    role: 'Sole Product Designer',
+    role: 'Led sales rep & manager workflows (2-designer team)',
     tags: ['AI SaaS', 'Human-in-the-Loop', 'Enterprise Platform', '4 Role Panels', 'Interactive Demo'],
     reverse: true,
     image: '/salescoach-cover.png',
@@ -66,7 +66,7 @@ const PROJECTS = [
     categories: ['product', 'strategy'],
     description:
       'How might we translate a physical luxury department store in Saudi Arabia into a live, bilingual (LTR/RTL) digital shopping experience?',
-    role: 'Sole Product Designer',
+    role: 'Led sales rep & manager workflows (2-designer team)',
     tags: ['Live Since Nov 2025', 'Design System', 'RTL/LTR', 'Client Discovery', 'Interactive Demo'],
     reverse: false,
     image: '/omarieden-cover.png',
