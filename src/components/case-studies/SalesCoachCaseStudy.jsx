@@ -5,18 +5,18 @@ import SalesCoachShowreel from './SalesCoachShowreel'
 
 const TOC = [
   { id: 'overview', label: 'Overview & 30-sec tour' },
-  { id: 'problem', label: 'The problem' },
+  { id: 'problem', label: 'Brief vs. reframe' },
   { id: 'architecture', label: '4-panel system scope' },
   { id: 'decisions', label: 'Decisions & trade-offs' },
   { id: 'try-it', label: 'Try it yourself' },
   { id: 'role-clarity', label: 'Role clarity' },
-  { id: 'results', label: 'Live impact & status' },
+  { id: 'results', label: 'Testing, impact & scope' },
 ]
 
 const TLDR = [
   {
     label: 'Problem',
-    value: 'Manual call QA could not scale across 180–200 daily calls; black-box AI scores break rep trust.',
+    value: 'Across 240–250 daily calls, managers couldn’t evaluate every rep and early AI scoring wasted tokens on short hangups.',
   },
   {
     label: 'My role',
@@ -24,15 +24,15 @@ const TLDR = [
   },
   {
     label: 'The decision',
-    value: 'Built guardrails—22s short-call guard, 2×2 matrix, AI Interpretation Gate, and Feedback Clusters.',
+    value: 'Added a 22s short-call guard, 2×2 matrix, AI Interpretation Gate, and rep-to-manager dispute overrides.',
   },
   {
     label: 'Shipped',
-    value: 'Live at salescoach.mastersunion.org (Let’s Dojo AI) across 12–15 sales teams.',
+    value: 'Live at salescoach.mastersunion.org across 12–15 sales teams (external B2B SaaS rollout scoped to Phase 2).',
   },
   {
     label: 'Outcome',
-    value: 'ET AI Awards 2026 shortlisted; models 10× coaching speed & up to 45% fewer missed compliance risks.',
+    value: '1-month internal + live student pilot turned prospects into hot leads & boosted rep confidence; ET AI Awards 2026 shortlisted.',
   },
 ]
 
@@ -40,27 +40,27 @@ const STAGES_30S = [
   {
     id: '01',
     title: 'The bottleneck',
-    metric: '180–200 calls/day',
+    metric: '240–250 calls/day',
     summary:
-      'Managers could only sample a fraction of calls manually. Meanwhile, voicemails and hangups under 22s polluted early automated pipelines.',
+      'Managers needed to evaluate reps and spot skill gaps, while early AI testing wasted tokens analyzing short hangups and voicemails.',
     anchor: '#problem',
-    cta: 'See the problem',
+    cta: 'See the reframe',
   },
   {
     id: '02',
     title: 'Trust-first AI',
     metric: '4 safety guardrails',
     summary:
-      'Added a 22s short-call guard, 2×2 Conversion vs. Compliance matrix, pre-simulation AI Interpretation Gate, and human Report an Issue overrides.',
+      'Added a 22s short-call guard, 2×2 Conversion vs. Compliance matrix, AI Interpretation Gate, and rep Report an Issue overrides.',
     anchor: '#decisions',
     cta: 'Read decisions',
   },
   {
     id: '03',
-    title: 'Live in production',
-    metric: '12–15 sales teams',
+    title: 'Tested & live',
+    metric: '1-month pilot · 12–15 teams',
     summary:
-      'Shipped across 4 role panels at salescoach.mastersunion.org and shortlisted at ET Most Innovative AI Product Awards 2026.',
+      'Validated across internal roleplay and live student calls; shipped at salescoach.mastersunion.org and shortlisted at ET AI Awards 2026.',
     anchor: '#try-it',
     cta: 'Try the sandbox',
   },
@@ -135,7 +135,7 @@ const DECISIONS = [
 const BENCHMARKS = [
   {
     dimension: 'Live platform volume',
-    metric: '180–200 calls/day',
+    metric: '240–250 calls/day',
     basis: 'Observed live usage across 12–15 sales teams at Masters’ Union',
   },
   {
@@ -173,7 +173,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
   return (
     <CaseStudyLayout
       title="SalesCoach"
-      subtitle="Turning 180–200 daily sales calls into verifiable coaching without black-box AI grading."
+      subtitle="An AI compliance flag is worse than no flag if it is wrong and a rep cannot challenge it."
       badge="Live at salescoach.mastersunion.org · ET AI Awards 2026 shortlisted"
       onBack={onBack}
       toc={TOC}
@@ -187,8 +187,8 @@ export default function SalesCoachCaseStudy({ onBack }) {
       meta={[
         { label: 'Role', value: 'Product Designer (1 of 2)' },
         { label: 'Team', value: 'PM Gaurav · 6 SDEs (2 AI)' },
-        { label: 'Timeline', value: '2 months' },
-        { label: 'Live scale', value: '180–200 calls/day' },
+        { label: 'Timeline', value: '2 months + 1-mo pilot' },
+        { label: 'Live scale', value: '240–250 calls/day' },
         { label: 'Teams', value: '12–15 sales teams' },
       ]}
       secondaryLinks={[
@@ -303,15 +303,52 @@ export default function SalesCoachCaseStudy({ onBack }) {
         </div>
       </section>
 
-      {/* 2. The Problem */}
-      <section id="problem" className="scroll-mt-24 space-y-4">
-        <p className="text-xs font-medium text-white/45">The problem</p>
-        <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
-          A compliance flag is harmful if it is wrong and cannot be challenged.
-        </h2>
-        <p className="text-base text-white/75 leading-relaxed">
-          Across 12–15 sales teams handling 180–200 calls daily, managers could only sample a small fraction of recordings manually. Simply dropping an LLM score on top of transcripts failed early testing: voicemails under 22 seconds distorted averages, poor audio triggered false-positive compliance flags, and a single combined score let high-converting reps hide risky promises.
-        </p>
+      {/* 2. Brief vs. Reframe & Insights */}
+      <section id="problem" className="scroll-mt-24 space-y-6">
+        <div className="space-y-3">
+          <p className="text-xs font-medium text-white/45">The problem</p>
+          <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
+            240–250 daily calls was too many to sample—but naive AI scoring broke rep trust.
+          </h2>
+          <p className="text-base text-white/75 leading-relaxed">
+            Across 12–15 sales teams at Masters&apos; Union handling 240–250 prospect calls a day, managers could only manually review a fraction of recordings to spot skill gaps and risky claims. During testing, automated scoring surfaced a second problem: short hangups under 22 seconds wasted LLM tokens and skewed averages, poor audio triggered noisy flags, and a single blended score hid high-converting reps making unauthorized promises.
+          </p>
+        </div>
+
+        {/* Brief vs. Frame */}
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                <th className="px-4 py-2.5">Original brief</th>
+                <th className="px-4 py-2.5">What testing revealed (the reframe)</th>
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              <tr>
+                <td className="px-4 py-4 text-white/75 leading-relaxed align-top border-r border-white/10 w-1/2">
+                  Build a tool so sales reps improve their skills and student conversions, while managers evaluate performance and identify specific training needs.
+                </td>
+                <td className="px-4 py-4 text-white/85 leading-relaxed align-top w-1/2">
+                  Reps won&apos;t trust or adopt AI coaching if short calls tank their scores or wrong AI flags go unchallenged—so v1 prioritized confidence-building guardrails before external B2B commercialization.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Insight Lines */}
+        <div className="space-y-2.5">
+          <p className="text-xs font-medium text-white/45">Key insights from testing</p>
+          <ul className="space-y-2 text-sm text-white/80">
+            <li className="p-3 rounded-[12px] bg-[#14161D] border border-white/10">
+              I found during testing that AI was analyzing every short hangup and wasting tokens, which led me to add the <strong>22s Short-Call Guard</strong>.
+            </li>
+            <li className="p-3 rounded-[12px] bg-[#14161D] border border-white/10">
+              I found that reps felt discouraged when AI misflagged a good call, which led me to give reps full power to <strong>Report an Issue</strong> so managers make the final call.
+            </li>
+          </ul>
+        </div>
       </section>
 
       {/* 3. 4-Panel System Scope (Untitled UI 1px-divided table) */}
@@ -582,7 +619,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                   AI pipeline
                 </td>
                 <td className="px-4 py-4 text-white/75 leading-relaxed">
-                  Transcribes 180–200 daily calls, scores against Knowledge Base rules, extracts quoted evidence, and simulates objection roleplay in AI Playground.
+                  Transcribes 240–250 daily calls, scores against Knowledge Base rules, extracts quoted evidence, and simulates objection roleplay in AI Playground.
                 </td>
               </tr>
               <tr>
@@ -642,8 +679,14 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#14161D] p-4 space-y-2 text-sm">
-          <div className="flex items-start gap-2.5">
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] p-5 space-y-3 text-sm">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="text-emerald-400 shrink-0 mt-0.5" size={17} />
+            <p className="text-white/85">
+              <strong>1-Month Real-User Pilot:</strong> Tested across both internal roleplay (team members posing as prospective higher-ed students) and live student calls. Prospects were impressed by rep readiness and turned into hot leads, while reps and managers reported stronger confidence on calls.
+            </p>
+          </div>
+          <div className="flex items-start gap-3">
             <CheckCircle2 className="text-emerald-400 shrink-0 mt-0.5" size={17} />
             <p className="text-white/85">
               <strong>Verified in production:</strong> Live at{' '}
@@ -655,11 +698,11 @@ export default function SalesCoachCaseStudy({ onBack }) {
               >
                 salescoach.mastersunion.org
               </a>{' '}
-              across 12–15 sales teams (~180–200 calls/day) and shortlisted at ET AI Awards 2026.
+              across 12–15 sales teams (~240–250 calls/day) and shortlisted at ET AI Awards 2026.
             </p>
           </div>
           <p className="text-xs text-white/55 pl-7">
-            Note on numbers: ROI gains (10× coaching speed, ~217 hrs/mo, up to 45% fewer missed compliance issues, +2% to +15% conversion model) and Performance Engine averages (94% / 85% / 78%) are platform model benchmarks rather than audited longitudinal A/B test results.
+            <strong>Deliberately out of scope in v1:</strong> External B2B SaaS subscription rollout was deferred to Phase 2 so v1 could focus 100% on internal rep confidence and manager coaching. ROI gains (10× coaching speed, ~217 hrs/mo, up to 45% fewer missed compliance issues, +2% to +15% conversion) and averages (94% / 85% / 78%) are platform model benchmarks.
           </p>
         </div>
       </section>

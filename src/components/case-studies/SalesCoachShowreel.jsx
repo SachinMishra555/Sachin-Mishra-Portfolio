@@ -327,7 +327,7 @@ export default function SalesCoachShowreel() {
                   </div>
 
                   <p className="text-[10px] text-white/45">
-                    Live at salescoach.mastersunion.org · 180–200 daily calls.
+                    Live at salescoach.mastersunion.org · 240–250 daily calls.
                   </p>
                 </div>
               </div>
