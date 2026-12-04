@@ -308,10 +308,10 @@ export default function SalesCoachCaseStudy({ onBack }) {
         <div className="space-y-3">
           <p className="text-xs font-medium text-white/45">The problem</p>
           <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
-            240–250 daily calls was too many to sample—but naive AI scoring broke rep trust.
+            Managers couldn&apos;t hear 240–250 calls a day. The AI that fixed that at first lost the reps&apos; trust.
           </h2>
           <p className="text-base text-white/75 leading-relaxed">
-            Across 12–15 sales teams at Masters&apos; Union handling 240–250 prospect calls a day, managers could only manually review a fraction of recordings to spot skill gaps and risky claims. During testing, automated scoring surfaced a second problem: short hangups under 22 seconds wasted LLM tokens and skewed averages, poor audio triggered noisy flags, and a single blended score hid high-converting reps making unauthorized promises.
+            Masters&apos; Union&apos;s 12–15 sales teams handle 240–250 prospect calls a day. Managers can manually review only a fraction, so skill gaps and risky claims go unseen. Automated AI scoring promised full coverage, but in testing it backfired. Very short hangups skewed rep averages, poor audio triggered false flags, and a single blended score hid reps who converted well while making promises they weren&apos;t authorised to make. If reps don&apos;t trust the score, they won&apos;t use the coaching.
           </p>
         </div>
 
@@ -330,7 +330,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                   Build a tool so sales reps improve their skills and student conversions, while managers evaluate performance and identify specific training needs.
                 </td>
                 <td className="px-4 py-4 text-white/85 leading-relaxed align-top w-1/2">
-                  Reps won&apos;t trust or adopt AI coaching if short calls tank their scores or wrong AI flags go unchallenged—so v1 prioritized confidence-building guardrails before external B2B commercialization.
+                  Reps won&apos;t trust or adopt AI coaching if short calls tank their scores or wrong AI flags go unchallenged, so v1 prioritized confidence-building guardrails before external B2B commercialization.
                 </td>
               </tr>
             </tbody>
@@ -627,7 +627,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                   My ownership (1 of 2 designers)
                 </td>
                 <td className="px-4 py-4 text-white/85 leading-relaxed">
-                  Led the <strong>Sales Representative</strong> and <strong>Manager</strong> flows—systematically designing AI Playground (Quick Practice &amp; End-to-End Simulations), AI Call Assist, live diarized transcriptions, suggested talking points, the 2×2 matrix, 22s short-call guard, AI Interpretation Gate, and Report an Issue / Feedback Clusters.
+                  Led the <strong>Sales Representative</strong> and <strong>Manager</strong> flows, systematically designing AI Playground (Quick Practice &amp; End-to-End Simulations), AI Call Assist, live diarized transcriptions, suggested talking points, the 2×2 matrix, 22s short-call guard, AI Interpretation Gate, and Report an Issue / Feedback Clusters.
                 </td>
               </tr>
               <tr>
