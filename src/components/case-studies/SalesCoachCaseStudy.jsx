@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Award, Check, CheckCircle2, Flag, ShieldAlert, Sparkles } from 'lucide-react'
+import { Award, Check, CheckCircle2, Flag, Maximize2, ShieldAlert, Sparkles, X } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
 import SalesCoachShowreel from './SalesCoachShowreel'
 
 const TOC = [
   { id: 'overview', label: 'Annotated report & reel' },
-  { id: 'problem', label: 'Brief vs. reframe' },
-  { id: 'architecture', label: '4-panel system scope' },
+  { id: 'problem', label: 'Brief, pilot & reframe' },
+  { id: 'architecture', label: 'Manager & 4-panel scope' },
   { id: 'decisions', label: 'Decisions & trade-offs' },
   { id: 'try-it', label: 'Try it yourself' },
   { id: 'role-clarity', label: 'Role clarity' },
@@ -28,11 +28,11 @@ const TLDR = [
   },
   {
     label: 'Shipped',
-    value: 'Live at salescoach.mastersunion.org across 12–15 sales teams (external B2B SaaS scoped to Phase 2).',
+    value: 'Built for Master’s Union (salescoach.mastersunion.org), now productized as Let’s Dojo AI across 12–15 teams.',
   },
   {
     label: 'Outcome',
-    value: '1-month internal + live student pilot boosted rep confidence & hot leads; ET AI Awards 2026 shortlisted.',
+    value: '1-month pilot boosted rep confidence & hot leads; ET AI Awards 2026 shortlisted.',
   },
 ]
 
@@ -45,7 +45,7 @@ const PANELS = [
   {
     panel: 'Manager',
     owner: 'Led by me',
-    scope: 'Team rankings, 2×2 performance matrix, 6-axis skills radar, Assign Practice Call, Feedback Clusters, Evaluation Methods',
+    scope: '2×2 performance matrix, Bayesian leaderboard, 6-axis skills radar, Assign Practice Call, Feedback Clusters, Evaluation Methods',
   },
   {
     panel: 'Organisation Admin',
@@ -72,9 +72,9 @@ const DECISIONS = [
   },
   {
     num: '02',
-    title: '2×2 Quadrant separating conversion from compliance',
+    title: '2×2 Quadrant alongside the Bayesian Performance Index',
     choice:
-      'Split evaluation into independent Conversion vs. Compliance axes (Ideal, Safe but weak, Risky seller, Weak & risky).',
+      'Split evaluation into independent Conversion vs. Compliance axes (Ideal, Safe but weak, Risky seller, Weak & risky) rather than relying on a single leaderboard rank.',
     reason:
       'A single blended score lets high-converting reps hide compliance violations (e.g., unauthorized placement guarantees).',
     tradeOff:
@@ -82,13 +82,13 @@ const DECISIONS = [
   },
   {
     num: '03',
-    title: 'Separating practice-intent confirmation from low-confidence scoring',
+    title: 'Separating scenario launch from post-call evidence disclosure',
     choice:
-      'In AI Playground, added a pre-launch intent check ("What AI understood") before starting roleplay; in post-call reports, surfaced explicit evidence gaps (e.g., Tone & Energy scored from transcript without audio).',
+      'In AI Playground, reps review the generated scenario description before Save to Library / Save & Assign; in post-call reports, AI discloses text-only constraints (e.g., Tone & Energy 7.5/10 assessed from transcript without audio).',
     reason:
-      'Combining both under one generic AI score hides whether an issue came from a bad practice prompt or missing audio signal.',
+      'Combining practice creation and low-confidence call scoring under one label hides whether an issue came from a prompt or missing audio.',
     tradeOff:
-      'Adds one confirmation step before practice launch and requires explicit "Transcript only" honesty beside text-inferred scores.',
+      'Live reports currently disclose transcript-only scoring inside explanatory copy; adding an inline "Transcript only" badge beside the score is a proposed improvement.',
   },
   {
     num: '04',
@@ -135,8 +135,9 @@ const ROI_BENCHMARKS = [
 ]
 
 export default function SalesCoachCaseStudy({ onBack }) {
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const [sandboxTab, setSandboxTab] = useState('coaching')
-  const [outcome, setOutcome] = useState('Follow-up scheduled (Thu 2:00 PM)')
+  const [outcome, setOutcome] = useState('Interested – Follow up needed')
   const [disputeReason, setDisputeReason] = useState(DISPUTE_REASONS[0])
   const [disputeLine, setDisputeLine] = useState('')
   const [disputeSuggestion, setDisputeSuggestion] = useState('')
@@ -148,14 +149,14 @@ export default function SalesCoachCaseStudy({ onBack }) {
     <CaseStudyLayout
       title="SalesCoach"
       subtitle="At Master’s Union, I led the sales rep and manager workflows for an AI coaching tool. After early testing surfaced unreliable scores and misattributed flags, I designed ways for reps to inspect the evidence and challenge the AI’s judgment."
-      badge="Live at salescoach.mastersunion.org · 240–250 daily calls"
+      badge="Built for Master’s Union (salescoach.mastersunion.org) · Now Let’s Dojo AI"
       onBack={onBack}
       toc={TOC}
       tldr={TLDR}
       railMeta={[
         { label: 'Year', value: '2026' },
-        { label: 'Client', value: "Masters' Union" },
-        { label: 'Status', value: 'Live in production' },
+        { label: 'Deployment', value: "Masters' Union" },
+        { label: 'Public product', value: "Let's Dojo AI" },
         { label: 'Scope', value: 'Rep & Manager lead' },
       ]}
       meta={[
@@ -166,7 +167,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
         { label: 'Teams', value: '12–15 sales teams' },
       ]}
       secondaryLinks={[
-        { label: 'Live product', href: 'https://salescoach.mastersunion.org/' },
+        { label: 'Live deployment', href: 'https://salescoach.mastersunion.org/' },
         {
           label: 'Figma file',
           href: 'https://www.figma.com/design/APxEfnWetlEnbGTb0jKNjQ/SalesCoach---Masters-Union?node-id=60-6132&t=Xfu0uidmglKPhb5Q-1',
@@ -177,9 +178,13 @@ export default function SalesCoachCaseStudy({ onBack }) {
         },
       ]}
     >
-      {/* 1. Annotated Production Sequence + Walkthrough Reel */}
+      {/* 1. Real Annotated Report + Rep-Confirmed Outcome + Illustrative Walkthrough */}
       <section id="overview" className="scroll-mt-24 space-y-6">
-        {/* Annotated Sequence (Northstar fictional demo call, node 60-6132) */}
+        <p className="text-xs text-white/60 leading-relaxed">
+          Originally built and deployed for Master&apos;s Union (<code>salescoach.mastersunion.org</code>); now publicly productized as <strong>Let&apos;s Dojo AI</strong> (<code>letsdojo.ai</code>).
+        </p>
+
+        {/* Real Annotated Figma Frame (Click to Enlarge) */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -187,51 +192,97 @@ export default function SalesCoachCaseStudy({ onBack }) {
                 How a rep reviews and challenges an AI score
               </h2>
               <p className="text-sm text-white/55">
-                Annotated flow from a synthetic Northstar demo call (<code>96/100</code> demo data; dispute form shown before submission).
+                Production UI from a fictional Northstar demo call. Click to enlarge.
               </p>
             </div>
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] border border-white/15 text-xs text-white/80 hover:border-accent hover:text-accent cursor-pointer transition-colors"
+            >
+              <Maximize2 size={12} />
+              Enlarge frame
+            </button>
           </div>
 
-          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
-            <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-4 md:p-5 space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="p-4 rounded-[12px] bg-white/[0.02] border border-accent/35 space-y-1.5">
-                  <span className="text-xs font-mono text-accent">01 · AI assessment at a glance</span>
-                  <p className="text-base font-heading font-bold text-white">96 / 100 (Synthetic demo)</p>
-                  <p className="text-xs text-white/65 leading-relaxed">
-                    Summarizes the demo call&apos;s AI evaluation alongside the rep-confirmed commercial outcome.
-                  </p>
-                </div>
-                <div className="p-4 rounded-[12px] bg-white/[0.02] border border-accent/35 space-y-1.5">
-                  <span className="text-xs font-mono text-accent">02 · Reasoning a rep can inspect</span>
-                  <p className="text-sm font-semibold text-white">Price, policy &amp; next step</p>
-                  <p className="text-xs text-white/65 leading-relaxed">
-                    Summary cites the USD 600 fee, 6-week duration, explicit no-placement-guarantee rule, and Thursday 2:00 PM follow-up.
-                  </p>
-                </div>
-                <div className="p-4 rounded-[12px] bg-white/[0.02] border border-accent/35 space-y-1.5">
-                  <span className="text-xs font-mono text-accent">03 · Challenge the assessment</span>
-                  <p className="text-sm font-semibold text-white">Report an Issue modal</p>
-                  <p className="text-xs text-white/65 leading-relaxed">
-                    Rep selects what went wrong, points out the exact inaccurate line, and optionally suggests a correction.
-                  </p>
-                </div>
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            className="w-full text-left rounded-[20px] border border-white/10 bg-[#14161D] p-1 hover:border-accent/50 transition-colors cursor-zoom-in"
+          >
+            <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0B0C10]">
+              {/* Desktop full annotated frame */}
+              <img
+                src="/salescoach-annotated-report.png"
+                alt="Annotated SalesCoach live report and Report an Issue dispute form"
+                className="hidden sm:block w-full h-auto object-cover"
+              />
+              {/* Mobile split: full overview + zoomed dispute form */}
+              <div className="sm:hidden space-y-2 p-2">
+                <img
+                  src="/salescoach-annotated-report.png"
+                  alt="Annotated SalesCoach live report"
+                  className="w-full h-auto rounded-[12px]"
+                />
+                <img
+                  src="/salescoach-annotated-right.png"
+                  alt="Report an Issue dispute form close-up"
+                  className="w-full h-auto rounded-[12px]"
+                />
               </div>
+            </div>
+          </button>
+
+          {/* Paired Calls Row: AI Score 96 + Rep-Confirmed Commercial Outcome */}
+          <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+              <span className="text-xs font-medium text-white/65">
+                Calls row pairing: AI evaluation + rep-confirmed commercial outcome
+              </span>
+              <span className="text-[11px] font-mono text-white/40">Synthetic Northstar call</span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="h-9 border-b border-white/10 text-xs text-white/45">
+                    <th className="px-4 py-2">Call</th>
+                    <th className="px-4 py-2">AI score</th>
+                    <th className="px-4 py-2">Rep-confirmed outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="px-4 py-3 text-white font-medium">
+                      DEMO — Northstar pricing &amp; placement call
+                    </td>
+                    <td className="px-4 py-3 font-semibold text-emerald-400 whitespace-nowrap">
+                      96 / 100
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/15 border border-accent/35 text-accent text-xs font-medium">
+                        Interested – Follow up needed
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        {/* Interactive Coded Product Showreel */}
+        {/* Illustrative Walkthrough Reel */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-white/55">Product walkthrough reel</p>
-            <span className="text-xs text-white/40">Interactive · 4 scenes</span>
+            <p className="text-xs font-medium text-white/55">
+              Illustrative walkthrough (coded UI sequence, not a raw screen recording)
+            </p>
+            <span className="text-xs text-white/40">4 scenes</span>
           </div>
           <SalesCoachShowreel />
         </div>
       </section>
 
-      {/* 2. Brief vs. Reframe & Insights */}
+      {/* 2. Brief, Pilot Observation & Reframe */}
       <section id="problem" className="scroll-mt-24 space-y-6">
         <div className="space-y-3">
           <p className="text-xs font-medium text-white/45">The problem</p>
@@ -240,6 +291,19 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </h2>
           <p className="text-base text-white/75 leading-relaxed">
             Masters&apos; Union&apos;s 12–15 sales teams handle 240–250 prospect calls a day. Managers can manually review only a fraction, so skill gaps and risky claims go unseen. Automated AI scoring promised full coverage, but in testing it backfired. Very short hangups skewed rep averages, poor audio triggered false flags, and a single blended score hid reps who converted well while making promises they weren&apos;t authorised to make. If reps don&apos;t trust the score, they won&apos;t use the coaching.
+          </p>
+        </div>
+
+        {/* One Concrete Pilot Example */}
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] p-4 md:p-5 space-y-2 text-sm">
+          <p className="text-xs font-medium text-accent">
+            Pilot observation that changed the design (anonymized example)
+          </p>
+          <p className="text-white/80 leading-relaxed">
+            <strong>Original AI behavior:</strong> Early pilot runs scored every call indiscriminately—including 15–20s voicemails and noisy prospect lines where speaker diarization misattributed phrasing, flagging compliant reps for missing disclosures.
+          </p>
+          <p className="text-white/75 leading-relaxed">
+            <strong>What we learned &amp; changed:</strong> Reps felt penalized for hangups and audio artifacts they couldn&apos;t control. Leadership (via PM Gaurav) set a <strong>22s short-call cutoff</strong>, and I designed skipped-call states plus the <strong>Report an Issue</strong> form so reps can challenge bad flags before managers act on them.
           </p>
         </div>
 
@@ -263,29 +327,48 @@ export default function SalesCoachCaseStudy({ onBack }) {
             </tbody>
           </table>
         </div>
-
-        <div className="space-y-2.5">
-          <p className="text-xs font-medium text-white/45">Key insights &amp; honest limitation</p>
-          <ul className="space-y-2 text-sm text-white/80">
-            <li className="p-3 rounded-[12px] bg-[#14161D] border border-white/10">
-              I found during testing that AI was analyzing short hangups and wasting tokens, which led me to design around leadership&apos;s <strong>22s Short-Call Guard</strong> (communicated via PM Gaurav).
-            </li>
-            <li className="p-3 rounded-[12px] bg-[#14161D] border border-white/10">
-              I found that reps felt discouraged when AI misflagged a good call, which led me to give reps a structured <strong>Report an Issue</strong> flow to pinpoint the exact line and suggest a better interpretation.
-            </li>
-            <li className="p-3 rounded-[12px] bg-[#14161D] border border-amber-500/25">
-              <strong>Real product limitation caught:</strong> The report scored <strong>Tone &amp; Energy at 7.5/10</strong> while noting it assessed the transcript without audio analysis. A stronger UI places a <code>Transcript only</code> badge right beside the score so reps know what evidence AI actually used.
-            </li>
-          </ul>
-        </div>
       </section>
 
-      {/* 3. 4-Panel System Scope (with explicit ownership) */}
-      <section id="architecture" className="scroll-mt-24 space-y-4">
-        <p className="text-xs font-medium text-white/45">System architecture</p>
-        <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white">
-          System scope across four role panels
-        </h2>
+      {/* 3. Manager Workflow Example + 4-Panel System Scope */}
+      <section id="architecture" className="scroll-mt-24 space-y-5">
+        <div className="space-y-1">
+          <p className="text-xs font-medium text-white/45">Manager workflow &amp; system scope</p>
+          <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white">
+            How a manager coaches a high-converting, low-compliance rep
+          </h2>
+        </div>
+
+        {/* Concrete Manager Example */}
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-5 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div className="p-3.5 rounded-[12px] bg-red-500/[0.07] border border-red-500/25 space-y-1">
+                <span className="text-[11px] font-mono text-red-300">Step 01 · Spot in 2×2 Matrix</span>
+                <p className="font-semibold text-white">89% Conversion · 71% Compliance</p>
+                <p className="text-xs text-white/65">
+                  In the 2×2 view, this rep stands out as a <strong>Risky seller</strong>—hidden if you only looked at a blended leaderboard rank.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-[12px] bg-white/[0.03] border border-white/10 space-y-1">
+                <span className="text-[11px] font-mono text-accent">Step 02 · Inspect 6-Axis Radar</span>
+                <p className="font-semibold text-white">Pinpoint Accuracy vs. Close gap</p>
+                <p className="text-xs text-white/65">
+                  Manager checks the 6-axis Compliance Skills Radar (Accuracy, Completeness, Objection Handling, Engagement, Personalisation, Close Execution).
+                </p>
+              </div>
+              <div className="p-3.5 rounded-[12px] bg-white/[0.03] border border-white/10 space-y-1">
+                <span className="text-[11px] font-mono text-emerald-400">Step 03 · Assign Practice Call</span>
+                <p className="font-semibold text-white">Targeted AI Playground drill</p>
+                <p className="text-xs text-white/65">
+                  Manager clicks <code>Assign Practice Call</code> to send a targeted no-guarantee pricing drill directly to that rep.
+                </p>
+              </div>
+            </div>
+            <p className="text-xs text-white/55">
+              <strong>How 2×2 relates to the Performance Index:</strong> The Bayesian-smoothed Performance Index (<code>K = 10</code>) ranks overall volume-adjusted consistency on the Leaderboard, while the 2×2 matrix separates Conversion from Compliance so high-closing risky reps cannot hide.
+            </p>
+          </div>
+        </div>
 
         <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
           <div className="overflow-x-auto">
@@ -352,7 +435,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
         </div>
       </section>
 
-      {/* 5. Try It Yourself Interactive Sandbox (Real Dispute Form + Demo Evaluation) */}
+      {/* 5. Try It Yourself Interactive Sandbox */}
       <section id="try-it" className="scroll-mt-24 space-y-4">
         <div>
           <p className="text-xs font-medium text-white/45 flex items-center gap-1.5">
@@ -363,7 +446,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
             Inspect the evaluation &amp; real dispute form
           </h2>
           <p className="text-sm text-white/60 mt-1">
-            Explore the synthetic Northstar demo evaluation (<code>96/100</code>), toggle the <code>Transcript only</code> honesty tag, or test the real dispute fields.
+            Explore the synthetic Northstar demo evaluation (<code>96/100</code>), toggle the proposed <code>Transcript only</code> badge, or test the real dispute fields.
           </p>
         </div>
 
@@ -420,7 +503,6 @@ export default function SalesCoachCaseStudy({ onBack }) {
                 </div>
               ) : (
                 <div className="p-5 space-y-5">
-                  {/* Synthetic Demo Evaluation + Rep Outcome */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="p-4 rounded-[12px] bg-white/[0.02] border border-white/10 space-y-2.5">
                       <div className="flex items-center justify-between">
@@ -432,12 +514,12 @@ export default function SalesCoachCaseStudy({ onBack }) {
                       <p className="text-xs text-white/80 leading-relaxed">
                         AI recognized the <strong>USD 600</strong> fee, 6-week duration, explicit clarification that job placement was never guaranteed, and Thursday 2:00 PM follow-up.
                       </p>
-                      <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                      <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                         <div className="text-xs text-white/80">
                           Tone &amp; Energy: <strong>7.5/10</strong>{' '}
                           {showTranscriptTag && (
                             <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[10px]">
-                              Transcript only (no audio)
+                              Proposed improvement: Transcript only
                             </span>
                           )}
                         </div>
@@ -446,7 +528,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                           onClick={() => setShowTranscriptTag((v) => !v)}
                           className="text-[11px] text-accent underline cursor-pointer shrink-0"
                         >
-                          {showTranscriptTag ? 'Hide tag' : 'Show tag'}
+                          {showTranscriptTag ? 'Hide proposed badge' : 'Show proposed badge'}
                         </button>
                       </div>
                     </div>
@@ -454,7 +536,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                     <div className="p-4 rounded-[12px] bg-white/[0.02] border border-white/10 space-y-2.5">
                       <p className="text-xs font-medium text-white/55">Rep-confirmed commercial outcome</p>
                       <div className="flex flex-wrap gap-1.5">
-                        {['Converted', 'Follow-up scheduled (Thu 2:00 PM)', 'Lost'].map((opt) => (
+                        {['Converted', 'Interested – Follow up needed', 'Lost'].map((opt) => (
                           <button
                             key={opt}
                             type="button"
@@ -475,7 +557,6 @@ export default function SalesCoachCaseStudy({ onBack }) {
                     </div>
                   </div>
 
-                  {/* Real Dispute Form (Pre-submission preview) */}
                   <div className="p-4 rounded-[12px] bg-white/[0.02] border border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-semibold text-white flex items-center gap-1.5">
@@ -507,14 +588,14 @@ export default function SalesCoachCaseStudy({ onBack }) {
                         type="text"
                         value={disputeLine}
                         onChange={(e) => setDisputeLine(e.target.value)}
-                        placeholder="What did AI get wrong? (Point out exact line...)"
+                        placeholder="What exactly did AI get wrong? (Point out exact line...)"
                         className="w-full h-9 px-3 rounded-[8px] bg-black/40 border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-accent"
                       />
                       <input
                         type="text"
                         value={disputeSuggestion}
                         onChange={(e) => setDisputeSuggestion(e.target.value)}
-                        placeholder="What could AI have said instead? (Optional)"
+                        placeholder="What could the AI have said instead? (Optional)"
                         className="w-full h-9 px-3 rounded-[8px] bg-black/40 border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-accent"
                       />
                     </div>
@@ -527,7 +608,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                   AI Playground · Scenario creation, assignment &amp; launch
                 </p>
                 <div className="p-4 rounded-[12px] bg-white/[0.02] border border-white/10 space-y-1">
-                  <p className="text-xs text-white/45">Practice-intent confirmation before launch:</p>
+                  <p className="text-xs text-white/45">Generated scenario description:</p>
                   <p className="text-sm text-white/85 leading-relaxed">
                     &ldquo;Prospect is comparing with a competitor and questioning tuition ROI. Test rep on value framing without making placement guarantees.&rdquo;
                   </p>
@@ -535,8 +616,8 @@ export default function SalesCoachCaseStudy({ onBack }) {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs text-white/55">
                     {gateConfirmed
-                      ? 'Scenario confirmed & launched (post-practice voice report not shown here).'
-                      : 'Confirm intent before launching voice practice.'}
+                      ? 'Saved & assigned to rep (post-practice voice feedback report not yet verified).'
+                      : 'Review generated scenario before saving to library or assigning.'}
                   </span>
                   <div className="flex gap-2">
                     <button
@@ -544,7 +625,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                       onClick={() => setGateConfirmed(false)}
                       className="h-8 px-3 rounded-[8px] border border-white/15 text-xs text-white/75 hover:text-white active:translate-y-[1px] cursor-pointer"
                     >
-                      Edit scenario
+                      Save to Library
                     </button>
                     <button
                       type="button"
@@ -552,7 +633,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                       className="inline-flex items-center gap-1.5 h-8 px-4 rounded-[8px] bg-accent text-[#141518] text-xs font-semibold hover:bg-accent-hover active:translate-y-[1px] cursor-pointer"
                     >
                       {gateConfirmed && <Check size={13} />}
-                      {gateConfirmed ? 'Launched' : 'Confirm & launch'}
+                      {gateConfirmed ? 'Saved & Assigned' : 'Save & Assign'}
                     </button>
                   </div>
                 </div>
@@ -607,7 +688,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
         </div>
       </section>
 
-      {/* 7. Observed Rollout (First) + Modeled ROI & Benchmarks (Separated Below) */}
+      {/* 7. Observed Rollout + Modeled ROI */}
       <section id="results" className="scroll-mt-24 space-y-6">
         <div>
           <p className="text-xs font-medium text-white/45">Results &amp; transparency</p>
@@ -629,13 +710,13 @@ export default function SalesCoachCaseStudy({ onBack }) {
               >
                 salescoach.mastersunion.org
               </a>{' '}
-              handling <strong>240–250 calls/day</strong> across <strong>12–15 sales teams</strong>.
+              (productized as Let&apos;s Dojo AI) handling <strong>240–250 calls/day</strong> across <strong>12–15 sales teams</strong>.
             </p>
           </div>
           <div className="flex items-start gap-3">
             <CheckCircle2 className="text-emerald-400 shrink-0 mt-0.5" size={17} />
             <p className="text-white/85">
-              <strong>1-Month Pilot Observations:</strong> Tested across internal roleplay (team members posing as prospective higher-ed students) and live student calls. Prospects were impressed by rep readiness and turned into hot leads, while reps and managers reported stronger confidence on calls.
+              <strong>1-Month Pilot Observations (reported by pilot leads &amp; sales team):</strong> Tested across internal roleplay (staff acting as prospective higher-ed students) and live student calls. Pilot leads observed that prospects responded well to rep preparation and progressed as hot leads, while reps and managers reported higher confidence on calls.
             </p>
           </div>
           <div className="flex items-start gap-3">
@@ -649,7 +730,6 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </p>
         </div>
 
-        {/* Clearly separated ROI Model & Benchmarks */}
         <div className="space-y-3">
           <div>
             <p className="text-xs font-medium text-white/45">Modeled projections (not measured post-launch deltas)</p>
@@ -682,6 +762,36 @@ export default function SalesCoachCaseStudy({ onBack }) {
           </div>
         </div>
       </section>
+
+      {/* Lightbox Modal for Enlarged Annotated Frame */}
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged annotated SalesCoach report"
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm p-4 md:p-8 flex items-center justify-center cursor-zoom-out"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-[1160px] w-full rounded-[20px] border border-white/15 bg-[#0B0C10] p-2 cursor-default"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close enlarged view"
+              className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#16181F] border border-white/20 text-white flex items-center justify-center hover:border-accent hover:text-accent cursor-pointer"
+            >
+              <X size={16} />
+            </button>
+            <img
+              src="/salescoach-annotated-report.png"
+              alt="Enlarged annotated SalesCoach live report and Report an Issue form"
+              className="w-full h-auto rounded-[14px]"
+            />
+          </div>
+        </div>
+      )}
     </CaseStudyLayout>
   )
 }

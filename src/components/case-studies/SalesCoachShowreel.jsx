@@ -204,30 +204,30 @@ export default function SalesCoachShowreel() {
                   <div className="my-auto rounded-xl border border-white/15 bg-[#13151C] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-medium text-accent">
-                        What AI understood from your scenario
+                        Generated scenario description
                       </span>
-                      <span className="text-[10px] text-emerald-400">Confidence: High</span>
+                      <span className="text-[10px] text-white/55">AI Playground</span>
                     </div>
                     <p className="text-[11px] sm:text-xs text-white/85 leading-relaxed bg-black/30 rounded-lg p-2.5 border border-white/5">
                       &ldquo;Simulate a skeptical prospect comparing tuition ROI. Test rep on value framing without unauthorized placement promises.&rdquo;
                     </p>
                     <div className="flex items-center justify-between pt-1">
                       <span className="text-[10px] text-white/50">
-                        Persona calibrated · 6 skills scored
+                        Scenario ready for assignment
                       </span>
                       <div className="relative flex items-center gap-1.5">
-                        <span className="px-2.5 py-1 rounded border border-white/15 text-[10px] text-white/70">
-                          Edit
+                        <span className="px-2.5 py-1 rounded border border-white/15 text-[10px] text-white/75">
+                          Save to Library
                         </span>
                         <span className="px-2.5 py-1 rounded bg-accent text-[#141518] text-[10px] font-semibold">
-                          Start practice →
+                          Save &amp; Assign
                         </span>
                       </div>
                     </div>
                   </div>
 
                   <p className="text-[10px] text-white/45">
-                    Confirms AI persona intent before spending simulation tokens.
+                    Scenario creation, assignment, and launch in AI Playground.
                   </p>
                 </div>
 
