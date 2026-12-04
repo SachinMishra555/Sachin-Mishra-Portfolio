@@ -28,11 +28,11 @@ const TLDR = [
   },
   {
     label: 'Shipped',
-    value: 'Built for Master’s Union (salescoach.mastersunion.org), now productized as Let’s Dojo AI across 12–15 teams.',
+    value: 'Built for Master’s Union (240–250 calls/day across 12–15 teams), now publicly productized as Let’s Dojo AI.',
   },
   {
     label: 'Outcome',
-    value: '1-month pilot boosted rep confidence & hot leads; ET AI Awards 2026 shortlisted.',
+    value: 'Reps and managers reported greater confidence during the one-month pilot; ET AI Awards 2026 shortlisted.',
   },
 ]
 
@@ -344,23 +344,23 @@ export default function SalesCoachCaseStudy({ onBack }) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
               <div className="p-3.5 rounded-[12px] bg-red-500/[0.07] border border-red-500/25 space-y-1">
                 <span className="text-[11px] font-mono text-red-300">Step 01 · Spot in 2×2 Matrix</span>
-                <p className="font-semibold text-white">89% Conversion · 71% Compliance</p>
+                <p className="font-semibold text-white">89% Conv. · 71% Comp. (Illustrative)</p>
                 <p className="text-xs text-white/65">
-                  In the 2×2 view, this rep stands out as a <strong>Risky seller</strong>—hidden if you only looked at a blended leaderboard rank.
+                  In the 2×2 view, this illustrative rep stands out as a <strong>Risky seller</strong>, hidden if you only looked at a blended leaderboard rank.
                 </p>
               </div>
               <div className="p-3.5 rounded-[12px] bg-white/[0.03] border border-white/10 space-y-1">
                 <span className="text-[11px] font-mono text-accent">Step 02 · Inspect 6-Axis Radar</span>
                 <p className="font-semibold text-white">Pinpoint Accuracy vs. Close gap</p>
                 <p className="text-xs text-white/65">
-                  Manager checks the 6-axis Compliance Skills Radar (Accuracy, Completeness, Objection Handling, Engagement, Personalisation, Close Execution).
+                  Manager checks the 6-axis Skills Radar (Accuracy, Completeness, Objection Handling, Engagement, Personalisation, Close Execution).
                 </p>
               </div>
               <div className="p-3.5 rounded-[12px] bg-white/[0.03] border border-white/10 space-y-1">
-                <span className="text-[11px] font-mono text-emerald-400">Step 03 · Assign Practice Call</span>
-                <p className="font-semibold text-white">Targeted AI Playground drill</p>
+                <span className="text-[11px] font-mono text-emerald-400">Step 03 · Open AI Playground</span>
+                <p className="font-semibold text-white">Configure &amp; Save &amp; Assign</p>
                 <p className="text-xs text-white/65">
-                  Manager clicks <code>Assign Practice Call</code> to send a targeted no-guarantee pricing drill directly to that rep.
+                  Manager opens <code>AI Playground</code> separately to configure a targeted no-guarantee pricing drill and click <code>Save &amp; Assign</code>.
                 </p>
               </div>
             </div>
