@@ -60,6 +60,10 @@
   to   { width: 100%; }
 }
 
+/* Hide scrollbars cleanly for horizontal mobile carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
 /* Hide cursor on touch devices */
 @media (pointer: coarse) {
   body { cursor: auto; }
