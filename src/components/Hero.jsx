@@ -92,11 +92,11 @@ export default function Hero() {
             </div>
 
             <div className="relative mb-5">
-              {/* GSAP-inspired 4-petal pinwheel */}
+              {/* GSAP-inspired 4-petal pinwheel + sparkle star */}
               <svg
                 viewBox="0 0 48 48"
                 aria-hidden="true"
-                className="hidden sm:block absolute -top-5 right-8 md:right-12 w-9 h-9 animate-pinwheel pointer-events-none"
+                className="hidden sm:block absolute -top-6 right-10 md:right-16 w-9 h-9 animate-pinwheel pointer-events-none"
               >
                 <defs>
                   <linearGradient id="pinwheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -104,14 +104,24 @@ export default function Hero() {
                     <stop offset="100%" stopColor="#F59E0B" />
                   </linearGradient>
                 </defs>
-                <path d="M24 4 A10 10 0 0 1 24 24 A10 10 0 0 1 24 4 Z" fill="url(#pinwheelGrad)" />
-                <path d="M44 24 A10 10 0 0 1 24 24 A10 10 0 0 1 44 24 Z" fill="url(#pinwheelGrad)" opacity="0.85" />
-                <path d="M24 44 A10 10 0 0 1 24 24 A10 10 0 0 1 24 44 Z" fill="url(#pinwheelGrad)" />
-                <path d="M4 24 A10 10 0 0 1 24 24 A10 10 0 0 1 4 24 Z" fill="url(#pinwheelGrad)" opacity="0.85" />
+                <path d="M24 3 C30 3 30 24 24 24 C18 24 18 3 24 3 Z" fill="url(#pinwheelGrad)" />
+                <path d="M45 24 C45 30 24 30 24 24 C24 18 45 18 45 24 Z" fill="url(#pinwheelGrad)" opacity="0.85" />
+                <path d="M24 45 C18 45 18 24 24 24 C30 24 30 45 24 45 Z" fill="url(#pinwheelGrad)" />
+                <path d="M3 24 C3 18 24 18 24 24 C24 30 3 30 3 24 Z" fill="url(#pinwheelGrad)" opacity="0.85" />
+              </svg>
+
+              <svg
+                viewBox="0 0 32 32"
+                aria-hidden="true"
+                className="hidden sm:block absolute -top-3 left-[210px] md:left-[335px] w-5 h-5 text-accent/90 animate-pulse pointer-events-none"
+              >
+                <path
+                  d="M16 1 L19.2 12.8 L31 16 L19.2 19.2 L16 31 L12.8 19.2 L1 16 L12.8 12.8 Z"
+                  fill="currentColor"
+                />
               </svg>
 
               <h1 className="font-heading font-bold text-[34px] md:text-[54px] leading-[1.08] tracking-tight text-white">
-                <span className="block mb-1">I am Sachin,</span>
                 <span
                   role="button"
                   tabIndex={0}
@@ -123,37 +133,53 @@ export default function Hero() {
                     }
                   }}
                   title="Hover or tap to flip the i"
-                  className="group/headline relative inline-flex items-baseline font-accent italic text-accent text-[38px] md:text-[64px] leading-none font-bold cursor-pointer select-none focus:outline-none"
-                  style={{ perspective: '600px' }}
+                  className="group/headline inline-flex items-baseline mb-1 cursor-pointer select-none focus:outline-none"
                 >
-                  <span>Product Des</span>
+                  <span>I am Sach</span>
                   <span
-                    className={`animate-flip-i transition-transform duration-500 ${
-                      flipped ? 'animate-flip-i-active' : ''
-                    }`}
+                    className="relative inline-block px-[0.02em]"
+                    style={{ perspective: '750px' }}
                   >
-                    i
+                    <span
+                      className={`animate-flip-i transition-transform duration-500 text-accent ${
+                        flipped ? 'animate-flip-i-active' : ''
+                      }`}
+                    >
+                      i
+                    </span>
                   </span>
-                  <span>gner.</span>
+                  <span>n,</span>
+                </span>
 
-                  {/* Subtle 3D gold coil accent */}
+                <span className="flex items-baseline flex-wrap font-accent italic text-accent text-[38px] md:text-[64px] leading-none font-bold">
+                  <span>Product Designer.</span>
+
+                  {/* 3D-shaded gold coil accent */}
                   <svg
-                    viewBox="0 0 36 52"
+                    viewBox="0 0 40 56"
                     aria-hidden="true"
-                    className="hidden sm:inline-block ml-3 w-6 h-9 animate-coil pointer-events-none self-center"
+                    className="hidden sm:inline-block ml-3 w-7 h-10 animate-coil pointer-events-none self-center"
                   >
                     <defs>
                       <linearGradient id="coilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#FFE58F" />
-                        <stop offset="50%" stopColor="#F8CF25" />
-                        <stop offset="100%" stopColor="#B45309" />
+                        <stop offset="0%" stopColor="#FFF3B0" />
+                        <stop offset="45%" stopColor="#F8CF25" />
+                        <stop offset="100%" stopColor="#92400E" />
                       </linearGradient>
                     </defs>
                     <path
-                      d="M10 6 C26 6 26 18 10 18 C26 18 26 30 10 30 C26 30 26 42 10 42"
+                      d="M12 7 C30 7 30 19 12 19 C30 19 30 31 12 31 C30 31 30 43 12 43"
+                      fill="none"
+                      stroke="rgba(0,0,0,0.45)"
+                      strokeWidth="7"
+                      strokeLinecap="round"
+                      transform="translate(1.5, 2)"
+                    />
+                    <path
+                      d="M12 7 C30 7 30 19 12 19 C30 19 30 31 12 31 C30 31 30 43 12 43"
                       fill="none"
                       stroke="url(#coilGrad)"
-                      strokeWidth="5"
+                      strokeWidth="5.5"
                       strokeLinecap="round"
                     />
                   </svg>
@@ -173,39 +199,63 @@ export default function Hero() {
               , where SalesCoach (Let&apos;s Dojo AI) was shortlisted at the ET AI Awards 2026.
             </p>
 
-            {/* Interactive CTA with GSAP-inspired geometric burst */}
+            {/* Interactive CTA with GSAP-style SVG flair burst & word parting */}
             <div className="flex flex-wrap items-center gap-4">
               <div className="relative group/cta">
-                {/* 4 Geometric flair shapes popping behind CTA on hover */}
-                <span
+                {/* 1. Circles SVG flair */}
+                <svg
+                  viewBox="0 0 28 28"
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 -left-2.5 w-3 h-3 rounded-full bg-accent/80 scale-0 group-hover/cta:scale-100 group-hover/cta:-translate-x-1 group-hover/cta:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                />
-                <span
+                  className="pointer-events-none absolute -top-4 left-2 w-6 h-6 opacity-0 scale-0 group-hover/cta:opacity-100 group-hover/cta:scale-100 group-hover/cta:-translate-x-2 group-hover/cta:-translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                >
+                  <circle cx="10" cy="18" r="6" fill="#F8CF25" />
+                  <circle cx="20" cy="9" r="4" fill="#FFFCE1" />
+                </svg>
+
+                {/* 2. Windmill SVG flair */}
+                <svg
+                  viewBox="0 0 32 32"
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-3 right-3 w-3 h-3 rotate-45 bg-white/80 scale-0 group-hover/cta:scale-100 group-hover/cta:rotate-90 group-hover/cta:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                />
-                <span
+                  className="pointer-events-none absolute -top-5 left-[44%] w-8 h-8 opacity-0 scale-0 group-hover/cta:opacity-100 group-hover/cta:scale-100 group-hover/cta:-translate-y-2.5 group-hover/cta:rotate-45 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                >
+                  <path d="M16 2 C20 2 20 16 16 16 C12 16 12 2 16 2 Z" fill="#FFE27A" />
+                  <path d="M30 16 C30 20 16 20 16 16 C16 12 30 12 30 16 Z" fill="#F59E0B" />
+                  <path d="M16 30 C12 30 12 16 16 16 C20 16 20 30 16 30 Z" fill="#FFE27A" />
+                  <path d="M2 16 C2 12 16 12 16 16 C16 20 2 20 2 16 Z" fill="#F59E0B" />
+                </svg>
+
+                {/* 3. Rounded Square SVG flair */}
+                <svg
+                  viewBox="0 0 24 24"
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2.5 left-6 w-2.5 h-2.5 rounded-sm bg-amber-400 scale-0 group-hover/cta:scale-100 group-hover/cta:rotate-45 group-hover/cta:translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                />
-                <span
+                  className="pointer-events-none absolute -bottom-3 left-8 w-4 h-4 opacity-0 scale-0 group-hover/cta:opacity-100 group-hover/cta:scale-100 group-hover/cta:translate-y-1.5 group-hover/cta:rotate-45 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                >
+                  <rect x="4" y="4" width="16" height="16" rx="4" fill="#FFFCE1" />
+                </svg>
+
+                {/* 4. Starburst SVG flair */}
+                <svg
+                  viewBox="0 0 32 32"
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-2 -right-2.5 w-3 h-3 rounded-full border-2 border-accent scale-0 group-hover/cta:scale-100 group-hover/cta:translate-x-1 group-hover/cta:translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                />
+                  className="pointer-events-none absolute -top-3.5 -right-2.5 w-6 h-6 opacity-0 scale-0 group-hover/cta:opacity-100 group-hover/cta:scale-100 group-hover/cta:translate-x-2 group-hover/cta:-translate-y-1.5 group-hover/cta:-rotate-12 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                >
+                  <path
+                    d="M16 1 L19.5 11.5 L30.5 11.5 L21.5 18 L25 29 L16 22.5 L7 29 L10.5 18 L1.5 11.5 L12.5 11.5 Z"
+                    fill="#F8CF25"
+                  />
+                </svg>
 
                 <a
                   href="#work"
-                  className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-[11px] bg-accent text-[#141518] text-[15px] md:text-[16px] font-semibold hover:bg-accent-hover transition-all duration-200"
+                  className="relative z-10 inline-flex items-center gap-1.5 px-6 py-3 rounded-[11px] bg-accent text-[#141518] text-[15px] md:text-[16px] font-semibold hover:bg-accent-hover transition-colors duration-200"
                 >
-                  <span className="group-hover/cta:-translate-x-0.5 transition-transform duration-200">
-                    View Selected Work
+                  <span className="inline-block group-hover/cta:-translate-x-1 transition-transform duration-200">
+                    View Selected
                   </span>
-                  <ArrowRight
-                    size={16}
-                    strokeWidth={2.2}
-                    className="group-hover/cta:translate-x-1 transition-transform duration-200"
-                  />
+                  <span className="inline-flex items-center gap-2 group-hover/cta:translate-x-1 transition-transform duration-200">
+                    <span>Work</span>
+                    <ArrowRight size={16} strokeWidth={2.2} />
+                  </span>
                 </a>
               </div>
 
