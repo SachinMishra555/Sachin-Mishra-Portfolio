@@ -1,55 +1,59 @@
+import { ArrowRight, Download } from 'lucide-react'
+
 export default function Hero() {
   return (
-    <section id="top" className="relative px-3 pb-3 pt-4">
+    <section id="top" className="relative px-3 pb-6 pt-4">
       <div className="max-w-[1240px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center md:min-h-[650px] py-8 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center md:min-h-[560px] py-8 md:py-12">
 
-        {/* ── Left copy ── */}
-<div className="reveal order-2 md:order-1 max-w-[700px]">
-  <p className="text-white/80 text-[14px] md:text-[18px] mb-2 md:mb-3">
-    नमस्ते! <span className="font-accent italic">Hello! Bonjour!</span>
-  </p>
+          {/* ── Left copy ── */}
+          <div className="order-2 md:order-1 max-w-[660px]">
+            <p className="text-accent text-xs md:text-sm font-medium tracking-wide mb-3">
+              Product Designer · AI &amp; B2B SaaS
+            </p>
 
-  <h1 className="font-heading font-bold text-[32px] md:text-[54px] leading-tight tracking-tight text-white mb-2 animate-revealUp opacity-0">
-    I am Sachin,
-  </h1>
+            <h1 className="font-heading font-bold text-[34px] md:text-[54px] leading-[1.12] tracking-tight text-white mb-4">
+              I am Sachin,{' '}
+              <span className="font-accent italic text-accent font-bold">
+                Product Designer.
+              </span>
+            </h1>
 
-  <div className="flex items-start gap-3 mb-4 flex-wrap relative">
-    <span className="font-accent italic text-accent text-[34px] md:text-[68px] leading-none font-bold">
-      Product Designer
-    </span>
+            <p className="text-white/75 text-[15px] md:text-[19px] leading-relaxed mb-7">
+              Product designer for AI and B2B SaaS. 3+ years designing web and mobile products for teams in India and Saudi Arabia—currently at Master&apos;s Union, where SalesCoach (Let&apos;s Dojo AI) was shortlisted at the ET AI Awards 2026.
+            </p>
 
-    <span className="absolute right-0 top-[-10px] px-3 py-1 text-[11px] md:text-[18px] font-medium text-white/70 bg-black/40 border border-white/12 rounded-[12px] md:rounded-[18px] whitespace-nowrap rotate-badge animate-badgePop opacity-0">
-      AI & SaaS
-    </span>
-  </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-[11px] bg-accent text-[#141518] text-[15px] md:text-[16px] font-semibold hover:bg-accent-hover hover:-translate-y-0.5 transition-all duration-200"
+              >
+                View Selected Work
+                <ArrowRight size={16} strokeWidth={2.2} />
+              </a>
 
-  <p className="text-white/70 text-[14px] md:text-[20px] leading-relaxed mb-2">
-  Mid Level Designer with Graphics and Visual Design Background.
-  Driving growth at{" "}
-  <span className="inline-flex align-middle mx-1 h-[28px] md:h-[38px] w-[110px] md:w-[140px] rounded-full bg-black px-2 overflow-hidden">
-    <img
-      src="/mu-logo.gif"
-      alt="Master’s Union"
-      className="w-full h-full object-contain"
-    />
-  </span>{" "}
-  by day, learning AI by night
-</p>
-  
-</div>
+              <a
+                href="/sachinmishra.pdf"
+                download
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-[11px] border border-white/20 text-white/85 text-[15px] md:text-[16px] font-medium hover:border-white/50 hover:text-white transition-colors duration-200"
+              >
+                <Download size={15} />
+                Download CV
+              </a>
+            </div>
+          </div>
 
           {/* ── Right portrait ── */}
-          <div className="reveal reveal-d1 order-1 md:order-2 flex justify-center md:justify-end md:pr-[44px]">
-            <div className="relative w-full max-w-[220px] md:max-w-[340px]">
+          <div className="order-1 md:order-2 flex justify-center md:justify-end md:pr-[44px]">
+            <div className="relative w-full max-w-[220px] md:max-w-[330px]">
 
               {/* Stat chip — top right */}
               <div
                 className="absolute -top-3 -right-[10%] md:-right-[12%] z-10 flex items-center gap-2 px-3 py-3 md:px-4 md:py-4 rounded-[12px] md:rounded-[16px] border border-white/10 backdrop-blur-md animate-floatY"
                 style={{ backgroundImage: 'url(/hero-stat.png)', backgroundSize: 'cover', backgroundColor: 'rgba(26,26,26,0.92)' }}
               >
-                <span className="font-medium text-[18px] md:text-[28px] text-white leading-none">12+</span>
-                <span className="text-[10px] md:text-[14px] text-white/55 leading-snug">Live Products<br />Designed</span>
+                <span className="font-medium text-[18px] md:text-[26px] text-white leading-none">12+</span>
+                <span className="text-xs md:text-[13px] text-white/75 leading-snug">Live Products<br />Designed</span>
               </div>
 
               {/* Portrait */}
@@ -65,11 +69,11 @@ export default function Hero() {
 
               {/* Stat chip — bottom left */}
               <div
-                className="absolute -bottom-3 -left-[20%] md:-left-[36%] z-10 flex items-center gap-2 px-3 py-3 md:px-4 md:py-4 rounded-[12px] md:rounded-[16px] border border-white/10 backdrop-blur-md animate-floatY2"
+                className="absolute -bottom-3 -left-[16%] md:-left-[28%] z-10 flex items-center gap-2 px-3 py-3 md:px-4 md:py-4 rounded-[12px] md:rounded-[16px] border border-white/10 backdrop-blur-md animate-floatY2"
                 style={{ backgroundImage: 'url(/hero-stat.png)', backgroundSize: 'cover', backgroundColor: 'rgba(26,26,26,0.92)' }}
               >
-                <span className="text-[10px] md:text-[14px] text-white/55 leading-snug">Years crafting<br />digital products</span>
-                <span className="font-medium text-[18px] md:text-[28px] text-white leading-none">3+</span>
+                <span className="text-xs md:text-[13px] text-white/75 leading-snug">Years crafting<br />digital products</span>
+                <span className="font-medium text-[18px] md:text-[26px] text-white leading-none">3+</span>
               </div>
 
             </div>
