@@ -60,6 +60,43 @@
   to   { width: 100%; }
 }
 
+/* GSAP-inspired Hero micro-interactions */
+@keyframes flipI {
+  0%, 35%   { transform: rotateX(0deg); }
+  48%, 72%  { transform: rotateX(540deg); }
+  85%, 100% { transform: rotateX(0deg); }
+}
+
+@keyframes pinwheelStep {
+  0%, 40%   { transform: rotate(0deg); }
+  55%, 90%  { transform: rotate(45deg); }
+  100%      { transform: rotate(90deg); }
+}
+
+@keyframes coilTilt {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50%      { transform: translateY(-6px) rotate(6deg); }
+}
+
+.animate-flip-i {
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: flipI 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.group\/headline:hover .animate-flip-i,
+.animate-flip-i-active {
+  transform: rotateX(540deg);
+}
+
+.animate-pinwheel {
+  animation: pinwheelStep 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-coil {
+  animation: coilTilt 5s ease-in-out infinite;
+}
+
 /* Hide cursor on touch devices */
 @media (pointer: coarse) {
   body { cursor: auto; }
