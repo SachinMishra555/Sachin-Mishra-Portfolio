@@ -25,16 +25,19 @@ const CHECKOUT_SCREENS = [
     src: '/tamimi-checkout-schedule.png',
     title: '02 · Delivery Slot Sheet',
     tag: 'Schedule picker',
+    topSafeArea: true,
   },
   {
     src: '/tamimi-checkout-substitution.png',
     title: '03 · Substitution Rules',
     tag: 'Out-of-stock',
+    topSafeArea: true,
   },
   {
     src: '/tamimi-checkout-payment.png',
     title: '04 · Payment & Themari',
     tag: 'Wallet & card',
+    topSafeArea: true,
   },
 ]
 
@@ -328,9 +331,11 @@ export default function TamimiCheckoutCaseStudy({ onBack }) {
           </div>
         </div>
 
-        {/* Endless After-Delay Phone Carousel (replaces static video preview) */}
+        {/* Box-free Endless After-Delay Phone Carousel */}
         <EndlessPhoneCarousel
-          label="Checkout interaction preview · Click any screen to inspect"
+          eyebrow="Tamimi Checkout · 2× Figma exports"
+          title="Key checkout screens & bottom sheets"
+          description="Click any side phone to bring it forward, or click the center screen to inspect it full-height."
           screens={CHECKOUT_SCREENS}
         />
       </section>
