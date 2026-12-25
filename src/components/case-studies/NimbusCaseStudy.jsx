@@ -122,16 +122,29 @@ export default function NimbusCaseStudy({ onBack }) {
   return (
     <CaseStudyLayout
       title="Nimbus Mobile App"
-      subtitle="Airline Belly-Hold Courier for iOS · Agent-Ready Figma MCP System"
-      badge="Includes AI Workflow · 29 Agent-Ready Screens · 6-Week Concept Sprint"
+      subtitle="Airline Belly-Hold Courier Concept for iOS · Agent-Ready Figma Handoff"
+      badge="Concept Sprint · 29 Screens · AI Coding Handoff Prep"
       onBack={onBack}
       toc={TOC}
+      tldr={[
+        { label: 'Problem', value: 'Ad-hoc senders face air-cargo delays & confusing Li-ion/fragile rules on traditional couriers.' },
+        { label: 'My role', value: 'Product Designer (iOS) in a 6-week concept sprint with Client, PM & Developers.' },
+        { label: 'The decision', value: 'Guided IATA DGR screening + assistive object sizing + Agent-Ready Figma MCP token cleanup.' },
+        { label: 'Scope note', value: 'Concept sprint with no user testing; Agent-Ready is AI coding handoff prep, not AI product design.' },
+        { label: 'Outcome', value: '29 iOS screens, 15-slide strategic deck, and quantified Figma MCP token spec.' },
+      ]}
+      railMeta={[
+        { label: 'Type', value: 'Concept sprint' },
+        { label: 'Timeline', value: '6 weeks' },
+        { label: 'Platform', value: 'iOS Mobile App' },
+        { label: 'Testing', value: 'Not yet tested' },
+      ]}
       meta={[
         { label: 'Role', value: 'Product Designer (iOS)' },
         { label: 'Stakeholders', value: 'Client · PM · Developers' },
-        { label: 'Timeline', value: '6-Week Sprint' },
-        { label: 'AI Workflow', value: 'Agent-Ready Figma MCP' },
-        { label: 'Status', value: 'Concept Sprint (Pre-Testing)' },
+        { label: 'Timeline', value: '6-Week Concept' },
+        { label: 'Handoff Prep', value: 'Agent-Ready Figma MCP' },
+        { label: 'Status', value: 'Concept (Pre-Testing)' },
       ]}
       secondaryLinks={[
         {

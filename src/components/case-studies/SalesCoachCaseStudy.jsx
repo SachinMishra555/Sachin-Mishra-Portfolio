@@ -111,29 +111,6 @@ const DISPUTE_REASONS = [
   'Other',
 ]
 
-const ROI_BENCHMARKS = [
-  {
-    dimension: 'Call review & coaching speed (ROI model)',
-    metric: '10× capacity (~217 hrs/mo)',
-    basis: 'Platform ROI model automating manual sampling & transcript QA',
-  },
-  {
-    dimension: 'Compliance visibility (ROI model)',
-    metric: 'Up to 45% fewer missed risks',
-    basis: 'Modeled impact of live call guidance & automated flagging',
-  },
-  {
-    dimension: 'Conversion & ramp-up (ROI model)',
-    metric: '+2% to +15% (+6% default) · ~5d faster',
-    basis: 'Baseline ROI benchmark alongside AI Playground practice',
-  },
-  {
-    dimension: 'Performance Engine reference averages',
-    metric: '94% Compliance · 85% Volume · 78% Conversion',
-    basis: 'Reference team averages displayed in Let’s Dojo framework',
-  },
-]
-
 export default function SalesCoachCaseStudy({ onBack }) {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [sandboxTab, setSandboxTab] = useState('coaching')
@@ -180,8 +157,8 @@ export default function SalesCoachCaseStudy({ onBack }) {
     >
       {/* 1. Real Annotated Report + Rep-Confirmed Outcome + Illustrative Walkthrough */}
       <section id="overview" className="scroll-mt-24 space-y-6">
-        <p className="text-xs text-white/60 leading-relaxed">
-          Originally built and deployed for Master&apos;s Union (<code>salescoach.mastersunion.org</code>); now publicly productized as <strong>Let&apos;s Dojo AI</strong> (<code>letsdojo.ai</code>).
+        <p className="text-xs text-white/65 leading-relaxed">
+          Originally built and deployed for Master&apos;s Union (<code>salescoach.mastersunion.org</code>); now publicly productized as <strong>Let&apos;s Dojo AI</strong> (<code>letsdojo.ai</code>) around the 4-stage SPAR framework (Simulate → Prompt → Assure → Refine).
         </p>
 
         {/* Real Annotated Figma Frame (Click to Enlarge) */}
@@ -664,7 +641,7 @@ export default function SalesCoachCaseStudy({ onBack }) {
                   My ownership (1 of 2 designers)
                 </td>
                 <td className="px-4 py-4 text-white/85 leading-relaxed">
-                  Led the <strong>Sales Representative</strong> and <strong>Manager</strong> workflows, designing AI Playground (scenario creation &amp; launch), AI Call Assist, live diarized transcriptions, suggested talking points, the 2×2 matrix, and the Report an Issue dispute flow.
+                  Led the <strong>Sales Representative</strong> and <strong>Manager</strong> workflows, designing AI Playground (scenario creation &amp; launch), AI Call Assist, live diarized transcriptions, suggested talking points, the 2×2 matrix, and the Report an Issue dispute flow. Also contributed Color Tokens, Typography styles, Iconography, Avatar, Button, Toggles, and Search to Master&apos;s Union&apos;s shared design system (adopted across 5 products).
                 </td>
               </tr>
               <tr>
@@ -725,41 +702,9 @@ export default function SalesCoachCaseStudy({ onBack }) {
               <strong>External recognition:</strong> Shortlisted at ET Most Innovative AI Product Awards 2026 (SME Track).
             </p>
           </div>
-          <p className="text-xs text-white/55 pl-7">
+          <p className="text-xs text-white/65 pl-7">
             <strong>Scope &amp; verification boundaries:</strong> External B2B SaaS subscription rollout was scoped out of v1 into Phase 2. Manager ticket resolution after dispute submission and completed AI Playground voice-practice reports remain unverified in the live demo.
           </p>
-        </div>
-
-        <div className="space-y-3">
-          <div>
-            <p className="text-xs font-medium text-white/45">Modeled projections (not measured post-launch deltas)</p>
-            <h3 className="font-heading font-semibold text-lg text-white mt-0.5">
-              Platform ROI model &amp; reference benchmarks
-            </h3>
-          </div>
-
-          <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
-                    <th className="px-4 py-2.5">Model / Benchmark</th>
-                    <th className="px-4 py-2.5">Figure</th>
-                    <th className="px-4 py-2.5">Basis</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/10 text-sm">
-                  {ROI_BENCHMARKS.map((b) => (
-                    <tr key={b.dimension} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-4 py-3.5 font-medium text-white">{b.dimension}</td>
-                      <td className="px-4 py-3.5 font-semibold text-white/85 whitespace-nowrap">{b.metric}</td>
-                      <td className="px-4 py-3.5 text-white/65">{b.basis}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </section>
 

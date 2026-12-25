@@ -56,8 +56,8 @@ const DECISIONS = [
 ]
 
 const SYSTEM_STATS = [
-  { stat: '~115', label: 'Components & assets with defined states & properties' },
-  { stat: 'LTR / RTL', label: 'Bilingual English & Arabic component direction built in' },
+  { stat: '116+', label: 'Components built solely by me, with LTR/RTL variants on every card' },
+  { stat: 'LTR / RTL', label: 'Switchable English & Arabic variants across cards and layouts' },
   { stat: '3 Sizes', label: 'Responsive breakpoints (1440+/1920+, Tablet, Mobile)' },
   { stat: '2 Guides', label: 'Dedicated Image Size Guide (13 frames) & Motion Guide (15 frames)' },
 ]
@@ -69,15 +69,28 @@ export default function OmariedenCaseStudy({ onBack }) {
   return (
     <CaseStudyLayout
       title="Omarieden"
-      subtitle="0→1 Luxury Retail & Bilingual Commerce Platform (Saudi Arabia)"
-      badge="Live Since Nov 2025 · 0→1 Product, System & LTR/RTL Architecture"
+      subtitle="0→1 Luxury Retail Platform for Saudi Arabia (116+ Component LTR/RTL System)"
+      badge="Live Since Nov 2025 · Sole Product Designer · 116+ Components"
       onBack={onBack}
       toc={TOC}
+      tldr={[
+        { label: 'Problem', value: 'Translate a physical luxury store in Saudi Arabia online without feeling like a generic marketplace.' },
+        { label: 'My role', value: 'Sole Product Designer end-to-end, including building the 116+ component LTR/RTL system.' },
+        { label: 'The decision', value: 'Rebuilt static nav into a merchandised Mega Menu and built bidirectional Complete the Look.' },
+        { label: 'Shipped', value: 'Live at omarieden.com since Nov 2025 (Arabic translation & RTL QA in next phase).' },
+        { label: 'Outcome', value: 'Stakeholder sign-off & 116+ component system; no public traffic/conversion figures.' },
+      ]}
+      railMeta={[
+        { label: 'Year', value: '2025' },
+        { label: 'Client', value: 'Omarieden (KSA)' },
+        { label: 'System', value: '116+ Components' },
+        { label: 'Status', value: 'Live (omarieden.com)' },
+      ]}
       meta={[
         { label: 'Role', value: 'Sole Product Designer' },
         { label: 'Scope', value: '0→1 · Discovery → Launch' },
-        { label: 'Market', value: 'Saudi Arabia · EN / AR' },
-        { label: 'System', value: '~115 Components · 3 Breakpoints' },
+        { label: 'Market', value: 'Saudi Arabia · LTR/RTL ready' },
+        { label: 'System', value: '116+ Components · 3 Breakpoints' },
         { label: 'Status', value: 'Live (omarieden.com)' },
       ]}
       secondaryLinks={[
@@ -374,7 +387,7 @@ export default function OmariedenCaseStudy({ onBack }) {
           End-to-End Ownership &amp; Cross-Functional Delivery
         </h2>
         <div className="p-5 md:p-6 rounded-2xl bg-elevated border border-white/10 text-[14px] text-white/80 leading-relaxed">
-          As the <strong>sole UX/UI designer</strong>, I owned IA, user flows, high-fidelity UI across Desktop/Tablet/Mobile, the ~115-component LTR/RTL system, Image &amp; Motion specs, and engineering handoff. I partnered directly with the PM, developers, QA, translator, and client stakeholders—presenting design rationale directly and reviewing live staging builds against Figma through launch.
+          As the <strong>sole UX/UI designer</strong>, I owned IA, user flows, high-fidelity UI across Desktop/Tablet/Mobile, the <strong>116+ component LTR/RTL design system</strong> (with English/Arabic variants on every card), Image &amp; Motion specs, and engineering handoff. I partnered directly with the PM, developers, QA, translator, and client stakeholders—presenting design rationale directly and reviewing live staging builds against Figma through launch.
         </div>
       </section>
 
@@ -396,7 +409,7 @@ export default function OmariedenCaseStudy({ onBack }) {
               >
                 omarieden.com
               </a>{' '}
-              in November 2025 with a ~115-component foundation, complete discovery-to-checkout flow, and stakeholder sign-off.
+              in November 2025 with a 116+ component foundation, complete discovery-to-checkout flow, and stakeholder sign-off.
             </p>
           </div>
           <div className="flex items-start gap-3">
