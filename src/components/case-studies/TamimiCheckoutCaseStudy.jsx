@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { AlertTriangle, CheckCircle2, Pause, PhoneCall, Play, ShoppingBag, Smartphone, Sparkles, Wallet } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, PhoneCall, ShoppingBag, Smartphone, Sparkles, Wallet } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
+import EndlessPhoneCarousel from './EndlessPhoneCarousel'
 import MobileScreenGrid from './MobileScreenGrid'
 
 const TOC = [
@@ -190,7 +191,6 @@ const DECISIONS = [
 
 export default function TamimiCheckoutCaseStudy({ onBack }) {
   const [stageIdx, setStageIdx] = useState(2)
-  const [videoPlaying, setVideoPlaying] = useState(true)
   const [fulfilment, setFulfilment] = useState('delivery')
   const [pendingSwitch, setPendingSwitch] = useState(null)
   const [subRule, setSubRule] = useState('call')
@@ -328,54 +328,15 @@ export default function TamimiCheckoutCaseStudy({ onBack }) {
           </div>
         </div>
 
-        {/* Embedded Product Walkthrough Video (20px outer - 4px padding = 16px inner) */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-white/55">Checkout interaction preview</p>
-            <button
-              type="button"
-              onClick={() => {
-                const vid = document.getElementById('tamimi-video')
-                if (!vid) return
-                if (vid.paused) {
-                  vid.play()
-                  setVideoPlaying(true)
-                } else {
-                  vid.pause()
-                  setVideoPlaying(false)
-                }
-              }}
-              className="inline-flex items-center gap-1.5 text-xs text-white/60 hover:text-white cursor-pointer"
-            >
-              {videoPlaying ? <Pause size={12} /> : <Play size={12} />}
-              {videoPlaying ? 'Pause clip' : 'Play clip'}
-            </button>
-          </div>
-          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
-            <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0E1015] max-h-[440px]">
-              <video
-                id="tamimi-video"
-                src="/quick-commerce-cover.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Real Mobile Screens (2x PNGs from Figma inside iOS frames) */}
-      <section id="screens" className="scroll-mt-24 space-y-12 pt-2">
-        <MobileScreenGrid
-          eyebrow="Tamimi Checkout · 2× Figma exports"
-          title="Key checkout screens & bottom sheets"
-          description="Exported directly from the developer handoff file. Click any phone to inspect the full-height screen."
+        {/* Endless After-Delay Phone Carousel (replaces static video preview) */}
+        <EndlessPhoneCarousel
+          label="Checkout interaction preview · Click any screen to inspect"
           screens={CHECKOUT_SCREENS}
         />
+      </section>
 
+      {/* 2. Full App Context Screens (2x PNGs from Figma inside iOS frames) */}
+      <section id="screens" className="scroll-mt-24 pt-2">
         <MobileScreenGrid
           eyebrow="End-to-End App Context · Solo Designer"
           title="Selected screens across the full Tamimi app"
