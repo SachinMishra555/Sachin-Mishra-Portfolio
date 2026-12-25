@@ -1,15 +1,86 @@
 import { useState } from 'react'
 import { AlertTriangle, CheckCircle2, Pause, PhoneCall, Play, ShoppingBag, Smartphone, Sparkles, Wallet } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
+import MobileScreenGrid from './MobileScreenGrid'
 
 const TOC = [
   { id: 'overview', label: 'Overview & 30-sec tour' },
-  { id: 'problem', label: 'The problem & constraints' },
+  { id: 'screens', label: 'Real mobile screens' },
+  { id: 'problem', label: 'Brief, stakes & reframe' },
   { id: 'principles', label: 'Design principles' },
-  { id: 'decisions', label: 'Decisions & trade-offs' },
+  { id: 'decisions', label: 'Decisions & edge cases' },
   { id: 'try-it', label: 'Try it yourself' },
   { id: 'role-clarity', label: 'Role clarity' },
   { id: 'results', label: 'Live launch & honesty' },
+]
+
+const CHECKOUT_SCREENS = [
+  {
+    src: '/tamimi-checkout-delivery.png',
+    title: '01 · Delivery Checkout',
+    tag: 'Main flow',
+  },
+  {
+    src: '/tamimi-checkout-schedule.png',
+    title: '02 · Delivery Slot Sheet',
+    tag: 'Schedule picker',
+  },
+  {
+    src: '/tamimi-checkout-substitution.png',
+    title: '03 · Substitution Rules',
+    tag: 'Out-of-stock',
+  },
+  {
+    src: '/tamimi-checkout-payment.png',
+    title: '04 · Payment & Themari',
+    tag: 'Wallet & card',
+  },
+]
+
+const APP_SCREENS = [
+  {
+    src: '/tamimi-app-home.png',
+    title: 'Home & Discovery',
+    tag: 'Full app scope',
+  },
+  {
+    src: '/tamimi-app-pdp.png',
+    title: 'Product Details (PDP)',
+    tag: 'Services & weight',
+  },
+  {
+    src: '/tamimi-app-cart.png',
+    title: 'Active Cart',
+    tag: 'Substitution note',
+  },
+  {
+    src: '/tamimi-app-tracking.png',
+    title: 'Live Order Tracking',
+    tag: 'Post-checkout',
+  },
+]
+
+const EDGE_STATES = [
+  {
+    state: 'Delivery ↔ Store Pickup switch',
+    trigger: 'Shopper taps Pickup after building a Delivery basket',
+    uiRule: 'Show explicit Warning-bottom-sheet + Cart-change-summary before resetting unavailable items or time slots.',
+  },
+  {
+    state: 'Item out of stock during picking',
+    trigger: 'Fresh produce or dairy runs out after order placement',
+    uiRule: 'Honor shopper’s selected rule: Call me for substitutions, Auto-replace similar (capped), or Refund.',
+  },
+  {
+    state: 'Delivery slot expires or fills up',
+    trigger: 'Reserved time window closes before Place Order',
+    uiRule: 'Block submission inline and open Schedule-delivery-bottom-sheet with the next available slot.',
+  },
+  {
+    state: 'Themari Wallet partial / low balance',
+    trigger: 'Loyalty balance covers only part of basket total',
+    uiRule: 'Deduct available Themari points cleanly and show remaining balance due on Apple Pay / Mada / Card.',
+  },
 ]
 
 const TLDR = [
@@ -296,18 +367,58 @@ export default function TamimiCheckoutCaseStudy({ onBack }) {
         </div>
       </section>
 
-      {/* 2. The Problem & Constraints */}
-      <section id="problem" className="scroll-mt-24 space-y-4">
-        <p className="text-xs font-medium text-white/45">Context &amp; constraints</p>
-        <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
-          Built from scratch inside a 1-week checkout window.
-        </h2>
-        <p className="text-base text-white/75 leading-relaxed">
-          Tamimi Markets provided upfront research and a full product requirements document (PRD), reviewed daily in standups with client stakeholders. Because there was no legacy checkout analytics baseline to audit, the flow had to adopt Tamimi&apos;s existing brand design system and Themari loyalty wallet while preventing late-stage surprises around delivery slots, store pickup switching, and out-of-stock substitutions.
-        </p>
+      {/* 2. Real Mobile Screens (2x PNGs from Figma inside iOS frames) */}
+      <section id="screens" className="scroll-mt-24 space-y-12 pt-2">
+        <MobileScreenGrid
+          eyebrow="Tamimi Checkout · 2× Figma exports"
+          title="Key checkout screens & bottom sheets"
+          description="Exported directly from the developer handoff file. Click any phone to inspect the full-height screen."
+          screens={CHECKOUT_SCREENS}
+        />
+
+        <MobileScreenGrid
+          eyebrow="End-to-End App Context · Solo Designer"
+          title="Selected screens across the full Tamimi app"
+          description="Beyond checkout, I designed the end-to-end shopper journey from home discovery and PDP services to cart and live order tracking."
+          screens={APP_SCREENS}
+        />
       </section>
 
-      {/* 3. Design Principles (Untitled UI 1px-divided table) */}
+      {/* 3. The Problem, Stakes & Brief vs. Frame */}
+      <section id="problem" className="scroll-mt-24 space-y-5">
+        <p className="text-xs font-medium text-white/45">Problem framing &amp; constraints</p>
+        <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
+          Weekly grocery baskets break when slots, stock, and wallet totals appear too late.
+        </h2>
+        <p className="text-base text-white/75 leading-relaxed">
+          Tamimi Markets handed over upfront research and a full product requirements document (PRD), reviewed daily in standups with client stakeholders inside a 1-week checkout sprint. Shoppers building large weekly baskets in Saudi Arabia needed confidence that switching between Delivery and Store Pickup wouldn&apos;t silently wipe their cart, that fresh items had clear substitution rules, and that their Themari loyalty balance applied transparently before tapping Place Order.
+        </p>
+
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                  <th className="px-4 py-2.5">Client PRD brief</th>
+                  <th className="px-4 py-2.5">How we framed the design</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm">
+                <tr>
+                  <td className="px-4 py-4 text-white/75 leading-relaxed align-top border-r border-white/10 sm:w-1/2">
+                    Deliver the complete Tamimi grocery checkout flow (delivery, store pickup, scheduling, substitutions, and Themari loyalty) from the client PRD within a 1-week sprint.
+                  </td>
+                  <td className="px-4 py-4 text-white/85 leading-relaxed align-top sm:w-1/2">
+                    Instead of a 4-step wizard that hides fees and stock rules until the end, consolidate core decisions onto one scannable screen and isolate secondary edits and reset warnings in bottom sheets.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Design Principles (Untitled UI 1px-divided table) */}
       <section id="principles" className="scroll-mt-24 space-y-4">
         <p className="text-xs font-medium text-white/45">Design principles</p>
         <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white">
@@ -315,28 +426,30 @@ export default function TamimiCheckoutCaseStudy({ onBack }) {
         </h2>
 
         <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
-                <th className="px-4 py-2.5">Principle</th>
-                <th className="px-4 py-2.5">How it shows up in UI</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10 text-sm">
-              {PRINCIPLES.map((p) => (
-                <tr key={p.principle} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="px-4 py-4 font-medium text-white whitespace-nowrap align-top">
-                    {p.principle}
-                  </td>
-                  <td className="px-4 py-4 text-white/75 leading-relaxed">{p.ui}</td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                  <th className="px-4 py-2.5">Principle</th>
+                  <th className="px-4 py-2.5">How it shows up in UI</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm">
+                {PRINCIPLES.map((p) => (
+                  <tr key={p.principle} className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-4 py-4 font-medium text-white sm:whitespace-nowrap align-top">
+                      {p.principle}
+                    </td>
+                    <td className="px-4 py-4 text-white/75 leading-relaxed">{p.ui}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      {/* 4. Decisions & Trade-offs */}
+      {/* 5. Decisions, Trade-offs & Edge Cases */}
       <section id="decisions" className="scroll-mt-24 space-y-5">
         <div>
           <p className="text-xs font-medium text-white/45">Design decisions</p>
@@ -368,6 +481,36 @@ export default function TamimiCheckoutCaseStudy({ onBack }) {
               </p>
             </article>
           ))}
+        </div>
+
+        <div className="space-y-3 pt-2">
+          <h3 className="font-heading font-semibold text-lg text-white">
+            UI states &amp; edge cases handled
+          </h3>
+          <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                    <th className="px-4 py-2.5">State / edge case</th>
+                    <th className="px-4 py-2.5">Trigger</th>
+                    <th className="px-4 py-2.5">UI behavior</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/10 text-sm">
+                  {EDGE_STATES.map((row) => (
+                    <tr key={row.state} className="hover:bg-white/[0.02] transition-colors">
+                      <td className="px-4 py-3.5 font-medium text-white sm:whitespace-nowrap align-top">
+                        {row.state}
+                      </td>
+                      <td className="px-4 py-3.5 text-white/65 align-top">{row.trigger}</td>
+                      <td className="px-4 py-3.5 text-white/80 leading-relaxed align-top">{row.uiRule}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
