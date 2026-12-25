@@ -54,39 +54,14 @@ function CursorTrackingAvatar() {
             <stop offset="100%" stopColor="#C49A0A" />
           </radialGradient>
         </defs>
-        {/* 3D-shaded head */}
         <circle cx="24" cy="24" r="17" fill="url(#avatarHead)" />
-        {/* Specular highlight */}
         <ellipse cx="18" cy="14" rx="5" ry="2.2" fill="rgba(255,255,255,0.45)" transform="rotate(-18 18 14)" />
-        {/* Left eye */}
         <circle cx="18" cy="23" r="4.6" fill="#FFFFFF" />
-        <circle
-          cx={18 + offset.x}
-          cy={23 + offset.y}
-          r="2.2"
-          fill="#111318"
-        />
-        <circle
-          cx={18.8 + offset.x}
-          cy={22.2 + offset.y}
-          r="0.7"
-          fill="#FFFFFF"
-        />
-        {/* Right eye */}
+        <circle cx={18 + offset.x} cy={23 + offset.y} r="2.2" fill="#111318" />
+        <circle cx={18.8 + offset.x} cy={22.2 + offset.y} r="0.7" fill="#FFFFFF" />
         <circle cx="30" cy="23" r="4.6" fill="#FFFFFF" />
-        <circle
-          cx={30 + offset.x}
-          cy={23 + offset.y}
-          r="2.2"
-          fill="#111318"
-        />
-        <circle
-          cx={30.8 + offset.x}
-          cy={22.2 + offset.y}
-          r="0.7"
-          fill="#FFFFFF"
-        />
-        {/* Subtle smile */}
+        <circle cx={30 + offset.x} cy={23 + offset.y} r="2.2" fill="#111318" />
+        <circle cx={30.8 + offset.x} cy={22.2 + offset.y} r="0.7" fill="#FFFFFF" />
         <path
           d="M19 31.5 Q24 35.5 29 31.5"
           fill="none"
@@ -100,6 +75,8 @@ function CursorTrackingAvatar() {
 }
 
 export default function Hero() {
+  const [flipped, setFlipped] = useState(false)
+
   return (
     <section id="top" className="relative px-3 pb-6 pt-4">
       <div className="max-w-[1240px] mx-auto">
@@ -114,12 +91,75 @@ export default function Hero() {
               </p>
             </div>
 
-            <h1 className="font-heading font-bold text-[34px] md:text-[54px] leading-[1.12] tracking-tight text-white mb-4">
-              I am Sachin,{' '}
-              <span className="font-accent italic text-accent font-bold">
-                Product Designer.
-              </span>
-            </h1>
+            <div className="relative mb-5">
+              {/* GSAP-inspired 4-petal pinwheel */}
+              <svg
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+                className="hidden sm:block absolute -top-5 right-8 md:right-12 w-9 h-9 animate-pinwheel pointer-events-none"
+              >
+                <defs>
+                  <linearGradient id="pinwheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#FFE27A" />
+                    <stop offset="100%" stopColor="#F59E0B" />
+                  </linearGradient>
+                </defs>
+                <path d="M24 4 A10 10 0 0 1 24 24 A10 10 0 0 1 24 4 Z" fill="url(#pinwheelGrad)" />
+                <path d="M44 24 A10 10 0 0 1 24 24 A10 10 0 0 1 44 24 Z" fill="url(#pinwheelGrad)" opacity="0.85" />
+                <path d="M24 44 A10 10 0 0 1 24 24 A10 10 0 0 1 24 44 Z" fill="url(#pinwheelGrad)" />
+                <path d="M4 24 A10 10 0 0 1 24 24 A10 10 0 0 1 4 24 Z" fill="url(#pinwheelGrad)" opacity="0.85" />
+              </svg>
+
+              <h1 className="font-heading font-bold text-[34px] md:text-[54px] leading-[1.08] tracking-tight text-white">
+                <span className="block mb-1">I am Sachin,</span>
+                <span
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setFlipped((f) => !f)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setFlipped((f) => !f)
+                    }
+                  }}
+                  title="Hover or tap to flip the i"
+                  className="group/headline relative inline-flex items-baseline font-accent italic text-accent text-[38px] md:text-[64px] leading-none font-bold cursor-pointer select-none focus:outline-none"
+                  style={{ perspective: '600px' }}
+                >
+                  <span>Product Des</span>
+                  <span
+                    className={`animate-flip-i transition-transform duration-500 ${
+                      flipped ? 'animate-flip-i-active' : ''
+                    }`}
+                  >
+                    i
+                  </span>
+                  <span>gner.</span>
+
+                  {/* Subtle 3D gold coil accent */}
+                  <svg
+                    viewBox="0 0 36 52"
+                    aria-hidden="true"
+                    className="hidden sm:inline-block ml-3 w-6 h-9 animate-coil pointer-events-none self-center"
+                  >
+                    <defs>
+                      <linearGradient id="coilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#FFE58F" />
+                        <stop offset="50%" stopColor="#F8CF25" />
+                        <stop offset="100%" stopColor="#B45309" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M10 6 C26 6 26 18 10 18 C26 18 26 30 10 30 C26 30 26 42 10 42"
+                      fill="none"
+                      stroke="url(#coilGrad)"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </h1>
+            </div>
 
             <p className="text-white/75 text-[15px] md:text-[19px] leading-relaxed mb-7">
               3+ years designing AI and B2B SaaS products for teams in India and Saudi Arabia. Driving product growth at{' '}
@@ -133,14 +173,41 @@ export default function Hero() {
               , where SalesCoach (Let&apos;s Dojo AI) was shortlisted at the ET AI Awards 2026.
             </p>
 
+            {/* Interactive CTA with GSAP-inspired geometric burst */}
             <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-[11px] bg-accent text-[#141518] text-[15px] md:text-[16px] font-semibold hover:bg-accent-hover hover:-translate-y-0.5 transition-all duration-200"
-              >
-                View Selected Work
-                <ArrowRight size={16} strokeWidth={2.2} />
-              </a>
+              <div className="relative group/cta">
+                {/* 4 Geometric flair shapes popping behind CTA on hover */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-2.5 -left-2.5 w-3 h-3 rounded-full bg-accent/80 scale-0 group-hover/cta:scale-100 group-hover/cta:-translate-x-1 group-hover/cta:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-3 right-3 w-3 h-3 rotate-45 bg-white/80 scale-0 group-hover/cta:scale-100 group-hover/cta:rotate-90 group-hover/cta:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2.5 left-6 w-2.5 h-2.5 rounded-sm bg-amber-400 scale-0 group-hover/cta:scale-100 group-hover/cta:rotate-45 group-hover/cta:translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 -right-2.5 w-3 h-3 rounded-full border-2 border-accent scale-0 group-hover/cta:scale-100 group-hover/cta:translate-x-1 group-hover/cta:translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                />
+
+                <a
+                  href="#work"
+                  className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-[11px] bg-accent text-[#141518] text-[15px] md:text-[16px] font-semibold hover:bg-accent-hover transition-all duration-200"
+                >
+                  <span className="group-hover/cta:-translate-x-0.5 transition-transform duration-200">
+                    View Selected Work
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={2.2}
+                    className="group-hover/cta:translate-x-1 transition-transform duration-200"
+                  />
+                </a>
+              </div>
 
               <a
                 href="/sachinmishra.pdf"
