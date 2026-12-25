@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AlertTriangle, CheckCircle2, PhoneCall, ShoppingBag, Smartphone, Sparkles, Wallet } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
-import EndlessPhoneCarousel from './EndlessPhoneCarousel'
 import MobileScreenGrid from './MobileScreenGrid'
 
 const TOC = [
@@ -13,32 +12,6 @@ const TOC = [
   { id: 'try-it', label: 'Try it yourself' },
   { id: 'role-clarity', label: 'Role clarity' },
   { id: 'results', label: 'Live launch & honesty' },
-]
-
-const CHECKOUT_SCREENS = [
-  {
-    src: '/tamimi-checkout-delivery.png',
-    title: '01 · Delivery Checkout',
-    tag: 'Main flow',
-  },
-  {
-    src: '/tamimi-checkout-schedule.png',
-    title: '02 · Delivery Slot Sheet',
-    tag: 'Schedule picker',
-    topSafeArea: true,
-  },
-  {
-    src: '/tamimi-checkout-substitution.png',
-    title: '03 · Substitution Rules',
-    tag: 'Out-of-stock',
-    topSafeArea: true,
-  },
-  {
-    src: '/tamimi-checkout-payment.png',
-    title: '04 · Payment & Themari',
-    tag: 'Wallet & card',
-    topSafeArea: true,
-  },
 ]
 
 const APP_SCREENS = [
@@ -330,14 +303,6 @@ export default function TamimiCheckoutCaseStudy({ onBack }) {
             </div>
           </div>
         </div>
-
-        {/* Box-free Endless After-Delay Phone Carousel */}
-        <EndlessPhoneCarousel
-          eyebrow="Tamimi Checkout · 2× Figma exports"
-          title="Key checkout screens & bottom sheets"
-          description="Click any side phone to bring it forward, or click the center screen to inspect it full-height."
-          screens={CHECKOUT_SCREENS}
-        />
       </section>
 
       {/* 2. Full App Context Screens (2x PNGs from Figma inside iOS frames) */}
