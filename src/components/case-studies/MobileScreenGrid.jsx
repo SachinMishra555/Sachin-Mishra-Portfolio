@@ -3,7 +3,8 @@ import { Maximize2, X } from 'lucide-react'
 
 /**
  * bikiron.in-style 4-column desktop phone grid -> mobile horizontal scroll-snap carousel
- * with realistic Dynamic Island bezel, 9:41 status bar, centered captions, and Escape-dismissible lightbox.
+ * using the real silver iPhone bezel PNG (/iphone-frame.png, 980x2000) layered over
+ * the inset display, with centered captions, pagination dots, and Escape-dismissible lightbox.
  */
 export default function MobileScreenGrid({
   eyebrow,
@@ -79,19 +80,13 @@ export default function MobileScreenGrid({
               type="button"
               onClick={() => setEnlarged(screen)}
               aria-label={`Enlarge ${screen.title}`}
-              className="relative w-full aspect-[9/19.2] rounded-[34px] p-[8px] bg-gradient-to-b from-[#3A3E4C] via-[#1C1F28] to-[#11131A] shadow-[0_14px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/10 group-hover:-translate-y-1 transition-transform duration-200 cursor-zoom-in text-left"
+              className="relative w-full aspect-[980/2000] drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)] group-hover:-translate-y-1 transition-transform duration-200 cursor-zoom-in text-left focus:outline-none"
             >
-              {/* Inner display */}
-              <div className="relative w-full h-full rounded-[26px] overflow-hidden bg-[#08090C]">
-                {/* Dynamic Island + 9:41 Status Bar */}
-                <div className="pointer-events-none absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-4 pt-2 pb-1 text-[10px] font-semibold text-white/90">
-                  <span>9:41</span>
-                  <span className="w-[54px] h-[14px] rounded-full bg-black border border-white/10 shadow-inner" />
-                  <span className="flex items-center gap-1 text-[9px] text-white/80">
-                    <span>5G</span>
-                  </span>
-                </div>
-
+              {/* Inset display matching bikiron.in (.display) */}
+              <div
+                className="absolute top-[2%] bottom-[2%] left-[4.7%] right-[4.7%] overflow-hidden bg-black"
+                style={{ borderRadius: '15% / 7%' }}
+              >
                 {screen.video ? (
                   <video
                     src={screen.video}
@@ -100,7 +95,7 @@ export default function MobileScreenGrid({
                     loop
                     muted
                     playsInline
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 ) : (
                   <img
@@ -113,10 +108,18 @@ export default function MobileScreenGrid({
                 )}
 
                 {/* Subtle hover zoom cue */}
-                <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-black/70 border border-white/15 text-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                <span className="pointer-events-none absolute bottom-3 right-3 z-20 w-7 h-7 rounded-full bg-black/75 border border-white/15 text-white/85 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-150">
                   <Maximize2 size={12} />
                 </span>
               </div>
+
+              {/* Real silver iPhone bezel overlay */}
+              <img
+                src="/iphone-frame.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 w-full h-full object-contain"
+              />
             </button>
 
             <figcaption className="mt-3 text-center">
@@ -154,48 +157,62 @@ export default function MobileScreenGrid({
         </div>
       )}
 
-      {/* Lightbox Modal (Escape or click outside to close) */}
+      {/* Lightbox Modal with real iPhone frame (Escape or click outside to close) */}
       {enlarged && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={enlarged.title}
           onClick={() => setEnlarged(null)}
-          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm p-4 md:p-8 flex items-center justify-center cursor-zoom-out"
+          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm p-4 md:p-8 flex flex-col items-center justify-center cursor-zoom-out"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-[380px] w-full rounded-[32px] border border-white/15 bg-[#12141B] p-3 cursor-default shadow-2xl"
+            className="relative w-full max-w-[340px] cursor-default"
           >
             <button
               type="button"
               onClick={() => setEnlarged(null)}
               aria-label="Close enlarged screen"
-              className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#16181F] border border-white/20 text-white flex items-center justify-center hover:border-accent hover:text-accent cursor-pointer"
+              className="absolute -top-2 -right-2 z-30 w-9 h-9 rounded-full bg-[#16181F] border border-white/20 text-white flex items-center justify-center hover:border-accent hover:text-accent cursor-pointer shadow-lg"
             >
               <X size={16} />
             </button>
-            <div className="rounded-[24px] overflow-hidden bg-black">
-              {enlarged.video ? (
-                <video
-                  src={enlarged.video}
-                  poster={enlarged.poster}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="w-full h-auto"
-                />
-              ) : (
-                <img
-                  src={enlarged.src}
-                  alt={enlarged.alt || enlarged.title}
-                  className="w-full h-auto"
-                />
-              )}
+
+            <div className="relative w-full aspect-[980/2000] drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)]">
+              <div
+                className="absolute top-[2%] bottom-[2%] left-[4.7%] right-[4.7%] overflow-y-auto overflow-x-hidden bg-black no-scrollbar"
+                style={{ borderRadius: '15% / 7%' }}
+              >
+                {enlarged.video ? (
+                  <video
+                    src={enlarged.video}
+                    poster={enlarged.poster}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <img
+                    src={enlarged.src}
+                    alt={enlarged.alt || enlarged.title}
+                    className="w-full h-auto block"
+                  />
+                )}
+              </div>
+
+              <img
+                src="/iphone-frame.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 w-full h-full object-contain"
+              />
             </div>
-            <div className="pt-3 pb-1 text-center">
+
+            <div className="pt-3 text-center">
               <p className="text-sm font-semibold text-white">{enlarged.title}</p>
               {enlarged.tag && (
                 <p className="text-xs text-white/50 mt-0.5">{enlarged.tag}</p>
