@@ -3,12 +3,8 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Work from './components/Work'
-import Process from './components/Process'
-import Skills from './components/Skills'
 import Footer from './components/Footer'
-import Loader from './components/Loader'
 import BackToTop from './components/BackToTop'
-import CustomCursor from './components/CustomCursor'
 import SalesCoachCaseStudy from './components/case-studies/SalesCoachCaseStudy'
 import TamimiCheckoutCaseStudy from './components/case-studies/TamimiCheckoutCaseStudy'
 import NimbusCaseStudy from './components/case-studies/NimbusCaseStudy'
@@ -16,11 +12,22 @@ import OmariedenCaseStudy from './components/case-studies/OmariedenCaseStudy'
 import useScrollReveal from './hooks/useScrollReveal'
 import useSmoothScroll from './hooks/useSmoothScroll'
 
+const ROUTE_TITLES = {
+  '/work/salescoach': 'SalesCoach Case Study — Sachin Mishra',
+  '/work/tamimi-checkout': 'Tamimi Markets Checkout — Sachin Mishra',
+  '/work/nimbus': 'Nimbus Mobile App — Sachin Mishra',
+  '/work/omarieden': 'Omarieden Case Study — Sachin Mishra',
+}
+
 export default function App() {
   const [route, setRoute] = useState(() => window.location.pathname)
 
   useScrollReveal(route)
   useSmoothScroll()
+
+  useEffect(() => {
+    document.title = ROUTE_TITLES[route] || 'Sachin Mishra — Product Designer | AI & B2B SaaS'
+  }, [route])
 
   useEffect(() => {
     const onPopState = () => setRoute(window.location.pathname)
@@ -39,7 +46,6 @@ export default function App() {
   if (route === '/work/salescoach') {
     return (
       <>
-        <CustomCursor />
         <SalesCoachCaseStudy onBack={() => navigate('/')} />
         <BackToTop />
       </>
@@ -49,7 +55,6 @@ export default function App() {
   if (route === '/work/tamimi-checkout') {
     return (
       <>
-        <CustomCursor />
         <TamimiCheckoutCaseStudy onBack={() => navigate('/')} />
         <BackToTop />
       </>
@@ -59,7 +64,6 @@ export default function App() {
   if (route === '/work/nimbus') {
     return (
       <>
-        <CustomCursor />
         <NimbusCaseStudy onBack={() => navigate('/')} />
         <BackToTop />
       </>
@@ -69,7 +73,6 @@ export default function App() {
   if (route === '/work/omarieden') {
     return (
       <>
-        <CustomCursor />
         <OmariedenCaseStudy onBack={() => navigate('/')} />
         <BackToTop />
       </>
@@ -78,9 +81,6 @@ export default function App() {
 
   return (
     <>
-      <Loader />
-      <CustomCursor />
-
       {/* Navbar + Hero share the architectural 32px grid + vignette */}
       <div
         className="relative overflow-hidden bg-[#0E1015] border-b border-white/10"
@@ -95,10 +95,8 @@ export default function App() {
       </div>
 
       <main>
-        <About />
         <Work onOpenCaseStudy={navigate} />
-        <Process />
-        <Skills />
+        <About />
       </main>
 
       <Footer />
