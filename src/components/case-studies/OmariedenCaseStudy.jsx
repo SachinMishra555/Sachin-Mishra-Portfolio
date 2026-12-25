@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { AlertTriangle, CheckCircle2, Globe, Layers, Quote, RotateCcw, RotateCw, Sparkles } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Globe, Layers, Quote, Sparkles } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
-import MobileScreenGrid from './MobileScreenGrid'
 
 const TOC = [
   { id: 'overview', label: 'Overview & 30-sec tour' },
-  { id: 'screens', label: 'Real mobile screens' },
   { id: 'problem', label: 'Brief, discovery & reframe' },
   { id: 'motion', label: 'Motion guide & frosted glass' },
   { id: 'decisions', label: 'Decisions & trade-offs' },
@@ -41,29 +39,6 @@ const STAGES_30S = [
       'Launched at omarieden.com with stakeholder sign-off: "This is exactly what we wanted... It reflects our physical store digitally."',
     anchor: '#validation',
     cta: 'Read honest status',
-  },
-]
-
-const CORE_MOBILE_SCREENS = [
-  {
-    src: '/omarieden-home.png',
-    title: '01 · Luxury Home',
-    tag: 'Editorial trust ramp',
-  },
-  {
-    src: '/omarieden-plp.png',
-    title: '02 · Collection (PLP)',
-    tag: 'Filter & browse',
-  },
-  {
-    src: '/omarieden-pdp.png',
-    title: '03 · Product Details',
-    tag: 'Complete the Look',
-  },
-  {
-    src: '/omarieden-cart.png',
-    title: '04 · Shopping Bag',
-    tag: 'Conversion & shipping',
   },
 ]
 
@@ -138,7 +113,6 @@ const SYSTEM_STATS = [
 
 export default function OmariedenCaseStudy({ onBack }) {
   const [stageIdx, setStageIdx] = useState(2)
-  const [emblemDir, setEmblemDir] = useState('en')
   const [navMode, setNavMode] = useState('after')
   const [dirMode, setDirMode] = useState('ltr')
 
@@ -270,25 +244,33 @@ export default function OmariedenCaseStudy({ onBack }) {
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
-          <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0E1015]">
-            <img
-              src="/omarieden-cover.png"
-              alt="Omarieden digital commerce platform overview"
-              className="w-full h-auto object-cover"
-            />
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-xs text-white/50">
+            <span>01_Home_1440 · Full desktop homepage (scroll inside frame)</span>
+            <span className="font-mono text-white/40">1440px</span>
+          </div>
+          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+            <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0E1015]">
+              {/* Minimal desktop browser bar */}
+              <div className="px-4 py-2.5 border-b border-white/10 bg-[#12141B] flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                </div>
+                <span className="text-[11px] font-mono text-white/45">omarieden.com</span>
+                <span className="w-8" />
+              </div>
+              <div className="max-h-[540px] overflow-y-auto overflow-x-hidden">
+                <img
+                  src="/omarieden-home-desktop.png"
+                  alt="Omarieden desktop homepage design (1440px)"
+                  className="w-full h-auto block"
+                />
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* 2. Real Mobile Screens (2x PNGs from Figma inside iOS frames) */}
-      <section id="screens" className="scroll-mt-24 pt-2">
-        <MobileScreenGrid
-          eyebrow="01_Core Pages · 2× Figma exports"
-          title="Selected mobile screens across the luxury storefront"
-          description="Exported directly from Omarieden’s core mobile flows—from editorial discovery and PLP filtering to PDP trust signals and shopping bag."
-          screens={CORE_MOBILE_SCREENS}
-        />
       </section>
 
       {/* 3. Problem Framing & Discovery */}
@@ -351,110 +333,47 @@ export default function OmariedenCaseStudy({ onBack }) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Interactive Infinite Loop Emblem */}
+        <div className="space-y-4">
           <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
-            <div className="rounded-[16px] border border-white/[0.06] bg-[#3E131B] overflow-hidden flex flex-col justify-between h-full">
-              <div className="px-4 py-3 border-b border-white/10 bg-black/25 flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-white/85">
-                  Motion 03 · Infinite Loop Emblem
+            <div className="rounded-[16px] border border-white/[0.06] bg-gradient-to-br from-[#3A2B22] via-[#1C1F26] to-[#111318] p-5 space-y-4">
+              <p className="text-xs font-medium text-white/55">
+                Motion 07 · Frosted glass homepage header
+              </p>
+              <div className="rounded-[12px] border border-white/20 bg-white/10 backdrop-blur-md px-4 py-3 flex items-center justify-between shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+                <span className="font-heading text-sm font-semibold tracking-wide text-white">
+                  OMARIEDEN
                 </span>
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setEmblemDir('en')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
-                      emblemDir === 'en'
-                        ? 'bg-accent text-[#141518]'
-                        : 'text-white/75 hover:text-white border border-white/15'
-                    }`}
-                  >
-                    <RotateCcw size={11} />
-                    English (CCW)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEmblemDir('ar')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
-                      emblemDir === 'ar'
-                        ? 'bg-accent text-[#141518]'
-                        : 'text-white/75 hover:text-white border border-white/15'
-                    }`}
-                  >
-                    <RotateCw size={11} />
-                    Arabic (CW)
-                  </button>
+                <div className="hidden sm:flex items-center gap-4 text-xs text-white/85">
+                  <span className="hover:text-accent transition-colors">Women</span>
+                  <span className="hover:text-accent transition-colors">Men</span>
+                  <span className="hover:text-accent transition-colors">Jewelry</span>
                 </div>
+                <span className="text-[11px] px-2.5 py-1 rounded-full bg-white/15 text-white">
+                  Bag (1)
+                </span>
               </div>
-
-              <div className="p-6 flex flex-col items-center justify-center gap-4">
-                <style>{`
-                  @keyframes omariedenSpinCw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-                  @keyframes omariedenSpinCcw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
-                `}</style>
-                <div className="relative w-44 h-44 flex items-center justify-center">
-                  <img
-                    src="/omarieden-emblem.png"
-                    alt="Omarieden Infinite Loop Emblem"
-                    className="w-full h-full object-contain rounded-full"
-                    style={{
-                      animation: `${emblemDir === 'en' ? 'omariedenSpinCcw' : 'omariedenSpinCw'} 22s linear infinite`,
-                    }}
-                  />
-                  <div className="pointer-events-none absolute inset-0 rounded-full border border-white/25" />
-                </div>
-                <p className="text-xs text-white/80 text-center max-w-[36ch]">
-                  {emblemDir === 'en'
-                    ? 'English mode: Emblem ring rotates counter-clockwise while the center eye and outer stroke stay still.'
-                    : 'Arabic mode: Emblem ring reverses to clockwise rotation to match RTL reading flow.'}
-                </p>
-              </div>
+              <p className="text-xs text-white/70 leading-relaxed">
+                Translucent frosted glass (`backdrop-blur`) keeps navigation legible over full-bleed campaign photography while preserving editorial depth.
+              </p>
             </div>
           </div>
 
-          {/* Frosted Glass Header + Motion Specs */}
-          <div className="space-y-4">
-            <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
-              <div className="rounded-[16px] border border-white/[0.06] bg-gradient-to-br from-[#3A2B22] via-[#1C1F26] to-[#111318] p-5 space-y-4">
-                <p className="text-xs font-medium text-white/55">
-                  Motion 07 · Frosted glass homepage header
-                </p>
-                <div className="rounded-[12px] border border-white/20 bg-white/10 backdrop-blur-md px-4 py-3 flex items-center justify-between shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
-                  <span className="font-heading text-sm font-semibold tracking-wide text-white">
-                    OMARIEDEN
-                  </span>
-                  <div className="hidden sm:flex items-center gap-4 text-xs text-white/85">
-                    <span className="hover:text-accent transition-colors">Women</span>
-                    <span className="hover:text-accent transition-colors">Men</span>
-                    <span className="hover:text-accent transition-colors">Jewelry</span>
-                  </div>
-                  <span className="text-[11px] px-2.5 py-1 rounded-full bg-white/15 text-white">
-                    Bag (1)
-                  </span>
-                </div>
-                <p className="text-xs text-white/70 leading-relaxed">
-                  Translucent frosted glass (`backdrop-blur`) keeps navigation legible over full-bleed campaign photography while preserving editorial depth.
-                </p>
-              </div>
-            </div>
-
-            <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <tbody className="divide-y divide-white/10 text-xs sm:text-sm">
-                    {MOTION_SPECS.map((m) => (
-                      <tr key={m.module} className="hover:bg-white/[0.02]">
-                        <td className="px-4 py-3 font-medium text-white sm:whitespace-nowrap align-top">
-                          {m.module}
-                        </td>
-                        <td className="px-4 py-3 text-white/75 leading-relaxed">
-                          {m.rule}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+          <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <tbody className="divide-y divide-white/10 text-xs sm:text-sm">
+                  {MOTION_SPECS.map((m) => (
+                    <tr key={m.module} className="hover:bg-white/[0.02]">
+                      <td className="px-4 py-3 font-medium text-white sm:whitespace-nowrap align-top">
+                        {m.module}
+                      </td>
+                      <td className="px-4 py-3 text-white/75 leading-relaxed">
+                        {m.rule}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
