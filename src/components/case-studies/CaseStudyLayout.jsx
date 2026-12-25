@@ -62,27 +62,28 @@ export default function CaseStudyLayout({
 
       {/* Top sticky header (Untitled UI hairline bar) */}
       <header className="sticky top-0 z-50 bg-[#0E1015]/85 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-4 md:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg bg-[#16181F] text-white/85 hover:text-white border border-white/10 hover:border-white/25 text-sm font-medium active:translate-y-[1px] transition-all duration-150 cursor-pointer"
+            className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 h-9 px-2.5 sm:px-3.5 rounded-lg bg-[#16181F] text-white/85 hover:text-white border border-white/10 hover:border-white/25 text-xs sm:text-sm font-medium active:scale-[0.96] transition-all duration-150 cursor-pointer"
           >
             <ArrowLeft size={15} />
-            Back to portfolio
+            <span className="sm:hidden">Back</span>
+            <span className="hidden sm:inline">Back to portfolio</span>
           </button>
 
-          <div className="flex items-center gap-2 overflow-x-auto">
+          <div className="min-w-0 flex-1 flex items-center justify-end gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
             {secondaryLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#16181F] text-white/75 hover:text-white border border-white/10 hover:border-white/25 text-xs md:text-sm font-medium active:translate-y-[1px] transition-all duration-150"
+                className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-1.5 h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-lg bg-[#16181F] text-white/75 hover:text-white border border-white/10 hover:border-white/25 text-[11px] sm:text-xs md:text-sm font-medium active:scale-[0.96] transition-all duration-150"
               >
                 {link.label}
-                <ArrowUpRight size={14} />
+                <ArrowUpRight size={13} className="shrink-0" />
               </a>
             ))}
           </div>

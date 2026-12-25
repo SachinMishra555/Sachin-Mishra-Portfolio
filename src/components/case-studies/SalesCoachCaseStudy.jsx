@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Award, Check, CheckCircle2, Flag, Maximize2, ShieldAlert, Sparkles, X } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
 import SalesCoachShowreel from './SalesCoachShowreel'
@@ -121,6 +121,15 @@ export default function SalesCoachCaseStudy({ onBack }) {
   const [showTranscriptTag, setShowTranscriptTag] = useState(true)
   const [gateConfirmed, setGateConfirmed] = useState(false)
   const [shortCall, setShortCall] = useState(false)
+
+  useEffect(() => {
+    if (!lightboxOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightboxOpen])
 
   return (
     <CaseStudyLayout
@@ -285,24 +294,26 @@ export default function SalesCoachCaseStudy({ onBack }) {
         </div>
 
         <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
-                <th className="px-4 py-2.5">Original brief</th>
-                <th className="px-4 py-2.5">What testing revealed (the reframe)</th>
-              </tr>
-            </thead>
-            <tbody className="text-sm">
-              <tr>
-                <td className="px-4 py-4 text-white/75 leading-relaxed align-top border-r border-white/10 w-1/2">
-                  Build a tool so sales reps improve their skills and student conversions, while managers evaluate performance and identify specific training needs.
-                </td>
-                <td className="px-4 py-4 text-white/85 leading-relaxed align-top w-1/2">
-                  Reps won&apos;t trust or adopt AI coaching if short calls tank their scores or wrong AI flags go unchallenged, so v1 prioritized confidence-building guardrails before external B2B commercialization.
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                  <th className="px-4 py-2.5">Original brief</th>
+                  <th className="px-4 py-2.5">What testing revealed (the reframe)</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm">
+                <tr>
+                  <td className="px-4 py-4 text-white/75 leading-relaxed align-top border-r border-white/10 sm:w-1/2">
+                    Build a tool so sales reps improve their skills and student conversions, while managers evaluate performance and identify specific training needs.
+                  </td>
+                  <td className="px-4 py-4 text-white/85 leading-relaxed align-top sm:w-1/2">
+                    Reps won&apos;t trust or adopt AI coaching if short calls tank their scores or wrong AI flags go unchallenged, so v1 prioritized confidence-building guardrails before external B2B commercialization.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -628,40 +639,42 @@ export default function SalesCoachCaseStudy({ onBack }) {
         </h2>
 
         <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
-                <th className="px-4 py-2.5">Owner</th>
-                <th className="px-4 py-2.5">Responsibility</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10 text-sm">
-              <tr>
-                <td className="px-4 py-4 font-medium text-accent whitespace-nowrap align-top">
-                  My ownership (1 of 2 designers)
-                </td>
-                <td className="px-4 py-4 text-white/85 leading-relaxed">
-                  Led the <strong>Sales Representative</strong> and <strong>Manager</strong> workflows, designing AI Playground (scenario creation &amp; launch), AI Call Assist, live diarized transcriptions, suggested talking points, the 2×2 matrix, and the Report an Issue dispute flow. Also contributed Color Tokens, Typography styles, Iconography, Avatar, Button, Toggles, and Search to Master&apos;s Union&apos;s shared design system (adopted across 5 products).
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-4 font-medium text-white whitespace-nowrap align-top">
-                  2nd designer
-                </td>
-                <td className="px-4 py-4 text-white/75 leading-relaxed">
-                  Owned the <strong>Organisation Admin</strong> and <strong>Super Admin</strong> panels (reviewed by me for system consistency).
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-4 font-medium text-white whitespace-nowrap align-top">
-                  Leadership, PM &amp; 6 SDEs
-                </td>
-                <td className="px-4 py-4 text-white/75 leading-relaxed">
-                  Leadership proposed the 22s cutoff (communicated by PM Gaurav); 6 SDEs (including AI engineers Pankaj &amp; Rahul) built the Deepgram/LLM scoring pipelines and web app.
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                  <th className="px-4 py-2.5">Owner</th>
+                  <th className="px-4 py-2.5">Responsibility</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm">
+                <tr>
+                  <td className="px-4 py-4 font-medium text-accent sm:whitespace-nowrap align-top">
+                    My ownership (1 of 2 designers)
+                  </td>
+                  <td className="px-4 py-4 text-white/85 leading-relaxed">
+                    Led the <strong>Sales Representative</strong> and <strong>Manager</strong> workflows, designing AI Playground (scenario creation &amp; launch), AI Call Assist, live diarized transcriptions, suggested talking points, the 2×2 matrix, and the Report an Issue dispute flow. Also contributed Color Tokens, Typography styles, Iconography, Avatar, Button, Toggles, and Search to Master&apos;s Union&apos;s shared design system (adopted across 5 products).
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 font-medium text-white sm:whitespace-nowrap align-top">
+                    2nd designer
+                  </td>
+                  <td className="px-4 py-4 text-white/75 leading-relaxed">
+                    Owned the <strong>Organisation Admin</strong> and <strong>Super Admin</strong> panels (reviewed by me for system consistency).
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 font-medium text-white sm:whitespace-nowrap align-top">
+                    Leadership, PM &amp; 6 SDEs
+                  </td>
+                  <td className="px-4 py-4 text-white/75 leading-relaxed">
+                    Leadership proposed the 22s cutoff (communicated by PM Gaurav); 6 SDEs (including AI engineers Pankaj &amp; Rahul) built the Deepgram/LLM scoring pipelines and web app.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
