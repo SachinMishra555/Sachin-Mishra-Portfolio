@@ -1,16 +1,118 @@
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Download } from 'lucide-react'
+
+function CursorTrackingAvatar() {
+  const avatarRef = useRef(null)
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    let rafId = null
+    const onMove = (e) => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null
+        const el = avatarRef.current
+        if (!el) return
+        const rect = el.getBoundingClientRect()
+        const cx = rect.left + rect.width / 2
+        const cy = rect.top + rect.height / 2
+        const dx = e.clientX - cx
+        const dy = e.clientY - cy
+        const angle = Math.atan2(dy, dx)
+        const dist = Math.min(3.2, Math.hypot(dx, dy) / 60)
+        setOffset({
+          x: Math.cos(angle) * dist,
+          y: Math.sin(angle) * dist,
+        })
+      })
+    }
+
+    window.addEventListener('mousemove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+    }
+  }, [])
+
+  return (
+    <div
+      ref={avatarRef}
+      aria-hidden="true"
+      title="Eyes follow your cursor"
+      className="relative w-11 h-11 md:w-12 md:h-12 shrink-0 rounded-2xl border border-white/15 bg-gradient-to-b from-[#2A2D38] to-[#14161D] shadow-[0_10px_24px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] flex items-center justify-center"
+    >
+      <svg viewBox="0 0 48 48" className="w-9 h-9">
+        <defs>
+          <radialGradient id="avatarHead" cx="38%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#FFE27A" />
+            <stop offset="60%" stopColor="#F8CF25" />
+            <stop offset="100%" stopColor="#C49A0A" />
+          </radialGradient>
+        </defs>
+        {/* 3D-shaded head */}
+        <circle cx="24" cy="24" r="17" fill="url(#avatarHead)" />
+        {/* Specular highlight */}
+        <ellipse cx="18" cy="14" rx="5" ry="2.2" fill="rgba(255,255,255,0.45)" transform="rotate(-18 18 14)" />
+        {/* Left eye */}
+        <circle cx="18" cy="23" r="4.6" fill="#FFFFFF" />
+        <circle
+          cx={18 + offset.x}
+          cy={23 + offset.y}
+          r="2.2"
+          fill="#111318"
+        />
+        <circle
+          cx={18.8 + offset.x}
+          cy={22.2 + offset.y}
+          r="0.7"
+          fill="#FFFFFF"
+        />
+        {/* Right eye */}
+        <circle cx="30" cy="23" r="4.6" fill="#FFFFFF" />
+        <circle
+          cx={30 + offset.x}
+          cy={23 + offset.y}
+          r="2.2"
+          fill="#111318"
+        />
+        <circle
+          cx={30.8 + offset.x}
+          cy={22.2 + offset.y}
+          r="0.7"
+          fill="#FFFFFF"
+        />
+        {/* Subtle smile */}
+        <path
+          d="M19 31.5 Q24 35.5 29 31.5"
+          fill="none"
+          stroke="#1A1305"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  )
+}
 
 export default function Hero() {
   return (
     <section id="top" className="relative px-3 pb-6 pt-4">
       <div className="max-w-[1240px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center md:min-h-[560px] py-8 md:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center md:min-h-[580px] py-8 md:py-12">
 
           {/* ── Left copy ── */}
-          <div className="order-2 md:order-1 max-w-[660px]">
-            <p className="text-accent text-xs md:text-sm font-medium tracking-wide mb-3">
-              Product Designer · AI &amp; B2B SaaS
-            </p>
+          <div className="order-2 md:order-1 max-w-[680px]">
+            <div className="flex items-center gap-3 mb-3">
+              <CursorTrackingAvatar />
+              <p className="text-white/80 text-sm md:text-[18px]">
+                नमस्ते! <span className="font-accent italic">Hello! Bonjour!</span>
+              </p>
+            </div>
 
             <h1 className="font-heading font-bold text-[34px] md:text-[54px] leading-[1.12] tracking-tight text-white mb-4">
               I am Sachin,{' '}
@@ -20,7 +122,15 @@ export default function Hero() {
             </h1>
 
             <p className="text-white/75 text-[15px] md:text-[19px] leading-relaxed mb-7">
-              Product designer for AI and B2B SaaS. 3+ years designing web and mobile products for teams in India and Saudi Arabia—currently at Master&apos;s Union, where SalesCoach (Let&apos;s Dojo AI) was shortlisted at the ET AI Awards 2026.
+              3+ years designing AI and B2B SaaS products for teams in India and Saudi Arabia. Driving product growth at{' '}
+              <span className="inline-flex align-middle mx-1 h-[28px] md:h-[34px] w-[108px] md:w-[132px] rounded-full bg-black border border-white/15 px-2 overflow-hidden">
+                <img
+                  src="/mu-logo.gif"
+                  alt="Master’s Union"
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              , where SalesCoach (Let&apos;s Dojo AI) was shortlisted at the ET AI Awards 2026.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
