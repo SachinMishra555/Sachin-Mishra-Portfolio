@@ -10,7 +10,7 @@ const TOC = [
   { id: 'decisions', label: 'Decisions & trade-offs' },
   { id: 'try-it', label: 'Try it yourself' },
   { id: 'role-clarity', label: 'Role clarity' },
-  { id: 'results', label: 'Observed rollout & ROI model' },
+  { id: 'results', label: 'Observed rollout & pilot' },
 ]
 
 const TLDR = [
