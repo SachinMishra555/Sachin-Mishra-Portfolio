@@ -1,21 +1,95 @@
 import { useState } from 'react'
-import { AlertTriangle, CheckCircle2, Globe, Layers, Quote, Sparkles } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Globe, Layers, Quote, RotateCcw, RotateCw, Sparkles } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
+import MobileScreenGrid from './MobileScreenGrid'
 
 const TOC = [
-  { id: 'overview', label: 'At a Glance & Launch' },
-  { id: 'try-it', label: 'Try It Yourself (Interactive)' },
-  { id: 'discovery', label: 'Problem & Discovery' },
-  { id: 'decisions', label: 'Decisions & Trade-offs' },
-  { id: 'system', label: 'Design System & LTR/RTL' },
-  { id: 'collaboration', label: 'Role & Collaboration' },
-  { id: 'validation', label: 'Outcome & Honest Status' },
+  { id: 'overview', label: 'Overview & 30-sec tour' },
+  { id: 'screens', label: 'Real mobile screens' },
+  { id: 'problem', label: 'Brief, discovery & reframe' },
+  { id: 'motion', label: 'Motion guide & frosted glass' },
+  { id: 'decisions', label: 'Decisions & trade-offs' },
+  { id: 'try-it', label: 'Try it yourself' },
+  { id: 'system', label: '116+ component system' },
+  { id: 'validation', label: 'Outcome & honesty' },
+]
+
+const STAGES_30S = [
+  {
+    id: '01',
+    title: '0→1 Luxury IA',
+    metric: 'Zero legacy baseline',
+    summary:
+      'Translated a physical luxury department store in Saudi Arabia online—sequencing Hero → Categories → Picked Products → Featured Brands → Shop the Look.',
+    anchor: '#problem',
+    cta: 'See problem & reframe',
+  },
+  {
+    id: '02',
+    title: '116+ LTR/RTL system',
+    metric: '3 breakpoints + 2 guides',
+    summary:
+      'Built 116+ components solely with switchable English (LTR) & Arabic (RTL) variants, a 13-frame Image Size Guide, and a 15-frame Motion Guide.',
+    anchor: '#motion',
+    cta: 'Explore motion guide',
+  },
+  {
+    id: '03',
+    title: 'Live in Saudi Arabia',
+    metric: 'Shipped Nov 2025',
+    summary:
+      'Launched at omarieden.com with stakeholder sign-off: "This is exactly what we wanted... It reflects our physical store digitally."',
+    anchor: '#validation',
+    cta: 'Read honest status',
+  },
+]
+
+const CORE_MOBILE_SCREENS = [
+  {
+    src: '/omarieden-home.png',
+    title: '01 · Luxury Home',
+    tag: 'Editorial trust ramp',
+  },
+  {
+    src: '/omarieden-plp.png',
+    title: '02 · Collection (PLP)',
+    tag: 'Filter & browse',
+  },
+  {
+    src: '/omarieden-pdp.png',
+    title: '03 · Product Details',
+    tag: 'Complete the Look',
+  },
+  {
+    src: '/omarieden-cart.png',
+    title: '04 · Shopping Bag',
+    tag: 'Conversion & shipping',
+  },
+]
+
+const MOTION_SPECS = [
+  {
+    module: 'Infinite Loop Emblem',
+    rule: 'English rotates counter-clockwise; Arabic rotates clockwise. Center eye icon and outline stroke stay still.',
+  },
+  {
+    module: 'Header (Homepage & Pages)',
+    rule: 'Frosted glass surface over hero photography, transitioning smoothly on scroll without obscuring navigation.',
+  },
+  {
+    module: 'Primary & Underline Buttons',
+    rule: 'Clean ease-out hover fill and directional underline reveal across desktop & touch states.',
+  },
+  {
+    module: 'Filter Overlay & Page Transitions',
+    rule: 'Slide-in filter drawer and smooth cross-fade page transitions documented across 15 Motion Guide frames.',
+  },
 ]
 
 const DECISIONS = [
   {
     num: '01',
-    title: 'Homepage as a Progressive Trust Ramp',
+    title: 'Homepage as a progressive trust ramp',
     choice:
       'Sequenced the homepage as Hero → Categories → Picked Products → Featured Brands → Shop the Look instead of dropping a 40-product grid immediately below the fold.',
     reason:
@@ -25,7 +99,7 @@ const DECISIONS = [
   },
   {
     num: '02',
-    title: 'Navigation Rebuild: Static Dropdown → Merchandised Mega Menu',
+    title: 'Navigation rebuild: Static dropdown → Merchandised Mega Menu',
     choice:
       'Rebuilt the initial plain-text category dropdown into an interactive mega menu pairing category hierarchy with featured brands and editorial cards (Summer Styles, Linen Shop, Not So Basic).',
     reason:
@@ -35,7 +109,7 @@ const DECISIONS = [
   },
   {
     num: '03',
-    title: 'Decision-Led PDP Information Architecture',
+    title: 'Decision-led PDP information architecture',
     choice:
       'Ordered the Product Detail Page around the buyer’s natural evaluation sequence: Visual Understanding → Identity & Price → Size & Availability → Trust Signals → Purchase.',
     reason:
@@ -45,7 +119,7 @@ const DECISIONS = [
   },
   {
     num: '04',
-    title: 'Bidirectional "Complete the Look" System',
+    title: 'Bidirectional "Complete the Look" system',
     choice:
       'Designed a single bidirectional Look content model—opening from editorial Look → Products on the homepage, and from single Product → full Look on the PDP.',
     reason:
@@ -59,17 +133,21 @@ const SYSTEM_STATS = [
   { stat: '116+', label: 'Components built solely by me, with LTR/RTL variants on every card' },
   { stat: 'LTR / RTL', label: 'Switchable English & Arabic variants across cards and layouts' },
   { stat: '3 Sizes', label: 'Responsive breakpoints (1440+/1920+, Tablet, Mobile)' },
-  { stat: '2 Guides', label: 'Dedicated Image Size Guide (13 frames) & Motion Guide (15 frames)' },
+  { stat: '2 Guides', label: '13-frame Image Size Guide & 15-frame Motion Guide' },
 ]
 
 export default function OmariedenCaseStudy({ onBack }) {
+  const [stageIdx, setStageIdx] = useState(2)
+  const [emblemDir, setEmblemDir] = useState('en')
   const [navMode, setNavMode] = useState('after')
   const [dirMode, setDirMode] = useState('ltr')
+
+  const activeStage = STAGES_30S[stageIdx]
 
   return (
     <CaseStudyLayout
       title="Omarieden"
-      subtitle="0→1 Luxury Retail Platform for Saudi Arabia (116+ Component LTR/RTL System)"
+      subtitle="Translating a physical Saudi luxury department store into a bilingual, motion-guided digital flagship."
       badge="Live Since Nov 2025 · Sole Product Designer · 116+ Components"
       onBack={onBack}
       toc={TOC}
@@ -105,69 +183,336 @@ export default function OmariedenCaseStudy({ onBack }) {
         },
       ]}
     >
-      {/* 1. Overview & Live Launch */}
+      {/* 1. Overview & 30-second tour */}
       <section id="overview" className="scroll-mt-24 space-y-6">
-        <div className="p-5 md:p-6 rounded-2xl bg-accent/10 border border-accent/35 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
-          <div className="flex items-start gap-3.5">
-            <Quote className="text-accent shrink-0 mt-1" size={22} />
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <Quote className="text-accent shrink-0 mt-1" size={20} />
+              <div>
+                <p className="text-sm font-medium text-white italic">
+                  &ldquo;This is exactly what we wanted. You did a great job, we loved it. It reflects our physical store digitally.&rdquo;
+                </p>
+                <p className="text-xs text-white/55 mt-1">
+                  Omarieden project stakeholder · Live at omarieden.com since Nov 2025
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://omarieden.com"
+              target="_blank"
+              rel="noreferrer"
+              className="shrink-0 inline-flex items-center justify-center h-9 px-4 rounded-[8px] bg-accent text-[#141518] text-xs font-semibold hover:bg-accent-hover active:scale-[0.96] transition-all"
+            >
+              Visit omarieden.com
+            </a>
+          </div>
+        </div>
+
+        {/* Project in 30 seconds */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
             <div>
-              <p className="text-white font-medium text-[14px] md:text-[16px] italic">
-                &ldquo;This is exactly what we wanted. You did a great job, we loved it. It reflects our physical store digitally.&rdquo;
-              </p>
-              <p className="text-accent text-[12px] font-semibold mt-1">
-                OMARIEDEN · PROJECT STAKEHOLDER (LIVE SINCE NOV 2025)
+              <h2 className="font-heading font-semibold text-xl md:text-2xl text-white">
+                The project in 30 seconds
+              </h2>
+              <p className="text-sm text-white/55">
+                Three pillars from 0→1 discovery to a bilingual luxury flagship.
               </p>
             </div>
-          </div>
-          <a
-            href="https://omarieden.com"
-            target="_blank"
-            rel="noreferrer"
-            className="shrink-0 px-4 py-2 rounded-lg bg-accent text-[#1A1C1E] text-[13px] font-semibold hover:bg-accent-hover transition-colors"
-          >
-            Visit omarieden.com
-          </a>
-        </div>
-
-        <div>
-          <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white mb-3">
-            The 0→1 Challenge
-          </h2>
-          <p className="text-white/75 text-[15px] md:text-[17px] leading-relaxed">
-            Omarieden is a curated physical luxury department store in Saudi Arabia spanning fashion, jewelry, home, and travel. With zero existing website, analytics, or digital IA to inherit, the central question was:{' '}
-            <span className="text-white font-medium">
-              how do you bring a high-touch physical luxury destination online without it feeling like just another marketplace?
+            <span className="text-xs font-mono text-white/45">
+              0{stageIdx + 1} / 0{STAGES_30S.length}
             </span>
-          </p>
+          </div>
+
+          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+            <div className="rounded-[16px] border border-white/[0.06] bg-[#0E1015] overflow-hidden">
+              <div className="grid grid-cols-3 border-b border-white/10 bg-white/[0.02]">
+                {STAGES_30S.map((stage, idx) => {
+                  const active = idx === stageIdx
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      onClick={() => setStageIdx(idx)}
+                      className={`px-3 md:px-4 py-3 text-left border-r last:border-r-0 border-white/10 cursor-pointer transition-colors ${
+                        active ? 'bg-white/[0.06]' : 'hover:bg-white/[0.02]'
+                      }`}
+                    >
+                      <p className={`text-[11px] font-mono ${active ? 'text-accent' : 'text-white/40'}`}>
+                        {stage.id}
+                      </p>
+                      <p className={`text-xs md:text-sm font-medium mt-0.5 ${active ? 'text-white' : 'text-white/60'}`}>
+                        {stage.title}
+                      </p>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1.5">
+                  <p className="font-heading font-bold text-xl md:text-2xl text-accent">
+                    {activeStage.metric}
+                  </p>
+                  <p className="text-sm text-white/80 leading-relaxed">
+                    {activeStage.summary}
+                  </p>
+                </div>
+                <a
+                  href={activeStage.anchor}
+                  className="shrink-0 inline-flex items-center justify-center h-9 px-4 rounded-[8px] border border-white/15 text-xs font-medium text-white hover:border-accent hover:text-accent active:scale-[0.96] transition-all"
+                >
+                  {activeStage.cta}
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-white/10 bg-elevated">
-          <img
-            src="/omarieden-cover.png"
-            alt="Omarieden digital commerce platform overview"
-            className="w-full h-auto object-cover"
-          />
+        <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+          <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0E1015]">
+            <img
+              src="/omarieden-cover.png"
+              alt="Omarieden digital commerce platform overview"
+              className="w-full h-auto object-cover"
+            />
+          </div>
         </div>
       </section>
 
-      {/* 2. Try It Yourself Interactive Showcase */}
+      {/* 2. Real Mobile Screens (2x PNGs from Figma inside iOS frames) */}
+      <section id="screens" className="scroll-mt-24 pt-2">
+        <MobileScreenGrid
+          eyebrow="01_Core Pages · 2× Figma exports"
+          title="Selected mobile screens across the luxury storefront"
+          description="Exported directly from Omarieden’s core mobile flows—from editorial discovery and PLP filtering to PDP trust signals and shopping bag."
+          screens={CORE_MOBILE_SCREENS}
+        />
+      </section>
+
+      {/* 3. Problem Framing & Discovery */}
+      <section id="problem" className="scroll-mt-24 space-y-5">
+        <p className="text-xs font-medium text-white/45">Problem framing &amp; discovery</p>
+        <h2 className="font-heading font-bold text-2xl md:text-[30px] leading-tight text-white">
+          Luxury shoppers leave when a department store feels like a generic marketplace.
+        </h2>
+        <p className="text-base text-white/75 leading-relaxed">
+          Omarieden had a curated physical store in Saudi Arabia spanning fashion, jewelry, home, and travel, but zero website, analytics, or digital IA to inherit. First-time visitors needed editorial pacing, clear sizing and return confidence, and native Arabic (RTL) readiness—not a dense utility catalog.
+        </p>
+
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="h-10 border-b border-white/10 bg-white/[0.02] text-xs font-medium text-white/50">
+                  <th className="px-4 py-2.5">Initial assumption / V1</th>
+                  <th className="px-4 py-2.5">What stakeholder reviews showed (the reframe)</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm">
+                <tr>
+                  <td className="px-4 py-4 text-white/75 leading-relaxed align-top border-r border-white/10 sm:w-1/2">
+                    Standard e-commerce dropdown navigation and immediate product grids would help visitors browse categories faster.
+                  </td>
+                  <td className="px-4 py-4 text-white/85 leading-relaxed align-top sm:w-1/2">
+                    Stakeholders flagged V1 as &ldquo;too static.&rdquo; High-ticket shoppers needed an editorial trust ramp, a merchandised Mega Menu, and stylist-led &ldquo;Complete the Look&rdquo; discovery.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {[
+            { stage: '01 · Curate', desc: 'Establish brand trust: Hero → Categories → Picked Products → Featured Brands' },
+            { stage: '02 · Explore', desc: 'Multiple discovery paths: Mega Menu, Search, Shop the Look, Categories' },
+            { stage: '03 · Validate', desc: 'Resolve high-ticket doubt: Fit info, Size Guide, Stock, Shipping & Returns' },
+            { stage: '04 · Convert', desc: 'Keep checkout focused: Add to Bag → Cart → Order Summary → Checkout' },
+          ].map((s) => (
+            <div key={s.stage} className="p-4 rounded-[16px] bg-[#14161D] border border-white/10">
+              <p className="text-accent font-semibold text-xs mb-1">{s.stage}</p>
+              <p className="text-xs text-white/70 leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Motion Guide & Frosted Glass Showcase */}
+      <section id="motion" className="scroll-mt-24 space-y-5">
+        <div>
+          <p className="text-xs font-medium text-white/45 flex items-center gap-1.5">
+            <Sparkles size={13} className="text-accent" />
+            Motion Guide · 15 documented specs
+          </p>
+          <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white mt-1">
+            Revolving bilingual emblem, frosted glass &amp; smooth transitions
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* Interactive Infinite Loop Emblem */}
+          <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+            <div className="rounded-[16px] border border-white/[0.06] bg-[#3E131B] overflow-hidden flex flex-col justify-between h-full">
+              <div className="px-4 py-3 border-b border-white/10 bg-black/25 flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-white/85">
+                  Motion 03 · Infinite Loop Emblem
+                </span>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setEmblemDir('en')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+                      emblemDir === 'en'
+                        ? 'bg-accent text-[#141518]'
+                        : 'text-white/75 hover:text-white border border-white/15'
+                    }`}
+                  >
+                    <RotateCcw size={11} />
+                    English (CCW)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEmblemDir('ar')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+                      emblemDir === 'ar'
+                        ? 'bg-accent text-[#141518]'
+                        : 'text-white/75 hover:text-white border border-white/15'
+                    }`}
+                  >
+                    <RotateCw size={11} />
+                    Arabic (CW)
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-6 flex flex-col items-center justify-center gap-4">
+                <style>{`
+                  @keyframes omariedenSpinCw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+                  @keyframes omariedenSpinCcw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+                `}</style>
+                <div className="relative w-44 h-44 flex items-center justify-center">
+                  <img
+                    src="/omarieden-emblem.png"
+                    alt="Omarieden Infinite Loop Emblem"
+                    className="w-full h-full object-contain rounded-full"
+                    style={{
+                      animation: `${emblemDir === 'en' ? 'omariedenSpinCcw' : 'omariedenSpinCw'} 22s linear infinite`,
+                    }}
+                  />
+                  <div className="pointer-events-none absolute inset-0 rounded-full border border-white/25" />
+                </div>
+                <p className="text-xs text-white/80 text-center max-w-[36ch]">
+                  {emblemDir === 'en'
+                    ? 'English mode: Emblem ring rotates counter-clockwise while the center eye and outer stroke stay still.'
+                    : 'Arabic mode: Emblem ring reverses to clockwise rotation to match RTL reading flow.'}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Frosted Glass Header + Motion Specs */}
+          <div className="space-y-4">
+            <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
+              <div className="rounded-[16px] border border-white/[0.06] bg-gradient-to-br from-[#3A2B22] via-[#1C1F26] to-[#111318] p-5 space-y-4">
+                <p className="text-xs font-medium text-white/55">
+                  Motion 07 · Frosted glass homepage header
+                </p>
+                <div className="rounded-[12px] border border-white/20 bg-white/10 backdrop-blur-md px-4 py-3 flex items-center justify-between shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+                  <span className="font-heading text-sm font-semibold tracking-wide text-white">
+                    OMARIEDEN
+                  </span>
+                  <div className="hidden sm:flex items-center gap-4 text-xs text-white/85">
+                    <span className="hover:text-accent transition-colors">Women</span>
+                    <span className="hover:text-accent transition-colors">Men</span>
+                    <span className="hover:text-accent transition-colors">Jewelry</span>
+                  </div>
+                  <span className="text-[11px] px-2.5 py-1 rounded-full bg-white/15 text-white">
+                    Bag (1)
+                  </span>
+                </div>
+                <p className="text-xs text-white/70 leading-relaxed">
+                  Translucent frosted glass (`backdrop-blur`) keeps navigation legible over full-bleed campaign photography while preserving editorial depth.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-[16px] border border-white/10 bg-[#14161D] overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <tbody className="divide-y divide-white/10 text-xs sm:text-sm">
+                    {MOTION_SPECS.map((m) => (
+                      <tr key={m.module} className="hover:bg-white/[0.02]">
+                        <td className="px-4 py-3 font-medium text-white sm:whitespace-nowrap align-top">
+                          {m.module}
+                        </td>
+                        <td className="px-4 py-3 text-white/75 leading-relaxed">
+                          {m.rule}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Decisions & Trade-offs */}
+      <section id="decisions" className="scroll-mt-24 space-y-5">
+        <div>
+          <p className="text-xs font-medium text-white/45">Design decisions</p>
+          <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white mt-1">
+            Key decisions &amp; explicit trade-offs
+          </h2>
+        </div>
+
+        <div className="divide-y divide-white/10 border-y border-white/10">
+          {DECISIONS.map((d) => (
+            <article key={d.num} className="py-6 space-y-2.5">
+              <div className="flex items-baseline gap-3">
+                <span className="text-xs font-mono text-accent">{d.num}</span>
+                <h3 className="font-heading font-semibold text-lg text-white">
+                  {d.title}
+                </h3>
+              </div>
+              <p className="text-sm md:text-[15px] text-white/85 leading-relaxed">
+                <span className="text-white/50 font-medium">I chose: </span>
+                {d.choice}
+              </p>
+              <p className="text-sm md:text-[15px] text-white/70 leading-relaxed">
+                <span className="text-white/50 font-medium">Because: </span>
+                {d.reason}
+              </p>
+              <p className="text-sm text-amber-200/90 bg-amber-500/[0.07] border border-amber-500/20 rounded-[8px] px-4 py-3 leading-relaxed">
+                <span className="font-medium">Trade-off: </span>
+                {d.tradeOff}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. Try It Yourself Interactive Showcase */}
       <section id="try-it" className="scroll-mt-24 space-y-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[12px] uppercase tracking-wider text-accent font-semibold mb-1.5">
-            <Sparkles size={13} />
-            Try It Yourself · Before/After Iteration &amp; RTL Toggle
-          </span>
-          <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-            Compare the Navigation Rebuild &amp; Bilingual LTR/RTL Layout
+          <p className="text-xs font-medium text-white/45 flex items-center gap-1.5">
+            <Sparkles size={13} className="text-accent" />
+            Interactive sandbox · Navigation &amp; LTR/RTL parity
+          </p>
+          <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white mt-1">
+            Compare the navigation rebuild &amp; bilingual card variants
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Interactive 1: Mega Menu Before/After */}
-          <div className="rounded-2xl bg-elevated border border-white/10 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/30">
-              <span className="text-[12px] font-semibold text-white">
-                Decision 02: Navigation Iteration
+          <div className="rounded-[16px] bg-[#14161D] border border-white/10 overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+              <span className="text-xs font-semibold text-white">
+                Decision 02: Navigation iteration
               </span>
               <div className="flex gap-1.5">
                 {[
@@ -180,7 +525,7 @@ export default function OmariedenCaseStudy({ onBack }) {
                     onClick={() => setNavMode(m.id)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
                       navMode === m.id
-                        ? 'bg-accent text-[#1A1C1E]'
+                        ? 'bg-accent text-[#141518]'
                         : 'text-white/65 hover:text-white border border-white/10'
                     }`}
                   >
@@ -193,12 +538,12 @@ export default function OmariedenCaseStudy({ onBack }) {
             <div className="p-5 min-h-[210px] flex flex-col justify-between">
               {navMode === 'before' ? (
                 <div className="space-y-3">
-                  <div className="p-4 rounded-xl bg-black/40 border border-white/10 text-[13px] text-white/65 space-y-1.5">
+                  <div className="p-4 rounded-xl bg-black/40 border border-white/10 text-xs text-white/65 space-y-1.5">
                     <p className="text-white/85 font-medium">Women &gt; Dresses · Tops · Bags</p>
                     <p>Men &gt; Shirts · Tailoring · Accessories</p>
                     <p>Home &gt; Tableware · Textiles</p>
                   </div>
-                  <p className="text-[12px] text-amber-300/90">
+                  <p className="text-xs text-amber-300/90">
                     Stakeholder critique: &ldquo;Too static — reads like a utility menu rather than a curated luxury destination.&rdquo;
                   </p>
                 </div>
@@ -213,14 +558,14 @@ export default function OmariedenCaseStudy({ onBack }) {
                     </div>
                     <div className="p-3 rounded-xl bg-[#3a1a10]/60 border border-accent/30 flex flex-col justify-end">
                       <span className="text-[10px] uppercase tracking-wider text-accent">Editorial</span>
-                      <span className="text-[12px] font-semibold text-white">SUMMER STYLES</span>
+                      <span className="text-xs font-semibold text-white">Summer Styles</span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#272f22]/70 border border-white/15 flex flex-col justify-end">
                       <span className="text-[10px] uppercase tracking-wider text-white/65">Curated</span>
-                      <span className="text-[12px] font-semibold text-white">LINEN SHOP</span>
+                      <span className="text-xs font-semibold text-white">Linen Shop</span>
                     </div>
                   </div>
-                  <p className="text-[12px] text-emerald-300">
+                  <p className="text-xs text-emerald-300">
                     Signed off by stakeholders: pairs category hierarchy, featured brands, and editorial imagery.
                   </p>
                 </div>
@@ -229,11 +574,11 @@ export default function OmariedenCaseStudy({ onBack }) {
           </div>
 
           {/* Interactive 2: LTR / RTL Component Switch */}
-          <div className="rounded-2xl bg-elevated border border-white/10 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/30">
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white">
+          <div className="rounded-[16px] bg-[#14161D] border border-white/10 overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
                 <Globe size={13} className="text-accent" />
-                Component Direction Spec
+                Component direction spec
               </span>
               <div className="flex gap-1.5">
                 {[
@@ -246,7 +591,7 @@ export default function OmariedenCaseStudy({ onBack }) {
                     onClick={() => setDirMode(d.id)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
                       dirMode === d.id
-                        ? 'bg-accent text-[#1A1C1E]'
+                        ? 'bg-accent text-[#141518]'
                         : 'text-white/65 hover:text-white border border-white/10'
                     }`}
                   >
@@ -265,17 +610,17 @@ export default function OmariedenCaseStudy({ onBack }) {
                   <span className="text-[11px] uppercase tracking-wider text-accent">
                     {dirMode === 'ltr' ? 'OMARIEDEN · CURATED' : 'عمر إيدن · مختارات'}
                   </span>
-                  <span className="text-[12px] text-white/75">
+                  <span className="text-xs text-white/75">
                     {dirMode === 'ltr' ? 'SAR 2,450' : '٢,٤٥٠ ر.س'}
                   </span>
                 </div>
-                <p className="text-[14px] font-semibold text-white">
+                <p className="text-sm font-semibold text-white">
                   {dirMode === 'ltr'
                     ? 'Structured Linen Tailored Blazer'
                     : 'سترة كتان مفصلة بتصميم فاخر'}
                 </p>
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1.5 rounded-lg bg-accent text-[#1A1C1E] text-[11px] font-semibold">
+                  <span className="px-3 py-1.5 rounded-lg bg-accent text-[#141518] text-[11px] font-semibold">
                     {dirMode === 'ltr' ? 'Add to Bag' : 'أضف إلى الحقيبة'}
                   </span>
                   <span className="px-3 py-1.5 rounded-lg border border-white/15 text-white/75 text-[11px]">
@@ -283,124 +628,55 @@ export default function OmariedenCaseStudy({ onBack }) {
                   </span>
                 </div>
               </div>
-              <p className="text-[12px] text-white/60 mt-3">
-                Built with component-level LTR/RTL alignment toggles in Figma so Arabic rollout doesn&apos;t require rebuilding UI later.
+              <p className="text-xs text-white/60 mt-3">
+                Built with component-level LTR/RTL variants across all 116+ components so Arabic rollout doesn&apos;t require rebuilding UI later.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Problem & Discovery */}
-      <section id="discovery" className="scroll-mt-24 space-y-5">
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          Discovery Framing &amp; Strategy (Curate → Explore → Validate → Convert)
-        </h2>
-
-        <div className="p-5 rounded-2xl bg-elevated border border-white/10 space-y-2">
-          <p className="text-[11px] uppercase tracking-wider text-accent font-semibold">
-            User Archetype (Client Discovery — Not Quantitative Persona Research)
+      {/* 7. 116+ Component Bilingual Design System & Ownership */}
+      <section id="system" className="scroll-mt-24 space-y-5">
+        <div>
+          <p className="text-xs font-medium text-white/45 flex items-center gap-1.5">
+            <Layers size={13} className="text-accent" />
+            The system behind the screens
           </p>
-          <p className="text-[14px] text-white/80 leading-relaxed">
-            <strong>The Curated Luxury Shopper:</strong>{' '}
-            <em>
-              &ldquo;When shopping for luxury products, I want to explore multiple trusted brands from one destination, so I can discover what fits my taste and purchase confidently without needing to visit multiple stores.&rdquo;
-            </em>
-          </p>
+          <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white mt-1">
+            116+ bilingual components, image governance &amp; ownership
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {[
-            { stage: '01 Curate', desc: 'Establish brand trust: Hero → Categories → Picked Products → Featured Brands' },
-            { stage: '02 Explore', desc: 'Multiple discovery paths: Mega Menu, Search, Shop the Look, Categories' },
-            { stage: '03 Validate', desc: 'Resolve high-ticket doubt: Fit info, Size Guide, Stock, Shipping & Returns' },
-            { stage: '04 Convert', desc: 'Keep checkout focused: Add to Bag → Cart → Order Summary → Checkout' },
-          ].map((s) => (
-            <div key={s.stage} className="p-4 rounded-2xl bg-elevated border border-white/10">
-              <p className="text-accent font-semibold text-[13px] mb-1">{s.stage}</p>
-              <p className="text-[13px] text-white/70 leading-relaxed">{s.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Decisions & Trade-offs */}
-      <section id="decisions" className="scroll-mt-24 space-y-5">
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          Key Decisions &amp; Explicit Trade-offs
-        </h2>
-        <div className="space-y-4">
-          {DECISIONS.map((d) => (
-            <div
-              key={d.num}
-              className="p-5 md:p-6 rounded-2xl bg-elevated border border-white/10 space-y-3"
-            >
-              <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-md bg-accent/15 text-accent font-mono text-[12px] font-semibold">
-                  {d.num}
-                </span>
-                <h3 className="font-heading font-bold text-[17px] md:text-[20px] text-white">
-                  {d.title}
-                </h3>
-              </div>
-              <p className="text-[14px] text-white/85">
-                <strong className="text-white">I chose:</strong> {d.choice}
-              </p>
-              <p className="text-[14px] text-white/70">
-                <strong className="text-white">Because:</strong> {d.reason}
-              </p>
-              <p className="text-[14px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
-                <strong>The trade-off was:</strong> {d.tradeOff}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. System & Governance */}
-      <section id="system" className="scroll-mt-24 space-y-5">
-        <div className="flex items-center gap-2 text-accent text-[12px] uppercase tracking-wider font-semibold">
-          <Layers size={14} />
-          The System Behind the Screens
-        </div>
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          Scalable Design System, Image Governance &amp; Motion Specs
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {SYSTEM_STATS.map((item) => (
-            <div key={item.stat} className="p-4 rounded-2xl bg-elevated border border-white/10">
-              <p className="font-heading font-bold text-[24px] text-accent">{item.stat}</p>
-              <p className="text-[13px] text-white/70 mt-1 leading-relaxed">{item.label}</p>
+            <div key={item.stat} className="p-4 rounded-[16px] bg-[#14161D] border border-white/10">
+              <p className="font-heading font-bold text-2xl text-accent">{item.stat}</p>
+              <p className="text-xs text-white/70 mt-1 leading-relaxed">{item.label}</p>
             </div>
           ))}
         </div>
 
-        <p className="text-[14px] text-white/75 leading-relaxed">
-          Paired <strong>Baskerville</strong> and <strong>Bricolage Grotesque</strong> with an ADA-checked color palette (Maroon, Olive, Sandstone, Ochre, Dark Olive), wrote a 13-frame <strong>Image Size Guide</strong> so multi-photographer catalog uploads stay visually consistent, and documented a 15-frame <strong>Motion Guide</strong> for developer handoff.
-        </p>
-      </section>
-
-      {/* 6. Role & Collaboration */}
-      <section id="collaboration" className="scroll-mt-24 space-y-4">
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          End-to-End Ownership &amp; Cross-Functional Delivery
-        </h2>
-        <div className="p-5 md:p-6 rounded-2xl bg-elevated border border-white/10 text-[14px] text-white/80 leading-relaxed">
-          As the <strong>sole UX/UI designer</strong>, I owned IA, user flows, high-fidelity UI across Desktop/Tablet/Mobile, the <strong>116+ component LTR/RTL design system</strong> (with English/Arabic variants on every card), Image &amp; Motion specs, and engineering handoff. I partnered directly with the PM, developers, QA, translator, and client stakeholders—presenting design rationale directly and reviewing live staging builds against Figma through launch.
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] p-5 text-sm text-white/80 leading-relaxed space-y-2">
+          <p>
+            As the <strong>sole UX/UI designer</strong>, I owned IA, user flows, high-fidelity UI across Desktop/Tablet/Mobile, the <strong>116+ component LTR/RTL design system</strong> (with English/Arabic variants on every card), the 13-frame <strong>Image Size Guide</strong> (pairing <strong>Baskerville</strong> and <strong>Bricolage Grotesque</strong> with an ADA-checked Maroon/Olive/Sandstone/Ochre palette), and the 15-frame <strong>Motion Guide</strong>.
+          </p>
+          <p className="text-white/65">
+            Partnered directly with the PM, developers, QA, translator, and client stakeholders through staging QA and November 2025 launch.
+          </p>
         </div>
       </section>
 
-      {/* 7. Outcome & Honest Status */}
+      {/* 8. Outcome & Honest Status */}
       <section id="validation" className="scroll-mt-24 space-y-4">
-        <h2 className="font-heading font-bold text-[22px] md:text-[30px] text-white">
-          Outcome &amp; Where This Stands, Honestly
+        <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white">
+          Outcome &amp; where this stands, honestly
         </h2>
-        <div className="p-5 md:p-6 rounded-2xl bg-elevated border border-white/10 space-y-3">
+        <div className="rounded-[16px] border border-white/10 bg-[#14161D] p-5 space-y-3">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="text-emerald-400 shrink-0 mt-0.5" size={18} />
-            <p className="text-[14px] text-white/85">
-              <strong>Shipped Live:</strong> Launched at{' '}
+            <p className="text-sm text-white/85 leading-relaxed">
+              <strong>Shipped live:</strong> Launched at{' '}
               <a
                 href="https://omarieden.com"
                 target="_blank"
@@ -409,13 +685,13 @@ export default function OmariedenCaseStudy({ onBack }) {
               >
                 omarieden.com
               </a>{' '}
-              in November 2025 with a 116+ component foundation, complete discovery-to-checkout flow, and stakeholder sign-off.
+              in November 2025 with a 116+ component LTR/RTL foundation, complete discovery-to-checkout flow, and stakeholder sign-off.
             </p>
           </div>
           <div className="flex items-start gap-3">
             <AlertTriangle className="text-amber-400 shrink-0 mt-0.5" size={18} />
-            <p className="text-[14px] text-white/70">
-              <strong>What Remains Unproven / Next Phase:</strong> No public traffic or conversion analytics are available to share (and none are invented here). Quantitative user testing was not run during the 0→1 sprint, and while LTR/RTL component architecture is ready, full Arabic translation and RTL QA remain the next rollout phase.
+            <p className="text-sm text-white/70 leading-relaxed">
+              <strong>What remains unproven / next phase:</strong> No public traffic or conversion analytics are available to share (and none are invented here). Quantitative user testing was not run during the 0→1 sprint, and while LTR/RTL component architecture is ready, full Arabic translation and RTL QA remain the next rollout phase.
             </p>
           </div>
         </div>
