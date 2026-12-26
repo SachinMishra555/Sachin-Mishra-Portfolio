@@ -14,25 +14,51 @@ const TOC = [
   { id: 'results', label: 'Live launch & honesty' },
 ]
 
-const APP_SCREENS = [
+const TAMIMI_SCREENS = [
   {
     src: '/tamimi-app-home.png',
-    title: 'Home & Discovery',
+    title: '01 · Home & Discovery',
     tag: 'Full app scope',
   },
   {
     src: '/tamimi-app-pdp.png',
-    title: 'Product Details (PDP)',
+    title: '02 · Product Details (PDP)',
     tag: 'Services & weight',
   },
   {
     src: '/tamimi-app-cart.png',
-    title: 'Active Cart',
+    title: '03 · Active Cart',
     tag: 'Substitution note',
   },
   {
+    src: '/tamimi-checkout-delivery.png',
+    title: '04 · Delivery Checkout',
+    tag: 'Main checkout',
+  },
+  {
+    src: '/tamimi-checkout-schedule.png',
+    title: '05 · Delivery Slot Sheet',
+    tag: 'Bottom sheet',
+    bottomSheet: true,
+    backdropSrc: '/tamimi-checkout-delivery.png',
+  },
+  {
+    src: '/tamimi-checkout-substitution.png',
+    title: '06 · Substitution Rules',
+    tag: 'Bottom sheet',
+    bottomSheet: true,
+    backdropSrc: '/tamimi-checkout-delivery.png',
+  },
+  {
+    src: '/tamimi-checkout-payment.png',
+    title: '07 · Payment & Themari',
+    tag: 'Bottom sheet',
+    bottomSheet: true,
+    backdropSrc: '/tamimi-checkout-delivery.png',
+  },
+  {
     src: '/tamimi-app-tracking.png',
-    title: 'Live Order Tracking',
+    title: '08 · Live Order Tracking',
     tag: 'Post-checkout',
   },
 ]
@@ -305,13 +331,14 @@ export default function TamimiCheckoutCaseStudy({ onBack }) {
         </div>
       </section>
 
-      {/* 2. Full App Context Screens (2x PNGs from Figma inside iOS frames) */}
+      {/* 2. All 8 Real Tamimi App & Checkout Screens in One Horizontal Carousel */}
       <section id="screens" className="scroll-mt-24 pt-2">
         <MobileScreenGrid
-          eyebrow="End-to-End App Context · Solo Designer"
-          title="Selected screens across the full Tamimi app"
-          description="Beyond checkout, I designed the end-to-end shopper journey from home discovery and PDP services to cart and live order tracking."
-          screens={APP_SCREENS}
+          eyebrow="End-to-End Flow · 2× Figma exports"
+          title="Tamimi app & checkout screens"
+          description="Swipe or use the arrows to inspect the full journey—from discovery, PDP, and cart through the main checkout, bottom sheets, and live order tracking."
+          screens={TAMIMI_SCREENS}
+          layout="carousel"
         />
       </section>
 
