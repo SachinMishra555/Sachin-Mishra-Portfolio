@@ -41,28 +41,63 @@ const PRODUCT_SCREENS = [
     label: '01 · AI Call Assist',
     src: '/salescoach-call-assist.png',
     caption:
-      'Live call view with Deepgram Nova 3 diarized transcript, real-time suggested talking points, and prospect context.',
+      'Live call view (Figma) with Deepgram Nova 3 diarized transcript, real-time suggested talking points, and prospect context.',
   },
   {
-    id: 'playground',
-    label: '02 · AI Playground',
-    src: '/salescoach-playground.png',
+    id: 'call-report',
+    label: '02 · Call Report & Risk Flag (Live)',
+    src: '/salescoach-live-call-report.png',
     caption:
-      'Practice library where reps review generated scenario descriptions before Save to Library or Save & Assign.',
+      'Live Retina capture from letsdojo.ai: post-call report with Log Outcome, Report An Issue, and two high-severity policy violations citing the Knowledge Base.',
   },
   {
     id: 'manager-dashboard',
-    label: '03 · Manager 2×2 & Leaderboard',
-    src: '/salescoach-manager-dashboard.png',
+    label: '03 · Manager Dashboard (Live)',
+    src: '/salescoach-live-dashboard.png',
     caption:
-      'Team performance overview separating Conversion vs. Compliance on a 2×2 matrix alongside the Bayesian leaderboard.',
+      'Live Retina capture from letsdojo.ai: Manager Dashboard (Sendanglo) showing total teams, reps, analyzed calls, flagged calls, and high-risk call breakdown.',
+  },
+  {
+    id: 'team-skills',
+    label: '04 · Teams Needing Attention (Live)',
+    src: '/salescoach-live-team-skills.png',
+    caption:
+      'Live Retina capture from letsdojo.ai: Admissions Team flagged At Risk with 6-skill breakdown gauges across Opening, Listening, Delivery, Value, Objections, and Closing.',
+  },
+  {
+    id: 'team-performance',
+    label: '05 · Team Performance (Live)',
+    src: '/salescoach-live-team-performance.png',
+    caption:
+      'Live Retina capture from letsdojo.ai: manager leaderboard tracking Admissions Team under the Academic Counsellor evaluation framework.',
+  },
+  {
+    id: 'playground',
+    label: '06 · AI Playground (Live)',
+    src: '/salescoach-live-playground.png',
+    caption:
+      'Live Retina capture from letsdojo.ai: AI Playground tracking Team Progress and Skills on Real Calls alongside Create & Assign Practice Call.',
+  },
+  {
+    id: 'salesgpt',
+    label: '07 · SalesGPT (Live)',
+    src: '/salescoach-live-salesgpt.png',
+    caption:
+      'Live Retina capture from letsdojo.ai: read-only org assistant for querying call performance, coaching opportunities, and risk trends.',
+  },
+  {
+    id: 'knowledge-base',
+    label: '08 · Knowledge Base (Live)',
+    src: '/salescoach-live-kb.png',
+    caption:
+      'Live capture from letsdojo.ai: Knowledge Base General Content storing the Admissions Scholarship & Placement Policy used to ground AI talking points and compliance checks.',
   },
   {
     id: 'manager-risks',
-    label: '04 · Risks & Flags',
+    label: '09 · Risks & Flags',
     src: '/salescoach-manager-risks.png',
     caption:
-      'Compliance risk queue where managers inspect flagged statements and review disputed rep calls.',
+      'Compliance risk queue (Figma) where managers inspect flagged statements and review disputed rep calls.',
   },
 ]
 
