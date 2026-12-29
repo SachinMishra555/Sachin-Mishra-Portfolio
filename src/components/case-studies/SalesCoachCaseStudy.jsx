@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Award, CheckCircle2, Maximize2, ShieldAlert, X } from 'lucide-react'
+import { Award, CheckCircle2, ChevronLeft, ChevronRight, Maximize2, ShieldAlert, X } from 'lucide-react'
 import CaseStudyLayout from './CaseStudyLayout'
 
 const TOC = [
@@ -38,6 +38,8 @@ const TLDR = [
 const PRODUCT_SCREENS = [
   {
     id: 'call-assist',
+    role: 'rep',
+    shortLabel: '01 · Call Assist',
     label: '01 · AI Call Assist',
     src: '/salescoach-call-assist.png',
     caption:
@@ -45,6 +47,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'call-report',
+    role: 'rep',
+    shortLabel: '02 · Call Report',
     label: '02 · Call Report & Risk Flag (Live)',
     src: '/salescoach-live-call-report.png',
     caption:
@@ -52,6 +56,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'manager-dashboard',
+    role: 'manager',
+    shortLabel: '03 · Dashboard',
     label: '03 · Manager Dashboard (Live)',
     src: '/salescoach-live-dashboard.png',
     caption:
@@ -59,6 +65,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'team-skills',
+    role: 'manager',
+    shortLabel: '04 · Team Skills',
     label: '04 · Teams Needing Attention (Live)',
     src: '/salescoach-live-team-skills.png',
     caption:
@@ -66,6 +74,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'team-performance',
+    role: 'manager',
+    shortLabel: '05 · Leaderboard',
     label: '05 · Team Performance (Live)',
     src: '/salescoach-live-team-performance.png',
     caption:
@@ -73,6 +83,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'playground',
+    role: 'manager',
+    shortLabel: '06 · AI Playground',
     label: '06 · AI Playground (Live)',
     src: '/salescoach-live-playground.png',
     caption:
@@ -80,6 +92,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'salesgpt',
+    role: 'manager',
+    shortLabel: '07 · SalesGPT',
     label: '07 · SalesGPT (Live)',
     src: '/salescoach-live-salesgpt.png',
     caption:
@@ -87,6 +101,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'knowledge-base',
+    role: 'manager',
+    shortLabel: '08 · Knowledge Base',
     label: '08 · Knowledge Base (Live)',
     src: '/salescoach-live-kb.png',
     caption:
@@ -94,6 +110,8 @@ const PRODUCT_SCREENS = [
   },
   {
     id: 'manager-risks',
+    role: 'manager',
+    shortLabel: '09 · Risks & Flags',
     label: '09 · Risks & Flags',
     src: '/salescoach-manager-risks.png',
     caption:
@@ -168,10 +186,35 @@ const DECISIONS = [
 ]
 
 export default function SalesCoachCaseStudy({ onBack }) {
-  const [screenId, setScreenId] = useState('call-assist')
+  const [screenRole, setScreenRole] = useState('all')
+  const [screenId, setScreenId] = useState('call-report')
   const [enlarged, setEnlarged] = useState(null)
 
-  const activeScreen = PRODUCT_SCREENS.find((s) => s.id === screenId) || PRODUCT_SCREENS[0]
+  const filteredScreens =
+    screenRole === 'all'
+      ? PRODUCT_SCREENS
+      : PRODUCT_SCREENS.filter((s) => s.role === screenRole)
+  const activeIndex = Math.max(
+    0,
+    filteredScreens.findIndex((s) => s.id === screenId),
+  )
+  const activeScreen = filteredScreens[activeIndex] || filteredScreens[0]
+
+  const handleRoleChange = (nextRole) => {
+    setScreenRole(nextRole)
+    const nextList =
+      nextRole === 'all'
+        ? PRODUCT_SCREENS
+        : PRODUCT_SCREENS.filter((s) => s.role === nextRole)
+    if (!nextList.some((s) => s.id === screenId) && nextList[0]) {
+      setScreenId(nextList[0].id)
+    }
+  }
+
+  const stepScreen = (delta) => {
+    const nextIdx = (activeIndex + delta + filteredScreens.length) % filteredScreens.length
+    setScreenId(filteredScreens[nextIdx].id)
+  }
 
   useEffect(() => {
     if (!enlarged) return
@@ -315,33 +358,46 @@ export default function SalesCoachCaseStudy({ onBack }) {
         </div>
       </section>
 
-      {/* 2. Real Figma Product Screens (replaces coded showreel & plain sandbox) */}
+      {/* 2. Real Product Screens (Role Segmented Control + Thumbnail Filmstrip) */}
       <section id="screens" className="scroll-mt-24 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-white/50">
-              Production UI · Figma exports
+              Production UI · Live &amp; Figma captures
             </p>
             <h2 className="font-heading font-bold text-2xl md:text-[28px] text-white mt-1">
               Rep &amp; Manager screens in production
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {PRODUCT_SCREENS.map((screen) => {
-              const active = screen.id === screenId
+          <div
+            role="tablist"
+            aria-label="Filter screens by role"
+            className="inline-flex items-center self-start md:self-auto rounded-xl border border-white/10 bg-[#14161D] p-1 gap-1"
+          >
+            {[
+              { id: 'all', label: `All (${PRODUCT_SCREENS.length})` },
+              { id: 'rep', label: `Rep (${PRODUCT_SCREENS.filter((s) => s.role === 'rep').length})` },
+              {
+                id: 'manager',
+                label: `Manager (${PRODUCT_SCREENS.filter((s) => s.role === 'manager').length})`,
+              },
+            ].map((tab) => {
+              const selected = screenRole === tab.id
               return (
                 <button
-                  key={screen.id}
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={selected}
                   type="button"
-                  onClick={() => setScreenId(screen.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                    active
+                  onClick={() => handleRoleChange(tab.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
+                    selected
                       ? 'bg-accent text-[#141518]'
-                      : 'border border-white/15 text-white/70 hover:text-white hover:border-white/30'
+                      : 'text-white/65 hover:text-white'
                   }`}
                 >
-                  {screen.label}
+                  {tab.label}
                 </button>
               )
             })}
@@ -350,27 +406,98 @@ export default function SalesCoachCaseStudy({ onBack }) {
 
         <div className="rounded-[20px] border border-white/10 bg-[#14161D] p-1">
           <div className="rounded-[16px] overflow-hidden border border-white/[0.06] bg-[#0B0C10]">
-            <div className="px-4 py-2.5 border-b border-white/10 bg-[#12141B] flex items-center justify-between">
-              <span className="text-[11px] font-mono text-white/55">
-                {activeScreen.label}
-              </span>
-              <button
-                type="button"
-                onClick={() => setEnlarged(activeScreen)}
-                className="inline-flex items-center gap-1 text-[11px] text-accent hover:text-white cursor-pointer"
-              >
-                <Maximize2 size={12} />
-                Expand
-              </button>
+            <div className="px-4 py-2.5 border-b border-white/10 bg-[#12141B] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="hidden sm:flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                </div>
+                <span className="text-xs font-mono text-white/75 truncate">
+                  {activeScreen.label}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-[11px] font-mono text-white/40 mr-1">
+                  {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                  {String(filteredScreens.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => stepScreen(-1)}
+                  aria-label="Previous screen"
+                  className="p-1 rounded-md border border-white/10 text-white/65 hover:text-white hover:border-white/25 cursor-pointer transition-colors"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepScreen(1)}
+                  aria-label="Next screen"
+                  className="p-1 rounded-md border border-white/10 text-white/65 hover:text-white hover:border-white/25 cursor-pointer transition-colors"
+                >
+                  <ChevronRight size={14} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEnlarged(activeScreen)}
+                  className="inline-flex items-center gap-1 pl-2 pr-2.5 py-1 rounded-md border border-white/10 text-[11px] text-accent hover:text-white hover:border-white/25 cursor-pointer transition-colors"
+                >
+                  <Maximize2 size={12} />
+                  Expand
+                </button>
+              </div>
             </div>
-            <div className="max-h-[540px] overflow-y-auto overflow-x-hidden">
+
+            <button
+              type="button"
+              onClick={() => setEnlarged(activeScreen)}
+              className="w-full block max-h-[540px] overflow-y-auto overflow-x-hidden cursor-zoom-in text-left"
+              aria-label={`Expand ${activeScreen.label}`}
+            >
               <img
                 src={activeScreen.src}
                 alt={`SalesCoach ${activeScreen.label}`}
                 className="w-full h-auto block"
               />
-            </div>
+            </button>
           </div>
+        </div>
+
+        {/* Horizontal thumbnail filmstrip */}
+        <div className="flex gap-2.5 overflow-x-auto pb-1">
+          {filteredScreens.map((screen) => {
+            const active = screen.id === activeScreen.id
+            return (
+              <button
+                key={screen.id}
+                type="button"
+                onClick={() => setScreenId(screen.id)}
+                className={`group w-[132px] shrink-0 rounded-xl border p-1 text-left cursor-pointer transition-all ${
+                  active
+                    ? 'border-accent bg-accent/10'
+                    : 'border-white/10 bg-[#14161D] hover:border-white/25'
+                }`}
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#0B0C10]">
+                  <img
+                    src={screen.src}
+                    alt={screen.shortLabel}
+                    className="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </div>
+                <p
+                  className={`mt-1.5 px-1 pb-0.5 text-[11px] font-medium truncate ${
+                    active ? 'text-accent' : 'text-white/65 group-hover:text-white'
+                  }`}
+                >
+                  {screen.shortLabel}
+                </p>
+              </button>
+            )
+          })}
         </div>
 
         <p className="text-sm text-white/75 leading-relaxed">
